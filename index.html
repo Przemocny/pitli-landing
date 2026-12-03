@@ -741,8 +741,9 @@ const systemy = SYSTEMY.map((n, i) => {
 etykieta('<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>dane zostają tam, gdzie zdecydujesz', 'klodka', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.6, 0)), okBez, [0, -6], '-50%,-100%');
 // mapa wiedzy: stan każdego działu (przykład)
 const MAPA = { 'Realizacja zamówień': 2, 'Logistyka': 2, 'Sprzedaż': 2, 'Obsługa posprzedażowa': 2, 'Finanse': 1, 'Marketing': 1, 'HR': 1, 'Kontroling': 1, 'IT': 0, 'Administracja': 0, 'Zarząd': 0 };
-const mapaEt = [['Logistyka', '<b>w procesach</b>spisane i potwierdzone, nie zależy od jednej osoby', 'zi'], ['Marketing', '<b>częściowo spisane</b>reszta w głowach dwóch osób', 'zo'], ['IT', '<b>tylko w głowach</b>odejdzie jedna osoba, zniknie wiedza', 'cz']]
-  .map(([n, h, k]) => { const b = TB[RB.findIndex(x => x.n === n)]; return etykieta(h, 'mapa ' + k, () => b.grp.localToWorld(V(b.w / 2, b.h * .5, b.d / 2)), okMapa, [14, 0], '0,-50%'); });
+// po jednej etykiecie na piętro, przy prawej krawędzi budynku: nie zasłaniają elewacji ani ludzi
+const mapaEt = [['Obsługa posprzedażowa', '<b>w procesach</b>spisane i potwierdzone', 'zi'], ['HR', '<b>częściowo spisane</b>reszta w głowach dwóch osób', 'zo'], ['Administracja', '<b>tylko w głowach</b>ktoś odchodzi, wiedza znika', 'cz']]
+  .map(([n, h, k]) => { const b = TB[RB.findIndex(x => x.n === n)]; return etykieta(h, 'mapa ' + k, () => b.grp.localToWorld(V(b.w / 2, b.h * .5, -b.d / 2)), okMapa, [16, 0], '0,-50%'); });
 let mapaOn = false;
 const glowy = [];
 TB.forEach(b => { const v = MAPA[b.n] ?? 0; if (v === 2) return;
@@ -876,7 +877,7 @@ const KLATKI = [
   { t: [0, OP_Y + 3, 0], zoom: .78, yaw: 45 },
   { t: [T0.x + 3.2, 4.8, T0.z - 3.2], zoom: .98, yaw: 45 },
   { t: [T0.x, 3.4, T0.z], zoom: .72, yaw: 40 },
-  { t: [T0.x, 4.4, T0.z], zoom: .85, yaw: 50 },
+  { t: [T0.x + 1.3, 4.4, T0.z - 1.3], zoom: .78, yaw: 50 },
   { t: [0, 5.2, 0], zoom: .6, yaw: 45 },
   { t: [0, 4.6, 0], zoom: .6, yaw: 45 },
   { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45 },
