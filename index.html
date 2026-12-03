@@ -1242,6 +1242,7 @@ function klatka(teraz = performance.now()) {
     if (a < .01) { if (o.visible) { o.visible = false; o.userData.auto = true; } }
     else if (o.userData.auto) { o.visible = true; o.userData.auto = false; } });
   renderer.render(scene, cam);
+  window.__INFO = renderer.info.render;   // hook pomiarowy: draw calle ostatniej klatki (renderer.info.render.calls)
 
   // --- etykiety ---
   for (const e of etykiety) {
