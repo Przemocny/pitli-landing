@@ -766,7 +766,7 @@ let aktOn = false;
 // onboarding: dział wylatuje z bliźniaka do nowej osoby
 const IDX_ONB = RB.findIndex(b => b.n === 'Logistyka');
 const nowa = ludzik(K.ink, { wzrost: 1.02, tusza: .95, laptop: true }); nowa.scale.multiplyScalar(1.6); blizniak.grupa.add(nowa); nowa.position.set(W / 2 + 5.5, 0, D / 2 + 2.5); nowa.rotation.y = -2.4;
-etykieta('<b>Kasia · dzień 1 w Logistyce</b>pakiet: 6 procesów · 4 systemy · 11 osób · 23 potwierdzone odpowiedzi', 'onb', () => swiat(nowa).add(V(0, -.2, 0)), s => okOnb(s) * smooth(14.85, 14.95, s), [0, 12], '-50%,0');
+etykieta('<b>Kasia · dzień 1 w Logistyce</b>6 procesów · 4 systemy<br>11 osób · 23 potwierdzone odpowiedzi', 'onb', () => swiat(nowa).add(V(0, -.2, 0)), s => okOnb(s) * smooth(14.85, 14.95, s), [0, 12], '-50%,0');
 // fundament pod AI: warstwy rdzenia pod bliźniakiem, agenci AI wpinają się z góry
 const okRdzen = s => okno(s, 16, 16, .45);
 const RDZEN = ['procesy i właściciele', 'systemy i integracje', 'dane i źródła prawdy', 'uprawnienia i dostęp', 'historia zmian i akceptacje'];
@@ -1172,7 +1172,7 @@ function klatka() {
     const cel = nowa.position.clone().add(V(-1.6, 2.2, -.2)), start = b.grp.position.clone();
     b.grp.position.lerpVectors(start, cel, k); b.grp.position.y += Math.sin(k * Math.PI) * 3;
     b.grp.scale.setScalar(lerp(1, .55, k)); b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(ZIELONY, .45 * fO);
-    TB.forEach(x => { if (x !== b) { alfa(x.sciany, 1 - .55 * fO, 1 - .55 * fO); } }); }
+    TB.forEach(x => { if (x !== b) { alfa(x.sciany, 1 - .5 * fO, 1); x.okna.opacity *= 1 - .6 * fO; } }); } // reszta bliźniaka blednie, ale zostaje bryłą: widać, skąd wyjęto dział
   else TB[IDX_ONB].grp.scale.z = 1;
   const fR = okRdzen(s);
   plyty.forEach(p => { const w = fR * smooth(15.6 + p.k * .07, 15.7 + p.k * .07, s); alfa(p.b, w, w);
