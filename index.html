@@ -129,7 +129,7 @@ section.scena:last-child{min-height:100vh}
 }
 @media (prefers-reduced-motion: reduce){ .os a span,.os a i{transition:none} }
 
-@media (max-width:759px){.lbl.dzial,.lbl.pyt,.lbl.rola,.lbl.nazwa,.lbl.tabliczka,.lbl.zarabia,.lbl.zl,.lbl.adresat,.lbl.kierownik,.lbl.tickety,.lbl.dwie,.lbl.onb,.lbl.rdzen,.lbl.aiw,.lbl.rdzen-t,.lbl.system,.lbl.mapa,.lbl.kopia,.lbl.nz,.lbl.dol.pitli,.lbl.dol:not(.gora),.lbl.pomysl,.lbl.cel,.podpowiedz,svg#strzalki line:not(.czat){display:none!important}}
+@media (max-width:759px){.lbl.dzial,.lbl.pyt,.lbl.rola,.lbl.nazwa,.lbl.tabliczka,.lbl.zarabia,.lbl.zl,.lbl.adresat,.lbl.kierownik,.lbl.tickety,.lbl.dwie,.lbl.onb,.lbl.rdzen,.lbl.aiw,.lbl.rdzen-t,.lbl.system,.lbl.mapa,.lbl.kopia,.lbl.nz,.lbl.dol.pitli,.lbl.dol:not(.gora),.lbl.pomysl,.lbl.cel,.lbl.luka,.lbl.akcept,.podpowiedz,svg#strzalki line:not(.czat){display:none!important}}
 .lbl.runda{min-width:230px;background:var(--bg);border:1px solid var(--ink);padding:9px 12px;font:12px/1.45 var(--mono);color:var(--ink-2)}
 .lbl.runda b{display:block;font:600 14px var(--sans);color:var(--ink)}
 .lbl.runda span{display:block;color:var(--luka-t)}
@@ -629,7 +629,7 @@ const okPara = s => okno(s, 3, 3, .55) + okno(s, 7, 7, .5) + okno(s, 8, 8, .45) 
 etykieta('Proces', 'warstwa', () => opT.localToWorld(V(-W / 2, .3, D / 2)), s => okWarstw(s) * (1 - .6 * naTech(s)), [-8, 0]);
 etykieta('Technologia', 'warstwa mocna', () => opT.localToWorld(V(-W / 2, TECH_Y, D / 2)), okWarstw, [-8, 0]);
 etykieta('Dane', 'warstwa', () => opT.localToWorld(V(-W / 2, DANE_Y, D / 2)), okWarstw, [-8, 0]);
-wezly.forEach(w => etykieta(w.w.n, 'wezel', () => swiat(w.b).add(V(0, .5, 0)), s => (okno(s, 4, 7.2) + okno(s, 9, 9.2)) * (1 - .7 * naTech(s))));
+wezly.forEach(w => etykieta(w.w.n, 'wezel', () => swiat(w.b).add(V(0, .5, 0)), s => (naTelefonie() ? okno(s, 4, 5.3) : okno(s, 4, 7.2) + okno(s, 9, 9.2)) * (1 - .7 * naTech(s)))); // na telefonie tylko przy dużym planie działu
 TECH.forEach((t, i) => etykieta(t.n, 'wezel tech', () => swiat(tech[i]).add(V(0, .6, 0)), okWarstw));
 DANE.forEach((d, i) => etykieta(d.n, 'wezel', () => swiat(dane[i]).add(V(0, .6, 0)), okWarstw));
 
@@ -868,9 +868,9 @@ for (const x of [-W / 2 - .3, W / 2 + .3]) for (const z of [-D / 2, D / 2]) for 
 // ---------- kamera: klatki kluczowe scen ----------
 const R0 = POZ_R, T0 = POZ_T, OP_Y = 2 * H;
 const KLATKI = [
-  { t: [R0.x, 3.6, R0.z], zoom: .92, yaw: 45 },
-  { t: [R0.x, 4.8, R0.z], zoom: .78, yaw: 38 },
-  { t: [R0.x, 7.2, R0.z], zoom: .74, yaw: 32 },
+  { t: [R0.x, 3.6, R0.z], zoom: .92, yaw: 45 },            // zm (niżej): mnożnik zoomu na telefonie (jeden budynek ma tam zapas szerokości)
+  { t: [R0.x, 4.8, R0.z], zoom: .78, yaw: 38, zm: 1.45 },
+  { t: [R0.x, 7.2, R0.z], zoom: .74, yaw: 32, zm: 1.2 },
   { t: [0, 4.8, 0], zoom: .6, yaw: 45 },
   { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 42 },
   { t: [T0.x, OP_Y - 2.2, T0.z], zoom: 1.25, yaw: 56 },
@@ -880,10 +880,10 @@ const KLATKI = [
   { t: [0, OP_Y + 3, 0], zoom: .78, yaw: 45 },
   { t: [T0.x + 3.2, 4.8, T0.z - 3.2], zoom: .98, yaw: 45 },
   { t: [T0.x, 3.4, T0.z], zoom: .72, yaw: 40 },
-  { t: [T0.x + 1.3, 4.4, T0.z - 1.3], zoom: .78, yaw: 50 },
+  { t: [T0.x + 1.3, 4.4, T0.z - 1.3], zoom: .78, yaw: 50, zm: 1.35 },
   { t: [0, 5.2, 0], zoom: .6, yaw: 45 },
   { t: [0, 4.6, 0], zoom: .6, yaw: 45 },
-  { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45 },
+  { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45, zm: 1.15 },
   { t: [T0.x, 3.4, T0.z], zoom: .5, yaw: 45 },
   { t: [0, 4.8, 0], zoom: .6, yaw: 45 }
 ];
@@ -924,7 +924,7 @@ function ustawBlok(b, x, y, a, fill, wysun = 0, skalaX = 1) {
 let ostatnia = -1;
 const akronimSl = [...document.querySelectorAll('#akronim span')], akronimOpis = document.getElementById('akronimOpis');
 const AKRONIM_OPIS = ['procesy: jak firma naprawdę pracuje', 'proces osadzony w technologii', 'systemy i dane pod procesami', 'warstwa po warstwie: zarząd, łańcuch wartości, wsparcie', 'podpinasz ją do dowolnego AI: Copilot, ChatGPT, Claude, własny model'];
-let wL = 0, nazwaOn = false;
+let wL = 0, nazwaOn = false, nrKlatki = 0;
 const NW = [0, 0, 0, 0, 0];
 const LAN_T = TB.filter(b => b.typ === 'lan').sort((a, b) => a.x - b.x);
 const procesKulki = Array.from({ length: 9 }, (_, i) => ({ k: kulka(K.procesy, .13), off: i / 9 }));
@@ -933,7 +933,7 @@ etykieta('<b>Technology · technologia</b>systemy i dane, na których stoją pro
 etykieta('<b>Layered · warstwy</b>zarząd · łańcuch wartości · działy wspierające', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[3], [0, 92], '-50%,0');
 etykieta('<b>Intelligence · podpinasz AI</b>Copilot · ChatGPT · Claude · własny model', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[4], [0, 92], '-50%,0');
 function klatka() {
-  const t = zegar();
+  const t = zegar(); nrKlatki++;
   sRaw = spokojnie ? celS() : lerp(sRaw, celS(), .085); s = logika(sRaw);
   if (okAwatary(s) > .01 || okAdres(s) > .5) { if (tRozm == null) tRozm = performance.now(); } else tRozm = null;
   if (!ciagnie && !spokojnie) yawUser *= .985;
@@ -950,7 +950,7 @@ function klatka() {
   const fh = 24 * Math.max(1, (waski ? 1.25 : .9) / aspekt), fw = fh * aspekt;
   const kx = waski ? 0 : fw * (.17 + .05 * okno(s, 2, 2, .6) + .03 * okno(s, 1, 1, .6)), ky = waski ? fh * (.14 - .56 * okno(s, 0, 0, .7) + .1 * okno(s, 16, 16, .6)) : 0;
   cam.left = -fw / 2 - kx; cam.right = fw / 2 - kx; cam.top = fh / 2 - ky; cam.bottom = -fh / 2 - ky;
-  cam.zoom = lerp(A.zoom, B.zoom, f); cam.updateProjectionMatrix();
+  cam.zoom = lerp(A.zoom, B.zoom, f) * (waski ? lerp(A.zm ?? 1, B.zm ?? 1, f) : 1); cam.updateProjectionMatrix();
 
   // --- stany scen ---
   const rozsun = smooth(1.5, 2.3, s) * (1 - smooth(2.6, 3.05, s));
@@ -1197,7 +1197,11 @@ function klatka() {
     if (v < .01) { if (e.el.style.opacity !== '0') e.el.style.opacity = '0'; continue; }
     const [x, y] = ekran(e.kotwica());
     e.el.style.opacity = clamp(v).toFixed(3);
-    const xx = e === czat ? Math.max(waski ? 12 : 0, Math.min(x + e.przesun[0], wym.w - (waski ? 12 : 76) - e.el.offsetWidth)) : x + e.przesun[0];
+    let xx = e === czat ? Math.max(waski ? 12 : 0, Math.min(x + e.przesun[0], wym.w - (waski ? 12 : 76) - e.el.offsetWidth)) : x + e.przesun[0];
+    if (waski && e.wyrownanie.startsWith('-50%')) {            // szeroka, wyśrodkowana etykieta zostaje w ekranie telefonu
+      if (!e.w || nrKlatki % 30 === 0) e.w = e.el.offsetWidth;
+      if (e.w > 120 && e.w < wym.w - 16) xx = Math.max(e.w / 2 + 8, Math.min(xx, wym.w - e.w / 2 - 8));
+    }
     e.el.style.transform = `translate(${xx.toFixed(1)}px,${(y + e.przesun[1]).toFixed(1)}px) translate(${e.wyrownanie})`;
   }
   // rozmowa z firmą: pytania pojawiają się po kolei, każde w innym miejscu, z linią do działu
@@ -1243,7 +1247,7 @@ function klatka() {
     if (rundaKarta.el.dataset.h !== html) { rundaKarta.el.innerHTML = html; rundaKarta.el.dataset.h = html; }
   } else { rundaRingi.forEach(g => g.r.visible = false); rundaLinia.style.opacity = 0; if (rundaOst) { rundaOst[1].sciany.userData.mf.color.copy(rundaOst[1].sciany.userData.fill); rundaOst = null; }
     if (stanyOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); stanyOn = false; } elLicz.textContent = ''; }
-  elStany.style.opacity = (okno(s, 6, 8, .4) + okno(s, 12, 12, .4)).toFixed(3);
+  elStany.style.opacity = (okno(s, waski ? 7 : 6, 8, .4) + okno(s, 12, 12, .4)).toFixed(3);
   // luka → adresat: kto w firmie zna odpowiedź (zanim wejdzie agent AI)
   const fa = okAdres(s) * (1 - .5 * smooth(6.95, 7.2, s));
   adresy.forEach((d, i) => {
