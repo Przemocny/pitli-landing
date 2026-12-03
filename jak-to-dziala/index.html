@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jak działa pitli · mapowanie procesów, rundy i innowacje krok po kroku</title>
+<meta name="description" content="Zobacz krok po kroku, jak wygląda praca z pitli: operator po Twojej stronie, mapowanie procesów, łatanie luk w rundach i droga pomysłu od pracownika do wdrożenia.">
+<link rel="canonical" href="https://przemocny.github.io/pitli-landing/jak-to-dziala/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pitli">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://przemocny.github.io/pitli-landing/jak-to-dziala/">
+<meta property="og:title" content="Jak wygląda praca z pitli, krok po kroku">
+<meta property="og:description" content="Dwa procesy pokazane scena po scenie: mapowanie firmy z łataniem luk i droga pomysłu od pracownika do wdrożenia.">
+<meta property="og:image" content="https://przemocny.github.io/pitli-landing/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Izometryczny rysunek: budynek firmy i jego turkusowy bliźniak w pitli, obok hasło „Twoja firma to budynek”.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak wygląda praca z pitli, krok po kroku">
+<meta name="twitter:description" content="Mapowanie firmy z łataniem luk i droga pomysłu od pracownika do wdrożenia, scena po scenie.">
+<meta name="twitter:image" content="https://przemocny.github.io/pitli-landing/og.png">
+<meta name="theme-color" content="#F0EEE9">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://przemocny.github.io/pitli-landing/jak-to-dziala/","url":"https://przemocny.github.io/pitli-landing/jak-to-dziala/","name":"Jak działa pitli","inLanguage":"pl-PL","isPartOf":{"@id":"https://przemocny.github.io/pitli-landing/#site"},"description":"Praca z pitli krok po kroku: mapowanie procesów, łatanie luk w rundach i droga pomysłu od pracownika do wdrożenia."}
+</script>
+<!-- Podstrona „Jak to działa”: dwa procesy pracy z pitli w scenach 3D. Silnik skopiowany z ../index.html (bez wspólnego modułu). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#F0EEE9; --ink:#14171A; --ink-2:#464B51; --muted:#868A8F; --line:#D8D3C8;
+  --turkus:#85CED1; --turkus-t:#1F7A80;
+  --procesy:#3C8DDE; --agenci:#6B4EE6; --innow:#E0527A; --zarz:#B4673A; --luka:#E8862A;
+  --muted-t:#63676C; --luka-t:#9A520C; --innow-t:#B8325A; --zarz-t:#96522A; --turkus-tx:#1A6A70; --zielony-t:#1E7341;
+  --panel:color-mix(in srgb,var(--bg) 88%,transparent);
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",-apple-system,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+canvas#scena{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y;cursor:grab}
+canvas#scena:active{cursor:grabbing}
+.etykiety{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+svg#strzalki{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1;overflow:visible}
+svg#strzalki line{stroke:var(--luka);stroke-width:1.5;stroke-dasharray:5 4;opacity:0}
+
+/* etykiety przypięte do punktów 3D */
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font:500 12px/1.3 var(--mono);color:var(--ink);opacity:0}
+.lbl.tabliczka{font:600 11px var(--mono);letter-spacing:.08em;color:var(--ink-2);background:var(--bg);padding:1px 4px}
+.lbl.nazwa{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--turkus-tx)}
+.lbl.wezel{font-size:11px;color:var(--ink-2);background:var(--bg);padding:1px 5px;border:1px solid var(--line)}
+.lbl.luka{font:italic 400 16px/1.2 var(--serif);color:var(--ink);background:var(--bg);border:1px solid #D64541;padding:3px 8px}
+.lbl.luka i{display:block;font:600 10.5px var(--mono);font-style:normal;color:#A8302C;letter-spacing:.04em;text-transform:uppercase}
+.lbl.adresat{font:600 11px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--luka);padding:2px 6px}
+.lbl.adresat span{font-weight:500;color:var(--luka-t)}
+.lbl.dymek{white-space:normal;width:230px;font:400 13px/1.4 var(--sans);background:var(--bg);border:1px solid var(--ink);padding:8px 10px;border-radius:2px}
+.lbl.dymek i{display:block;font:500 11px var(--mono);font-style:normal;color:var(--muted-t);margin-bottom:3px}
+.lbl.dymek.ai{border-color:var(--agenci)}.lbl.dymek.ai i{color:var(--agenci)}
+.lbl.dymek.odp{border-color:var(--turkus-t)}.lbl.dymek.odp i{color:var(--turkus-tx)}
+.lbl.dymek.pom{border-color:var(--innow)}.lbl.dymek.pom i{color:var(--innow-t)}
+.lbl.dymek.fakt span{display:block;font:500 11px var(--mono);color:var(--turkus-tx);border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
+.lbl.ikona{width:24px;height:24px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;color:var(--ink)}
+.lbl.ikona.ai{border-color:var(--agenci);color:var(--agenci)}
+.lbl.ikona svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.lbl.karta{background:var(--bg);border:1px solid var(--k,var(--ink));padding:5px 9px;font:11.5px/1.4 var(--mono);color:var(--ink-2)}
+.lbl.karta b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.karta span{display:block}
+.lbl.karta .ok{color:var(--zielony-t)}.lbl.karta .nie{color:var(--luka-t)}
+.lbl.karta .teraz{color:var(--ink);font-weight:600}
+.lbl.czas{width:250px;white-space:normal;background:var(--bg);border:1px solid var(--turkus-t);padding:8px 11px 7px;font:11px/1.4 var(--mono);color:var(--muted-t)}
+.lbl.czas b{display:block;font:600 13px var(--sans);color:var(--ink);margin-bottom:6px}
+.lbl.czas .tor{height:6px;background:color-mix(in srgb,var(--turkus) 30%,var(--bg));position:relative;margin-bottom:4px}
+.lbl.czas .tor i{position:absolute;inset:0;background:var(--turkus-t);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.lbl.czas .konce{display:flex;justify-content:space-between}
+.lbl.brief{width:270px;white-space:normal;background:var(--bg);border:1px solid var(--innow);padding:9px 12px;font:12.5px/1.4 var(--sans);color:var(--ink);box-shadow:5px 5px 0 color-mix(in srgb,var(--innow) 25%,transparent)}
+.lbl.brief b{display:block;font:600 13px var(--sans);margin-bottom:4px}
+.lbl.brief div{border-top:1px solid var(--line);padding:4px 0}
+.lbl.brief div i{display:block;font:600 10.5px var(--mono);font-style:normal;color:var(--innow-t);letter-spacing:.04em;text-transform:uppercase}
+.lbl.brief em{display:block;font:italic 11px var(--sans);color:var(--muted-t);border-top:1px solid var(--line);padding-top:4px}
+.lbl.adres{font:500 11.5px/1.4 var(--mono);color:var(--ink-2);background:var(--bg);border:1px solid var(--innow);padding:5px 9px}
+.lbl.adres b{display:block;font:600 12px var(--sans);color:var(--innow-t)}
+
+/* stałe tabliczki: stany wiedzy (proces A) i lejek pomysłu (proces B) */
+.stany{position:fixed;right:72px;top:96px;z-index:2;pointer-events:none;opacity:0;background:var(--bg);border:1px solid var(--line);padding:9px 12px;font:11.5px/1.7 var(--mono);color:var(--ink-2)}
+.stany b{display:block;font:600 12px var(--sans);color:var(--ink);margin-bottom:2px}
+.stany span{display:flex;align-items:center;gap:7px}
+.stany i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.stany i.cz{background:#D64541}.stany i.zo{background:#E8B931}.stany i.zi{background:#2E9E5B}
+.stany em{display:block;font-style:normal;color:var(--ink);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}
+.stany em:empty{display:none}
+.lejek span i{background:transparent;border:1.5px solid var(--muted)}
+.lejek span.byl i{background:var(--innow);border-color:var(--innow)}
+.lejek span.teraz{color:var(--innow-t);font-weight:600}.lejek span.teraz i{border-color:var(--innow);box-shadow:0 0 0 3px color-mix(in srgb,var(--innow) 25%,transparent)}
+.lejek em{color:var(--muted-t)}
+
+header.pasek{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,3vw,36px);pointer-events:none}
+header.pasek > *{pointer-events:auto}
+.logo{font:600 22px var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:44px}
+.logo svg{width:22px;height:22px}
+.prawa{display:flex;align-items:center;gap:6px}
+.lacze{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font:500 14px var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}
+.lacze:hover{color:var(--turkus-tx);text-decoration-color:var(--turkus-t)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 14px var(--sans);color:var(--bg);background:var(--ink);border:1px solid var(--ink);padding:10px 16px;border-radius:2px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.jasny{background:transparent;color:var(--ink)}
+.btn:hover,.btn.jasny:hover{background:var(--turkus-t);border-color:var(--turkus-t);color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;font:500 14px var(--sans);text-decoration:none}
+.skip:focus{top:12px}
+
+main{position:relative;z-index:2;pointer-events:none}
+section.scena{min-height:130vh;display:flex;align-items:center;padding:0 clamp(18px,5vw,80px)}
+section.scena:last-child{min-height:100vh}
+.panel{pointer-events:auto;max-width:460px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:28px 30px 30px;border:1px solid var(--line);border-radius:2px}
+.panel .nr{font:500 12px var(--mono);color:var(--muted-t);letter-spacing:.02em}
+.panel .nr b{font-weight:600;color:var(--k,var(--ink))}
+.panel h2{font:400 clamp(32px,3.4vw,46px)/1.04 var(--serif);letter-spacing:-.015em;margin:12px 0 16px}
+.panel p{font-size:17px;line-height:1.55;color:var(--ink-2);margin:0 0 12px}
+.panel p:last-child{margin-bottom:0}
+.panel ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.panel li{font-size:15px;line-height:1.45;color:var(--ink-2);padding-left:18px;position:relative}
+.panel li b{font-weight:600;color:var(--ink)}
+.panel li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:1.5px;background:var(--turkus-t)}
+.panel ul + p{margin-top:14px}
+.panel .sciezka{font:500 12px var(--mono);color:var(--turkus-tx);border-top:1px solid var(--line);padding-top:12px;margin-top:16px;overflow-wrap:anywhere}
+.panel .lancuch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font:500 12px var(--mono)}
+.panel .lancuch span{border:1px solid var(--ink);padding:3px 8px}
+.panel .lancuch em{font-style:normal;color:var(--muted-t)}
+.hero .panel{max-width:600px;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+.hero h1{font:400 clamp(40px,5.2vw,76px)/.98 var(--serif);letter-spacing:-.02em;margin:14px 0 22px}
+.hero h1 em{font-style:italic;color:var(--zarz-t)}
+.hero p{font-size:19px;max-width:480px}
+.mapa{display:grid;gap:8px;max-width:480px;margin-top:22px}
+.mapa a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 12px;min-height:52px;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--k,var(--ink));color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.mapa a:hover{border-color:var(--k,var(--ink));transform:translateX(3px)}
+.mapa i{font:600 12px var(--mono);font-style:normal;color:var(--k,var(--ink));min-width:44px}
+.mapa b{font:600 15px var(--sans)}
+.mapa b span{display:block;font:400 13px/1.35 var(--sans);color:var(--ink-2)}
+.mapa u{text-decoration:none;font:500 15px var(--mono);color:var(--muted-t)}
+.akcje{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.podpowiedz{font:500 12px var(--mono);color:var(--muted-t);margin-top:22px}
+
+.os{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:7px;pointer-events:auto}
+.os a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font:500 11px var(--mono);color:var(--muted-t);text-decoration:none;padding:3px 0}
+.os a span{opacity:0;transition:opacity .25s;background:var(--bg);padding:0 4px}
+.os a:hover span,.os a.teraz span,.os a:focus-visible span{opacity:1}
+.os a i{width:7px;height:7px;border:1.5px solid var(--muted);border-radius:50%;transition:all .25s}
+.os a.teraz{color:var(--ink)}
+.os a.teraz i{background:var(--ink);border-color:var(--ink);transform:scale(1.3)}
+.os a.dzial{margin-top:8px}
+.nitka{position:fixed;left:clamp(18px,5vw,80px);bottom:20px;z-index:4;font:500 12px var(--mono);color:var(--turkus-tx);display:flex;align-items:center;gap:8px;pointer-events:none}
+.nitka::before{content:"";width:24px;height:1.5px;background:var(--turkus-t);flex:none}
+.nitka span{color:var(--muted-t)}
+.wyraz{white-space:nowrap}
+.blad{position:fixed;inset:auto 20px 20px auto;z-index:9;font:13px var(--sans);background:var(--bg);border:1px solid var(--ink);padding:10px 14px;display:none}
+
+@media (max-width:760px){
+  header.pasek{padding:10px 14px}
+  .lacze{font-size:13px;padding:0 4px}
+  .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,transparent);padding:18px 18px 20px;max-width:none}
+  .panel h2{font-size:30px;margin:8px 0 10px}
+  .panel p{font-size:15px;margin-bottom:8px}
+  .panel li{font-size:14px}
+  .panel ul{gap:5px}
+  section.scena{align-items:flex-end;padding-bottom:9vh}
+  .hero{align-items:flex-start!important;padding-top:84px!important}
+  .hero h1{font-size:38px;margin:8px 0 12px}
+  .hero p{font-size:15px}
+  .mapa{margin-top:14px;gap:6px}
+  .mapa a{min-height:46px;padding:5px 12px}
+  .mapa b span{display:none}
+  .os,.podpowiedz{display:none}
+  .nitka{bottom:10px;font-size:11px;display:block;right:16px;padding-left:32px;line-height:1.45}
+  .nitka::before{position:absolute;left:0;top:.7em}
+  .nitka span{white-space:nowrap;margin-left:.5em}
+  .lbl.dymek{width:190px;font-size:12px;padding:6px 8px}
+  .lbl.brief{width:230px;font-size:12px}
+  .lbl.czas{width:210px}
+  .lbl.luka{font-size:14px}
+  .lbl.drug,.lbl .dl{display:none!important}
+  .stany{display:none}
+  .stany.lejek{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;left:10px;right:10px;top:62px;font-size:10px;line-height:1.5;padding:4px 8px}
+  .stany.lejek b,.stany.lejek em{display:none}
+  .stany.lejek span{gap:4px}.stany.lejek i{width:7px;height:7px}
+}
+
+/* wejście tekstów: słowo po słowie, potem akapity i przyciski */
+.scena .sl{display:inline-block;opacity:0;transform:translateY(.5em) rotate(1.5deg);transition:opacity .55s ease-out,transform .75s cubic-bezier(.2,.75,.2,1),filter .7s ease-out,color 1.2s ease-out;transition-delay:calc(var(--i) * var(--kr,55ms))}
+[data-anim=opad] .sl{transform:translateY(-.8em)}
+[data-anim=krok]{--kr:150ms}[data-anim=krok] .sl{transform:translateX(-.5em)}
+[data-anim=skala] .sl{transform:scale(.55);transform-origin:50% 80%}
+[data-anim=wznos] .sl{transform:translateY(1.3em)}
+[data-anim=rozmycie] .sl{transform:none;filter:blur(9px)}
+[data-anim=pisanie]{--kr:24ms}[data-anim=pisanie] .sl{transform:none;transition-duration:.12s}
+[data-anim=fiolet] .sl{transform:translateY(.3em);color:var(--agenci)}
+[data-anim=roz] .sl{transform:translateY(.3em);color:var(--innow)}
+[data-anim=stany] .sl{transform:none;color:#D64541}
+.scena.wid[data-anim=stany] .sl{animation:stany 2.4s ease-out both;animation-delay:calc(var(--i) * 90ms)}
+@keyframes stany{0%{color:#D64541}45%{color:#C9A21E}100%{color:var(--ink)}}
+[data-anim=ciecie] h2,[data-anim=podstawa] h2{transition:clip-path 1s cubic-bezier(.6,0,.2,1) .1s}
+.scena[data-anim=ciecie]:not(.wid) h2{clip-path:inset(-10% 100% -10% 0)}
+.scena[data-anim=podstawa]:not(.wid) h2{clip-path:inset(100% -2% -10% -2%)}
+.scena.wid h2{clip-path:inset(-10% -2% -10% -2%)}
+.scena.wid .sl{filter:none}
+.scena .wej{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .7s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--d) * 1ms)}
+.scena .panel{transition:opacity .5s ease-out,transform .7s cubic-bezier(.2,.75,.2,1)}
+.scena:not(.wid) .panel{opacity:0;transform:translateY(18px)}
+.scena.wid .sl,.scena.wid .wej{opacity:1;transform:none}
+.scena.wid[data-anim=fiolet] .sl,.scena.wid[data-anim=roz] .sl,.scena.wid[data-anim=stany] .sl{color:inherit}
+.lancuch span,.lancuch em,.akcje .btn,.mapa a{transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.75,.2,1),border-color .2s}
+.scena:not(.wid) .lancuch span,.scena:not(.wid) .lancuch em,.scena:not(.wid) .akcje .btn,.scena:not(.wid) .mapa a{opacity:0;transform:translateY(8px)}
+[data-anim=brak] .wej,.scena[data-anim=brak] .panel{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion: reduce){
+  .os a span,.os a i,.mapa a,.btn{transition:none}
+  .scena .sl,.scena .wej,.scena .panel,.lancuch span,.lancuch em,.akcje .btn,.mapa a{transition:none!important;animation:none!important;opacity:1!important;transform:none!important;filter:none!important;color:inherit!important}
+  .scena h2{clip-path:none!important}
+}
+</style>
+<noscript><style>.panel,.panel *{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<svg id="strzalki" aria-hidden="true"><defs><marker id="grot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg>
+<div class="etykiety" id="etykiety" aria-hidden="true"></div>
+<div class="stany" id="stany" aria-hidden="true"><b>Stan wiedzy</b><span><i class="cz"></i>brak wiedzy</span><span><i class="zo"></i>odpowiedź do potwierdzenia</span><span><i class="zi"></i>potwierdzone</span><em id="stanyLicz"></em></div>
+<div class="stany lejek" id="lejek" aria-hidden="true"><b>Droga pomysłu</b><span><i></i>zgłoszony</span><span><i></i>oceniony</span><span><i></i>w realizacji</span><span><i></i>wdrożony</span><em>albo odrzucony</em></div>
+
+<a class="skip" href="#s0">Przejdź do treści</a>
+<header class="pasek">
+  <a class="logo" href="../" aria-label="pitli, strona główna"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5V24.7" stroke-width="3"/><path d="M7.5 2.5H13A10 10 0 0 1 20.33 5.7M22.97 13.3A10 10 0 0 1 13 22.5H7.5" stroke-width="3"/><path d="M12.25 9.5H25.2M15.25 9.5v6" stroke-width="2.4"/><circle cx="27.6" cy="9.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="7.5" cy="29.4" r="2.3" fill="currentColor" stroke="none"/></svg>pitli</a>
+  <div class="prawa"><a class="lacze" href="../">Strona główna</a><a class="btn" href="#s19">Umów demo · 30 min</a></div>
+</header>
+
+<nav class="os" id="os" aria-label="Sceny"></nav>
+<div class="nitka" id="nitka">pitli / jak to działa</div>
+<div class="blad" id="blad">Twoja przeglądarka nie uruchomiła grafiki 3D. Treść strony działa bez niej.</div>
+
+<main>
+  <section class="scena hero" id="s0" data-tytul="Jak to działa">
+    <div class="panel">
+      <div class="nr">pitli · jak to działa</div>
+      <h1>Jak wygląda praca z pitli, <em>krok po kroku.</em></h1>
+      <p>Dwa procesy, które uruchamiamy w Twojej firmie. W obu AI pyta i porządkuje, a decyduje człowiek.</p>
+      <nav class="mapa" aria-label="Trzy przepływy">
+        <a href="#s1" style="--k:var(--turkus-t)"><i>A</i><b>Mapowanie i rundy<span>od pustej działki do zielonego działu</span></b><u aria-hidden="true">↓</u></a>
+        <a href="#s13" style="--k:var(--innow-t)"><i>B</i><b>Innowacje<span>od pomysłu pracownika do wdrożenia</span></b><u aria-hidden="true">↓</u></a>
+        <a href="../" style="--k:var(--ink)"><i>całość</i><b>Cyfrowy bliźniak firmy<span>strona główna: po co to wszystko</span></b><u aria-hidden="true">→</u></a>
+      </nav>
+      <div class="podpowiedz">przeciągnij budynek, żeby go obrócić</div>
+    </div>
+  </section>
+
+  <section class="scena" id="s1" data-tytul="A1 · Start">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · mapowanie i rundy · 1 z 12</div>
+      <h2>Na start potrzebujemy czterech rzeczy.</h2>
+      <p>Zaczynamy od pustej działki. Bliźniak powstaje z tego, co wnosisz Ty.</p>
+      <ul><li><b>Operator:</b> jedna osoba po Twojej stronie</li><li><b>Dostęp do ludzi:</b> Teams i telefon</li><li><b>Infrastruktura:</b> Twoja chmura, własne serwery albo nasze</li><li><b>Struktura firmy:</b> działy i kto za co odpowiada</li></ul>
+    </div>
+  </section>
+
+  <section class="scena" id="s2" data-tytul="A2 · Operator">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 2 z 12 · operator</div>
+      <h2>Operator jest Twój. Uczymy go wszystkiego.</h2>
+      <p>Dostaje cały harness, czyli zestaw narzędzi agenta, wszystkie skille i reguły pracy. Pokazujemy, jak pitli działa od środka.</p>
+      <p>Jesteśmy z nim przez pierwsze miesiące. Pomagamy uruchomić proces i wspieramy w bieżącej pracy.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s3" data-tytul="A3 · Mapowanie">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 3 z 12 · mapowanie</div>
+      <h2>Bliźniak rośnie piętro po piętrze.</h2>
+      <p>pitli mapuje firmę dział po dziale: procesy, ich kroki i osoby, które za nie odpowiadają. Każdy element ma swoje miejsce w modelu.</p>
+      <div class="lancuch"><span>Dział</span><em>→</em><span>Proces</span><em>→</em><span>Osoba odpowiedzialna</span></div>
+    </div>
+  </section>
+
+  <section class="scena" id="s4" data-tytul="A4 · Luki">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 4 z 12 · luki</div>
+      <h2>pitli pokazuje, czego model nie wie.</h2>
+      <p>W zmapowanym dziale zapalają się luki, czyli miejsca, w których brakuje wiedzy. Każda luka to konkretne pytanie.</p>
+      <p>Czerwony kolor znaczy: tego jeszcze nie wiemy.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s5" data-tytul="A5 · Diagnoza">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 5 z 12 · diagnoza</div>
+      <h2>Każda luka dostaje adresata.</h2>
+      <p>pitli ustala, czego dokładnie brakuje i kto w firmie zna odpowiedź. Pytanie trafia do jednej, właściwej osoby.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s6" data-tytul="A6 · Rozmowa">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 6 z 12 · rozmowa</div>
+      <h2>Najwyżej dwa pytania. Bez odrywania od pracy.</h2>
+      <p>Agent AI pisze na Teams albo dzwoni. Zadaje najwyżej dwa pytania, a ludzie odpowiadają w trakcie pracy.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s7" data-tytul="A7 · Fakty">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 7 z 12 · fakty</div>
+      <h2>Odpowiedź staje się faktem.</h2>
+      <p>Każda odpowiedź trafia do pitli jako osobny fakt: jedno zdanie, cytat i miejsce w modelu, którego dotyczy.</p>
+      <p>Luka zmienia kolor na żółty. Odpowiedź już jest, czeka na potwierdzenie.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s8" data-tytul="A8 · Analiza AI">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 8 z 12 · analiza AI</div>
+      <h2>AI porządkuje fakty i proponuje zmiany.</h2>
+      <p>AI grupuje fakty i przygotowuje propozycje zmian w modelu procesów. Na tym jego rola się kończy: agent AI niczego w modelu sam nie zapisuje.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s9" data-tytul="A9 · Decyzja">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 9 z 12 · decyzja człowieka</div>
+      <h2>Model zmienia człowiek.</h2>
+      <p>Operator przegląda każdą propozycję i ją przyjmuje albo odrzuca. Dopiero po jego decyzji model się zmienia, a luka robi się zielona.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s10" data-tytul="A10 · Luki maleją">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 10 z 12 · luki maleją</div>
+      <h2>Dział przechodzi z czerwonego w zielony.</h2>
+      <p>Czerwony: brak wiedzy. Żółty: odpowiedź do potwierdzenia. Zielony: potwierdzone.</p>
+      <p>Z każdą decyzją luk ubywa. Widzisz to na bieżąco.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s11" data-tytul="A11 · Kolejna runda">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 11 z 12 · kolejna runda</div>
+      <h2>Potem kolejna runda.</h2>
+      <p>Ten sam dział głębiej albo następny dział. Każda runda idzie tą samą drogą, a budynek zielenieje dział po dziale.</p>
+      <div class="lancuch"><span>luki</span><em>→</em><span>pytania</span><em>→</em><span>fakty</span><em>→</em><span>decyzja</span></div>
+    </div>
+  </section>
+
+  <section class="scena" id="s12" data-tytul="A12 · Koszt">
+    <div class="panel">
+      <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 12 z 12 · koszt</div>
+      <h2>Z czego składa się koszt.</h2>
+      <ul><li><b>Twoja infrastruktura.</b> pitli stoi tam, gdzie zdecydujesz: w Twojej chmurze, na własnych serwerach albo u nas</li><li><b>AI za rozmowy.</b> Płacisz za faktyczne użycie modeli i minuty rozmów</li><li><b>Czas operatora</b> po Twojej stronie</li><li><b>Nasze wsparcie</b> na starcie</li></ul>
+      <p>Kwotę liczymy na demo.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s13" data-tytul="B1 · Pomysł">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · innowacje · 1 z 6</div>
+      <h2>Pracownik ma pomysł. Pisze albo dzwoni.</h2>
+      <p>Ludzie widzą, co w ich pracy da się uprościć. Zgłaszają to do pitli wiadomością albo telefonem, wtedy, gdy pomysł przyjdzie im do głowy.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s14" data-tytul="B2 · Brief">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · 2 z 6 · brief</div>
+      <h2>AI dopytuje i składa brief.</h2>
+      <p>Agent AI zadaje kilka pytań i z odpowiedzi składa krótki brief, słowami autora.</p>
+      <p>AI nie ocenia pomysłów i nie ustawia ich w kolejce. To robią ludzie.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s15" data-tytul="B3 · Zapis">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · 3 z 6 · zapis</div>
+      <h2>Pomysł dostaje adres w procesie.</h2>
+      <p>Brief trafia do bliźniaka i przypina się do kroku procesu, który zmienia. Od razu widać, którego miejsca w firmie dotyczy.</p>
+      <div class="sciezka">firma/obsluga-posprzedazowa/zwroty/zgloszenie</div>
+    </div>
+  </section>
+
+  <section class="scena" id="s16" data-tytul="B4 · Ocena">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · 4 z 6 · ocena</div>
+      <h2>Ocenia kierownik działu.</h2>
+      <p>Pomysł trafia do kierownika działu, którego dotyczy. Kierownik dostaje brief razem z miejscem w procesie i ocenia, czy warto.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s17" data-tytul="B5 · Decyzja">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · 5 z 6 · decyzja</div>
+      <h2>Mała zmiana: kierownik. Większa: zarząd.</h2>
+      <p>Jeśli zmiana mieści się w zakresie kierownika, decyzja zapada na miejscu. Jeśli jest większa, opis idzie do zarządu i to zarząd decyduje.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s18" data-tytul="B6 · Realizacja">
+    <div class="panel">
+      <div class="nr" style="--k:var(--innow-t)"><b>B</b> · 6 z 6 · realizacja</div>
+      <h2>Zatwierdzona zmiana idzie do realizacji.</h2>
+      <p>Na przykład jako ticket do IT albo zmiana w procesie. Po wdrożeniu model się aktualizuje.</p>
+      <div class="lancuch"><span>zgłoszony</span><em>→</em><span>oceniony</span><em>→</em><span>w realizacji</span><em>→</em><span>wdrożony</span><em>albo odrzucony</em></div>
+    </div>
+  </section>
+
+  <section class="scena" id="s19" data-tytul="Demo">
+    <div class="panel">
+      <div class="nr">pitli · demo</div>
+      <h2>Zobacz oba procesy w&nbsp;30&nbsp;minut.</h2>
+      <p>Pokażemy rundę i drogę pomysłu na przykładowej firmie. Policzymy też koszt dla Twojej.</p>
+      <div class="akcje"><a class="btn" href="mailto:kontakt@example.com?subject=Demo%20pitli%20(30%20min)">Umów demo · 30 min</a><a class="btn jasny" href="../">← Strona główna</a></div>
+    </div>
+  </section>
+</main>
+
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------- kolory z CSS (jedno źródło) ----------
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const K = Object.fromEntries(['bg', 'ink', 'ink-2', 'muted', 'line', 'turkus', 'turkus-t', 'procesy', 'agenci', 'innow', 'zarz', 'luka'].map(n => [n, new THREE.Color(css('--' + n))]));
+const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- narzędzia ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const okno = (s, a, b, f = .35) => smooth(a - f, a, s) * (1 - smooth(b, b + f, s)); // 0→1 w [a,b] z miękkimi brzegami
+const lerp = (a, b, t) => a + (b - a) * t;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const swiat = o => o.getWorldPosition(V(0, 0, 0));
+const luk = (a, b, k, h) => { const p = a.clone().lerp(b, k); p.y += Math.sin(k * Math.PI) * h; return p; };   // lot po łuku z a do b
+
+// ---------- renderer ----------
+const canvas = document.getElementById('scena');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, powerPreference: 'high-performance' }); }
+catch (e) { document.getElementById('blad').style.display = 'block'; throw e; }
+const DOTYK = matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, DOTYK ? 1.5 : 2));
+const scene = new THREE.Scene();
+scene.background = K.bg.clone();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -300, 300);
+
+// bryła rysowana liniami: wypełnienie (ukrywa linie za nią) + krawędzie
+function bryla(w, h, d, { line = K.ink, fill = K.bg } = {}) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const mf = new THREE.MeshBasicMaterial({ color: fill.clone(), transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const ml = new THREE.LineBasicMaterial({ color: line, transparent: true });
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(g, mf), new THREE.LineSegments(new THREE.EdgesGeometry(g), ml));
+  grp.userData = { mf, ml, fill: fill.clone() };
+  return grp;
+}
+function alfa(grp, linie, wypelnienie = linie) {
+  const { mf, ml } = grp.userData;
+  ml.opacity = linie; mf.opacity = wypelnienie; mf.depthWrite = wypelnienie > .9;
+  grp.visible = linie > .01;
+}
+// scalanie: kilka części o wspólnym rodzicu w jednym draw callu. Każda część dostaje swój zakres wierzchołków z kolorem RGBA;
+// jej stan (kolor, przezroczystość, widoczność właściciela) dalej trzyma jej własny materiał i grupa, które animacja zmienia —
+// przed renderem przepisujemy go do wierzchołków (przepiszScalone). Części muszą stać w miejscu względem rodzica.
+function scal(rodzic, czesci, Rodzaj, opcje = {}) {
+  rodzic.updateWorldMatrix(true, false);
+  const doRodzica = rodzic.matrixWorld.clone().invert();
+  const geo = mergeGeometries(czesci.map(({ obiekt }) => { obiekt.updateWorldMatrix(true, false); return obiekt.geometry.clone().applyMatrix4(doRodzica.clone().multiply(obiekt.matrixWorld)); }));
+  let start = 0;
+  const sekcje = czesci.map(({ obiekt, wlasciciel = null }) => { const n = obiekt.geometry.attributes.position.count, sk = { m: obiekt.material, wlasciciel, start, n, a: -1 }; start += n; return sk; });
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(start * 4), 4));
+  const Material = Rodzaj === THREE.Mesh ? THREE.MeshBasicMaterial : THREE.LineBasicMaterial;
+  const obiekt = new Rodzaj(geo, new Material({ vertexColors: true, transparent: true, alphaTest: .005, ...opcje })); // alphaTest: ukryta część nie zapisuje głębi
+  rodzic.add(obiekt);
+  return { obiekt, sekcje };
+}
+// część widać tak samo jak przed scaleniem: właściciel widoczny i przezroczystość ≥ .01 (próg z ukrywania w klatka())
+const alfaCzesci = sk => (!sk.wlasciciel || sk.wlasciciel.visible) && sk.m.opacity >= .01 ? sk.m.opacity : 0;
+function przepiszScalone({ obiekt, sekcje }) {
+  const kol = obiekt.geometry.attributes.color;
+  let zmiana = false;
+  for (const sk of sekcje) {
+    const a = alfaCzesci(sk), { r, g, b } = sk.m.color;
+    if (sk.a === a && sk.r === r && sk.g === g && sk.b === b) continue;
+    Object.assign(sk, { a, r, g, b }); zmiana = true;
+    for (let i = sk.start; i < sk.start + sk.n; i++) kol.setXYZW(i, r, g, b, a);
+  }
+  if (zmiana) kol.needsUpdate = true;
+  obiekt.visible = sekcje.some(sk => sk.a > 0);
+  if (obiekt.isMesh) obiekt.material.depthWrite = sekcje.some(sk => sk.a > 0 && sk.m.depthWrite);
+}
+// wspólna sfera otaczająca o zadanym środku = ta sama głębokość przy sortowaniu przezroczystych; przy remisie pierwszy rysuje się
+// starszy obiekt, więc wypełnienie wchodzi przed linie — jak w bryla()
+function wspolnaSfera(srodek, ...obiekty) {
+  const r = Math.max(...obiekty.map(({ geometry: g }) => { g.computeBoundingSphere(); return g.boundingSphere.center.distanceTo(srodek) + g.boundingSphere.radius; }));
+  obiekty.forEach(o => o.geometry.boundingSphere = new THREE.Sphere(srodek.clone(), r));
+}
+function linia(punkty, kolor, { przerywana = false } = {}) {
+  const g = new THREE.BufferGeometry().setFromPoints(punkty);
+  const m = przerywana ? new THREE.LineDashedMaterial({ color: kolor, transparent: true, dashSize: .18, gapSize: .14 })
+                       : new THREE.LineBasicMaterial({ color: kolor, transparent: true });
+  const l = new THREE.Line(g, m);
+  if (przerywana) l.computeLineDistances();
+  return l;
+}
+const prostokat = (w, d, y) => [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2], [-w / 2, -d / 2]].map(([x, z]) => V(x, y, z));
+function grot(kolor, r = .09, h = .26) { return new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), new THREE.MeshBasicMaterial({ color: kolor, transparent: true })); }
+function kulka(kolor, r = .08) { return new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: kolor, transparent: true })); }
+function pierscien(r0, r1) { const m = new THREE.MeshBasicMaterial({ color: K.luka.clone(), transparent: true, side: THREE.DoubleSide, depthTest: false });
+  const r = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 40), m); r.renderOrder = 5; return { r, m }; }
+function osmioscian(r) { const m = new THREE.MeshBasicMaterial({ color: K.innow.clone(), transparent: true }); const o = new THREE.Mesh(new THREE.OctahedronGeometry(r), m); scene.add(o); return { o, m }; }
+
+// ludzik: sylwetka z obrotu (nogi, biodra, ramiona) + głowa; warianty wzrostu, tuszy, koloru, laptopa
+const PROFIL = [[0, 0], [.1, 0], [.11, .04], [.1, .3], [.13, .36], [.15, .44], [.19, .54], [.2, .6], [.17, .66], [.08, .7], [.06, .73], [0, .73]];
+const KOLORY_LUDZI = [K.ink, K['ink-2'], K.ink, K.muted, K['ink-2']];
+let nrLudzika = 0;
+const materialyLudzi = [];
+function ludzik(kolor, { wzrost, tusza, laptop, skala = 1 } = {}) {
+  const n = nrLudzika++;
+  kolor = kolor || KOLORY_LUDZI[n % KOLORY_LUDZI.length];
+  wzrost = wzrost ?? [1, .92, 1.08, .97, 1.04][n % 5];
+  tusza = tusza ?? [1, 1.12, .92, 1.05, .96][(n * 3) % 5];
+  laptop = laptop ?? n % 3 === 1;
+  const m = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, side: THREE.DoubleSide });
+  const g = new THREE.Group();
+  const czesci = [new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), new THREE.SphereGeometry(.1, 14, 10).translate(0, .84, 0)];
+  if (laptop) czesci.push(new THREE.BoxGeometry(.3, .03, .2).rotateX(-.5).translate(0, .5, .2));
+  g.add(new THREE.Mesh(mergeGeometries(czesci), m)); // sylwetka, głowa i laptop w jednej siatce
+  g.scale.set(skala, wzrost * skala, skala);
+  g.rotation.y = (n * 1.7) % (Math.PI * 2);
+  g.userData.m = m; materialyLudzi.push(m);
+  return g;
+}
+// agent AI: fioletowy ludzik z aureolą
+function agentAI(skala = 1) {
+  const a = ludzik(K.agenci, { wzrost: 1, tusza: .9, laptop: false, skala });
+  const aura = new THREE.Mesh(new THREE.TorusGeometry(.17, .018, 8, 32), new THREE.MeshBasicMaterial({ color: K.agenci, transparent: true }));
+  aura.rotation.x = Math.PI / 2; aura.position.y = 1.08; a.add(aura);
+  a.userData.aura = aura;
+  return a;
+}
+// przezroczystość dowolnego obiektu sceny: bryły, ludzika albo pojedynczej siatki / linii
+function widac(o, a) {
+  if (o.userData.mf) return alfa(o, a);
+  if (o.userData.m) { o.userData.m.opacity = a; if (o.userData.aura) o.userData.aura.material.opacity = a; return; }
+  o.material.opacity = a;
+}
+
+// ---------- etykiety HTML zakotwiczone w 3D ----------
+const warstwaEtykiet = document.getElementById('etykiety');
+const etykiety = [];
+function etykieta(html, klasa, kotwica, widocznosc, przesun = [0, 0], wyrownanie = '0,-100%') {
+  const el = document.createElement('div');
+  el.className = 'lbl ' + klasa; el.innerHTML = html;
+  warstwaEtykiet.appendChild(el);
+  const e = { el, kotwica, widocznosc, przesun, wyrownanie };
+  etykiety.push(e); return e;
+}
+const wpisz = (e, h) => { if (e.el.dataset.h !== h) { e.el.innerHTML = h; e.el.dataset.h = h; } };
+const svg = document.getElementById('strzalki');
+function liniaSvg() { const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('marker-end', 'url(#grot)'); svg.appendChild(ln); return ln; }
+const IKONY = {
+  Teams: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></svg>',
+  telefon: '<svg viewBox="0 0 24 24"><path d="M7 3.5l3 3.2-2 2.1a12 12 0 0 0 7.2 7.2l2.1-2 3.2 3-2.2 2.6C11.4 19.8 4.2 12.6 4.4 5.7z"/></svg>'
+};
+
+// ---------- czas: numer sceny z ułamkiem (s) i zegary scen, które grają w czasie, nie w scrollu ----------
+let s = 0;
+const t0 = performance.now();
+const zegar = () => spokojnie ? 1.5 : (performance.now() - t0) / 1000;
+// stan końcowy każdej sceny czasowej: pokazywany od razu przy ograniczonym ruchu
+const KONIEC = { 2: 9, 3: 9, 6: 1.5, 7: 11, 8: 12, 9: 12, 10: 9, 11: 30.5, 13: 3, 14: 10, 15: 9, 16: 9, 17: 9, 18: 9 };
+const wejscia = {}, U = {};
+function czas(k) {   // sekundy od wejścia w scenę k
+  if (Math.abs(s - k) > .6) { wejscia[k] = null; return 0; }
+  if (spokojnie) return KONIEC[k];
+  if (window.__U != null) return window.__U;
+  return (performance.now() - (wejscia[k] ??= performance.now())) / 1000;
+}
+
+// ---------- budynek: góra (zarząd, kontroling), środek (łańcuch wartości), dół (wsparcie) ----------
+const W = 10, D = 8, H = 1.7, OP_Y = 2 * H;
+const POZIOMY = [{ y: 0, h: H }, { y: H, h: H }, { y: 2 * H, h: 2 * H }, { y: 4 * H, h: H }];
+const BLOKI = [
+  { n: 'IT', tag: 'IT', poz: 0, x: -2, w: 6, d: D, typ: 'wsp' },
+  { n: 'Administracja', tag: 'ADMINISTRACJA', poz: 0, x: 3, w: 4, d: D, typ: 'wsp' },
+  { n: 'Finanse', tag: 'FINANSE', poz: 1, x: -2, w: 6, d: D, typ: 'wsp' },
+  { n: 'HR', tag: 'HR', poz: 1, x: 3, w: 4, d: D, typ: 'wsp' },
+  { n: 'Marketing', poz: 2, x: -4, w: 2, d: D, typ: 'lan', k: 0 },
+  { n: 'Sprzedaż', poz: 2, x: -2, w: 2, d: D, typ: 'lan', k: 1 },
+  { n: 'Realizacja zamówień', poz: 2, x: 0, w: 2, d: D, typ: 'lan', k: 2 },
+  { n: 'Logistyka', poz: 2, x: 2, w: 2, d: D, typ: 'lan', k: 3 },
+  { n: 'Obsługa posprzedażowa', poz: 2, x: 4, w: 2, d: D, typ: 'lan', k: 4 },
+  { n: 'Zarząd', tag: 'ZARZĄD', poz: 3, x: -1.6, w: 6, d: 6, typ: 'gora' },
+  { n: 'Kontroling', tag: 'KONTROLING', poz: 3, x: 3.3, w: 3.4, d: 6, typ: 'gora' }
+];
+const nrBloku = n => BLOKI.findIndex(b => b.n === n);
+const FOK = nrBloku('Obsługa posprzedażowa'), IDX_ZARZ = nrBloku('Zarząd'), IDX_IT = nrBloku('IT');
+
+function zbudujBudynek(styl) {
+  const grupa = new THREE.Group(); scene.add(grupa);
+  const bloki = BLOKI.map(b => {
+    const h = POZIOMY[b.poz].h, grp = new THREE.Group();
+    const sciany = bryla(b.w, h, b.d, { line: styl.line, fill: styl.fill }); sciany.position.y = h / 2; grp.add(sciany);
+    const pts = [], rzedy = Math.round(h / H);
+    for (let r = 0; r < rzedy; r++) {
+      const y0 = r * H + .42, y1 = r * H + H - .34;
+      const nx = Math.max(1, Math.round(b.w / 1.25)), nz = Math.round(b.d / 1.25);
+      for (let k = 0; k < nx; k++) { const x = -b.w / 2 + (k + .5) * b.w / nx; pts.push(V(x - .2, y0, b.d / 2 + .01), V(x - .2, y1, b.d / 2 + .01), V(x + .2, y0, b.d / 2 + .01), V(x + .2, y1, b.d / 2 + .01)); }
+      for (let k = 0; k < nz; k++) { const z = -b.d / 2 + (k + .5) * b.d / nz; pts.push(V(b.w / 2 + .01, y0, z - .2), V(b.w / 2 + .01, y1, z - .2), V(b.w / 2 + .01, y0, z + .2), V(b.w / 2 + .01, y1, z + .2)); }
+      if (r > 0) { const y = r * H; pts.push(V(-b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, -b.d / 2)); }
+    }
+    const mo = new THREE.LineBasicMaterial({ color: styl.line, transparent: true, opacity: .35 });
+    const okna = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), mo); grp.add(okna);
+    const strop = bryla(b.w + .2, .12, b.d + .2, { line: styl.line, fill: styl.fill }); strop.position.y = h + .06; grp.add(strop);
+    const strzalka = [];
+    if (b.typ === 'lan') { // łańcuch wartości: strzałka przepływu na elewacji segmentu
+      const y = h - .17, z = b.d / 2 + .03;
+      const l = linia([V(-b.w / 2 + .12, y, z), V(b.w / 2 - .2, y, z)], K.procesy); grp.add(l);
+      const g = grot(K.procesy, .07, .2); g.position.set(b.w / 2 - .14, y, z); g.rotation.z = -Math.PI / 2; grp.add(g);
+      strzalka.push(l, g);
+    }
+    const [wypS, linS] = sciany.children, [wypT, linT] = strop.children, gorne = [linT, okna, ...strzalka.filter(o => o.isLine)];
+    // cały blok w dwóch draw callach (wypełnienia + linie); włączany w klatkach, w których kolejność rysowania nie zmienia obrazu
+    // (wybierzScalenie). Grupa w miejscu ścian: środek ścian = sortowanie jak dawne krawędzie ścian.
+    const warstwa = new THREE.Group(); warstwa.position.copy(sciany.position); grp.add(warstwa);
+    const calosc = {
+      wyp: scal(warstwa, [{ obiekt: wypS, wlasciciel: sciany }, { obiekt: wypT, wlasciciel: strop }], THREE.Mesh, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+      lin: scal(warstwa, [linS, ...gorne].map(obiekt => ({ obiekt, wlasciciel: obiekt === linS ? sciany : strop })), THREE.LineSegments)
+    };
+    wspolnaSfera(V(0, 0, 0), calosc.wyp.obiekt, calosc.lin.obiekt);
+    // w pozostałych klatkach: krawędzie stropu, okna i linia strzałki w jednym LineSegments
+    const linieStropu = scal(strop, gorne.map(obiekt => ({ obiekt })), THREE.LineSegments);
+    gorne.forEach(o => o.removeFromParent());
+    wypT.geometry.computeBoundingSphere(); wspolnaSfera(wypT.geometry.boundingSphere.center, linieStropu.obiekt);
+    grupa.add(grp);
+    return { ...b, h, grp, sciany, strop, okna: mo, strzalka, calosc, linieStropu };
+  });
+  return { grupa, bloki };
+}
+const blizniak = zbudujBudynek({ line: K['turkus-t'], fill: K.bg.clone().lerp(K.turkus, .14) });
+const TB = blizniak.bloki;
+const naBloku = (b, x, y, z) => b.grp.localToWorld(V(x, y, z));
+const ZIELONY = new THREE.Color('#2E9E5B');
+// stan informacji: 0 brak wiedzy (czerwony) → 1 odpowiedź do potwierdzenia (żółty) → 2 potwierdzone (zielony)
+const ST_CZ = new THREE.Color('#D64541'), ST_ZO = new THREE.Color('#E8B931');
+const kolorStanu = (v, out = new THREE.Color()) => v <= 1 ? out.copy(ST_CZ).lerp(ST_ZO, Math.max(0, v)) : out.copy(ST_ZO).lerp(ZIELONY, Math.min(1, v - 1));
+
+// ---------- A1: pusta działka i cztery rzeczy na start ----------
+const dzialka = linia(prostokat(W + 1.4, D + 1.4, .02), K['ink-2'], { przerywana: true }); scene.add(dzialka);
+const okStart = (s, i) => smooth(.5 + i * .09, .74 + i * .09, s) * (1 - smooth(2.35, 2.6, s));
+// stanowisko operatora: operator, biurko, obok konsultant z zespołu pitli; wraca w scenie kosztu (A12)
+const POZ_OPERATORA = V(2.9, 0, 2.9), POZ_KOSZTU = V(3.2, 0, 5);
+const stanowisko = new THREE.Group(); scene.add(stanowisko);
+const operator = ludzik(K.ink, { wzrost: 1.04, tusza: 1, laptop: true, skala: 1.3 }); operator.rotation.y = .5;
+const biurkoOp = bryla(1.1, .5, .65); biurkoOp.position.set(.95, .25, -.1);
+const konsultant = ludzik(K['turkus-t'], { wzrost: 1, tusza: .95, laptop: false, skala: 1.3 }); konsultant.position.set(-.85, 0, .55);
+stanowisko.add(operator, biurkoOp, konsultant);
+const KLOCKI = [['harness', 'narzędzia agenta', K.agenci], ['skille', 'gotowe umiejętności', K.agenci], ['reguły pracy', 'co wolno, a czego nie', K.ink]];
+const klocki = KLOCKI.map(([n, opis, kolor], i) => { const b = bryla(.5, .36, .5, { line: kolor, fill: K.bg.clone().lerp(kolor, .22) }); stanowisko.add(b);
+  const cel = V(-1 + i * .9, .18, 2.6 - i * .9), nad = i === 1;   // w rzędzie w poprzek ekranu; środkowy podpis nad klockiem
+  etykieta(`<b>${n}</b><span class="dl">${opis}</span>`, 'karta', () => swiat(b), s => okno(s, 2, 2, .4) * smooth(.5 + i * .7, 1 + i * .7, U[2]), nad ? [0, -18] : [0, 16], nad ? '-50%,-100%' : '-50%,0').el.style.setProperty('--k', i < 2 ? 'var(--agenci)' : 'var(--ink)');
+  return { b, cel, i }; });
+// dostęp do ludzi, infrastruktura, struktura firmy
+function rekwizyt(x, z, czesci) { const g = new THREE.Group(); g.position.set(x, 0, z); g.add(...czesci); scene.add(g); return { g, czesci }; }
+const ludzieStart = rekwizyt(-3.1, 2.7, [[-.5, .2], [.1, -.25], [.65, .25]].map(([x, z]) => { const l = ludzik(null, { laptop: false, skala: 1.15 }); l.position.set(x, 0, z); return l; }));
+const infraStart = rekwizyt(-3.2, -3, [0, 1, 2].map(k => { const b = bryla(1.6, .36, 1.1, { line: K['turkus-t'], fill: K.bg.clone().lerp(K.turkus, .2) }); b.position.y = .2 + k * .42; return b; }));
+const strukturaStart = (() => {
+  const gora = bryla(.7, .3, .5, { line: K.zarz }); gora.position.y = 1.55;
+  const dol = [-.95, 0, .95].map(x => { const b = bryla(.6, .3, .45); b.position.set(x, .45, 0); return b; });
+  const pts = [V(0, 1.4, 0), V(0, 1, 0), V(-.95, 1, 0), V(.95, 1, 0), ...[-.95, 0, .95].flatMap(x => [V(x, 1, 0), V(x, .6, 0)])];
+  const lacza = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: K.ink, transparent: true }));
+  return rekwizyt(3.2, -2.6, [gora, ...dol, lacza]);
+})();
+const START = [
+  { n: 'operator', opis: 'osoba po Twojej stronie', kot: () => swiat(stanowisko).add(V(.5, 0, .5)) },
+  { n: 'dostęp do ludzi', opis: 'Teams i telefon', kot: () => swiat(ludzieStart.g).add(V(.3, 0, .5)) },
+  { n: 'infrastruktura', opis: 'Twoja chmura, własne serwery albo nasze', kot: () => swiat(infraStart.g).add(V(0, 1.5, 0)), nad: true },
+  { n: 'struktura firmy', opis: 'działy i kto za co odpowiada', kot: () => swiat(strukturaStart.g).add(V(.3, 0, .5)) }
+];   // podpis pod rekwizytem; tylko infrastruktura (z tyłu działki) ma go nad sobą, żeby podpisy się nie stykały
+START.forEach((r, i) => etykieta(`<b>${r.n}</b><span class="dl">${r.opis}</span>`, 'karta', r.kot, s => okStart(s, i) * (1 - smooth(1.4, 1.65, s)), r.nad ? [0, -6] : [0, 10], r.nad ? '-50%,-100%' : '-50%,0'));
+['Teams', 'telefon'].forEach((k, i) => etykieta(IKONY[k], 'ikona drug', () => swiat(ludzieStart.g).add(V(-.35 + i * .7, 1.2, 0)), s => okStart(s, 1) * (1 - smooth(1.4, 1.65, s)), [0, 0], '-50%,-100%'));
+// A2: kto jest kim i jak długo jesteśmy razem
+etykieta('<b>operator</b><span class="dl">Twój człowiek</span>', 'karta', () => swiat(operator).add(V(0, 1.5, 0)), s => okno(s, 2, 2, .35), [10, -4], '0,-100%');
+etykieta('<b>zespół pitli</b><span class="dl">uczy i wspiera</span>', 'karta', () => swiat(konsultant).add(V(0, 1.45, 0)), s => okno(s, 2, 2, .35) * smooth(1.5, 1.8, s), [-10, -4], '-100%,-100%').el.style.setProperty('--k', 'var(--turkus-t)');
+const osCzasu = etykieta('<b>z Tobą przez pierwsze miesiące</b><div class="tor"><i></i></div><div class="konce"><span>start</span><span>np. pół roku</span></div>', 'czas',
+  () => stanowisko.localToWorld(V(0, 0, 2.4)), s => okno(s, 2, 2, .35), [0, 78], '-50%,0');
+
+// ---------- A3: osoby odpowiedzialne przy działach ----------
+const odpowiedzialni = TB.map(b => { const l = ludzik(K.ink, { laptop: false, skala: 1.15 }); l.position.set(b.w / 2 - .5, .05, b.d / 2 + .45); l.rotation.y = 0; b.grp.add(l); return l; });
+const KROKI_MAPY = ['działy', 'procesy', 'osoby odpowiedzialne'];
+const etMapa = etykieta('', 'karta drug', () => V(W / 2, 0, D / 2), s => okno(s, 3, 3, .4), [0, 34], '-50%,0');
+etMapa.el.style.setProperty('--k', 'var(--turkus-t)');
+TB.forEach(b => etykieta(b.typ === 'lan' ? '0' + (b.k + 1) : b.tag, 'tabliczka drug', () => naBloku(b, 0, b.h - (b.typ === 'lan' ? .55 : .3), b.d / 2 + .02), s => okno(s, 3, 3, .4) * smooth(.9, 1, b.grp.scale.y), [0, 0], '-50%,-50%'));
+
+// ---------- dział rozłożony w piętro: proces, ludzie, luki ----------
+const scenaDzialu = new THREE.Group(); scenaDzialu.position.y = OP_Y; scene.add(scenaDzialu);
+const WEZLY = [{ n: 'Zgłoszenie', p: [-3.8, -.6] }, { n: 'Weryfikacja', p: [-2, -2.4] }, { n: 'Decyzja', p: [0, -3] }, { n: 'Zwrot środków', p: [2.2, -2.6] }, { n: 'Zamknięcie', p: [3.9, -1] }];
+const proces = new THREE.Group(); proces.position.y = .14; scenaDzialu.add(proces);
+const wezly = WEZLY.map(w => { const b = bryla(1.15, .38, .78, { line: K.procesy }); b.position.set(w.p[0], .19, w.p[1]); proces.add(b); return { b, w }; });
+const strzalki = [], paczki = [];
+WEZLY.slice(1).forEach((w, i) => {
+  const A = V(WEZLY[i].p[0], .19, WEZLY[i].p[1]), B = V(w.p[0], .19, w.p[1]);
+  const dir = B.clone().sub(A).normalize(), A2 = A.clone().addScaledVector(dir, .7), B2 = B.clone().addScaledVector(dir, -.7);
+  const l = linia([A2, B2], K.procesy); proces.add(l); strzalki.push(l);
+  const g = grot(K.procesy); g.position.copy(B2); g.quaternion.setFromUnitVectors(V(0, 1, 0), dir); proces.add(g); strzalki.push(g);
+  const pk = kulka(K.procesy, .07); proces.add(pk); paczki.push({ pk, A: A2, B: B2, off: i * .37 });
+});
+const OSOBY = [{ n: 'Marek', rola: 'magazyn', p: [-2, 3] }, { n: 'Ewa', rola: 'reklamacje', p: [.25, 2.25] }, { n: 'Ola', rola: 'finanse', p: [3, 1.5] }];
+const pracownicy = OSOBY.map(o => { const biurko = bryla(.9, .42, .55); biurko.position.set(o.p[0] + .35, .21, o.p[1]); scenaDzialu.add(biurko);
+  const l = ludzik(null, { laptop: false }); l.position.set(o.p[0] - .45, .02, o.p[1] + .1); scenaDzialu.add(l); return { biurko, l, o }; });
+const okDzial = s => smooth(3.55, 4, s) * (1 - smooth(9.4, 9.85, s));          // dział rozłożony w procesie A
+const okPomysly = s => smooth(12.55, 13, s) * (1 - smooth(17.45, 17.9, s));    // i drugi raz w procesie B
+wezly.forEach(w => etykieta(w.w.n, 'wezel drug', () => swiat(w.b).add(V(0, .5, 0)), s => okno(s, 4, 5.3, .3) + okno(s, 15, 16, .3)));
+etykieta('dział w bliźniaku · obsługa posprzedażowa', 'nazwa drug', () => scenaDzialu.localToWorld(V(W / 2, 0, D / 2)), s => okno(s, 4, 9, .3) + okno(s, 13, 16, .3), [0, 14], '-50%,0');
+
+// luki: czego model nie wie; rozmowy: kto zna odpowiedź i co odpowiedział (dane przykładowe)
+const LUKI = [
+  { wezel: 2, q: 'kto zatwierdza zwrot?', kto: 1, kanal: 'Teams', pyt: ['Kto zatwierdza zwrot?', 'A gdy tej osoby nie ma?'], odp: ['Kierownik zmiany.', 'Wtedy ja, do ustalonej kwoty.'] },
+  { wezel: 1, q: 'co, gdy brakuje paragonu?', kto: 0, kanal: 'telefon', pyt: ['Co robisz, gdy klient nie ma paragonu?'], odp: ['Szukam zamówienia po numerze telefonu.'] },
+  { wezel: 3, q: 'kiedy pieniądze wracają do klienta?', kto: 2, kanal: 'Teams', pyt: ['Kiedy pieniądze wracają do klienta?', 'Od czego to zależy?'], odp: ['Zwykle w kilka dni.', 'Od formy płatności.'] }
+];
+const luki = LUKI.map((L, i) => { const p = pierscien(.62, .72); p.r.rotation.x = -Math.PI / 2; p.r.position.set(WEZLY[L.wezel].p[0], .16, WEZLY[L.wezel].p[1]); scenaDzialu.add(p.r);
+  etykieta(`<i>luka</i>${L.q}`, 'luka' + (i ? ' drug' : ''), () => swiat(p.r), s => okno(s, 4, 5.35, .3) * smooth(3.75 + i * .1, 3.95 + i * .1, s), ...[[[14, -30], '0,-100%'], [[-14, -30], '-100%,-100%'], [[34, 8], '0,-50%']][i]);
+  return { ...p, L, v: 0 }; });
+const skaner = new THREE.Mesh(new THREE.PlaneGeometry(D + 1, 2.2), new THREE.MeshBasicMaterial({ color: K['turkus-t'], transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+skaner.rotation.y = Math.PI / 2; skaner.position.y = 1.1; scenaDzialu.add(skaner);
+const krawedzSkanera = linia([V(0, 0, -(D + 1) / 2), V(0, 2.2, -(D + 1) / 2), V(0, 2.2, (D + 1) / 2), V(0, 0, (D + 1) / 2)], K['turkus-t']); scenaDzialu.add(krawedzSkanera);
+// A5: luka → konkretny człowiek
+const okAdres = s => smooth(4.45, 4.75, s) * (1 - smooth(5.4, 5.6, s));
+const adresy = LUKI.map(L => { const o = OSOBY[L.kto];
+  etykieta(`${o.n}<span class="dl"> · ${o.rola}</span>`, 'adresat', () => swiat(pracownicy[L.kto].l), okAdres, [0, 8], '-50%,0');
+  return { L, ln: liniaSvg() }; });
+
+// A6: agent AI obok człowieka, najwyżej dwa pytania; rozmowy idą po kolei
+const CZ = { we: .4, pyt: 2.1, odp: 1.7, wy: .4, przerwa: 1 };
+const dlugosc = r => CZ.we + r.pyt.length * (CZ.pyt + CZ.odp) + CZ.wy;
+const STARTY = LUKI.map((r, i) => LUKI.slice(0, i).reduce((a, q) => a + dlugosc(q) + CZ.przerwa, .3));
+const CYKL = STARTY[STARTY.length - 1] + dlugosc(LUKI[LUKI.length - 1]) + CZ.przerwa + 2;
+function faza(r, u) {
+  if (u < 0 || u > dlugosc(r)) return { typ: 'brak' };
+  if (u < CZ.we) return { typ: 'wejscie', p: u / CZ.we };
+  let t = u - CZ.we;
+  for (let k = 0; k < r.pyt.length; k++) {
+    if (t < CZ.pyt) return { typ: 'pyt', k, p: t / CZ.pyt }; t -= CZ.pyt;
+    if (t < CZ.odp) return { typ: 'odp', k, p: t / CZ.odp }; t -= CZ.odp;
+  }
+  return { typ: 'wyjscie', p: clamp(t / CZ.wy) };
+}
+const okRozmowy = s => okno(s, 6, 6, .4);
+const fazaRozmowy = i => faza(LUKI[i], U[6] % CYKL - STARTY[i]);
+const awatary = LUKI.map((L, i) => {
+  const a = agentAI(), czl = pracownicy[L.kto].l, dolny = i === 1;
+  a.position.set(OSOBY[L.kto].p[0] - 1.25, .3, OSOBY[L.kto].p[1] + .75); scenaDzialu.add(a);
+  const bq = etykieta('', 'dymek ai', () => swiat(a).add(V(0, dolny ? .1 : 1.3, 0)), s => fazaRozmowy(i).typ === 'pyt' ? okRozmowy(s) : 0, dolny ? [16, 10] : [16, -8], dolny ? '0,0' : '0,-100%');
+  const ba = etykieta('', 'dymek odp', () => swiat(czl).add(V(0, 1.1, 0)), s => fazaRozmowy(i).typ === 'odp' ? okRozmowy(s) : 0, [10, -6]);
+  const trwa = s => fazaRozmowy(i).typ !== 'brak' ? okRozmowy(s) : 0;
+  etykieta(IKONY[L.kanal], 'ikona ai', () => swiat(a).add(V(0, 1.25, 0)), trwa, [0, -4], '-50%,-100%');
+  etykieta(IKONY[L.kanal], 'ikona', () => swiat(czl).add(V(0, 1.2, 0)), trwa, [0, -4], '-50%,-100%');
+  return { a, czl, L, i, bq, ba };
+});
+
+// A7: odpowiedzi jako kostki faktów na tacy pitli; A8: AI układa je w grupy i proponuje zmiany; A9: operator decyduje
+const TACA = V(.3, .07, -.3);
+const taca = bryla(3.2, .1, 1.3, { line: K['turkus-t'], fill: K.bg.clone().lerp(K.turkus, .3) }); taca.position.copy(TACA); scenaDzialu.add(taca);
+const FAKTY = LUKI.flatMap((L, i) => L.odp.map((tekst, k) => ({ luka: i, k, tekst })));
+const GRUPY = [[-1.1, 0], [-1.1, 1], [0, 0], [1.1, 0], [1.1, 1]];   // kostki pogrupowane według luki: [x, piętro]
+const kostki = FAKTY.map((f, j) => { const b = bryla(.32, .32, .32, { line: K['turkus-t'], fill: K.turkus }); scenaDzialu.add(b);
+  return { b, f, j, rzad: TACA.clone().add(V((j - 2) * .58, .22, 0)), grupa: TACA.clone().add(V(GRUPY[j][0], .22 + GRUPY[j][1] * .36, 0)), start: .5 + j * 1.5 }; });
+const T_LOTU = 1.2, CYKL_FAKTOW = 12;
+const lotFaktu = q => smooth(q.start, q.start + T_LOTU, U[7] % CYKL_FAKTOW);
+const etFakt = etykieta('', 'dymek odp fakt', () => scenaDzialu.localToWorld(TACA.clone().add(V(0, .9, 0))), s => okno(s, 7, 7, .35) * (kostki.some(q => { const k = lotFaktu(q); return k > .02 && k < 1; }) ? 1 : 0), [0, -10], '-50%,-100%');
+const etTaca = etykieta('', 'karta', () => scenaDzialu.localToWorld(TACA.clone().add(V(1.6, 0, .65))), s => okno(s, 7, 7, .35), [0, 12], '-50%,0');
+etTaca.el.style.setProperty('--k', 'var(--turkus-t)');
+const analityk = agentAI(1.4); analityk.position.set(TACA.x - 2.3, .05, TACA.z + .9); scenaDzialu.add(analityk);
+etykieta('<b>AI</b><span class="dl">grupuje fakty, proponuje zmiany</span>', 'karta drug', () => swiat(analityk).add(V(0, 1.75, 0)), s => okno(s, 8, 8, .35), [-8, -4], '-100%,-100%').el.style.setProperty('--k', 'var(--agenci)');
+const PROPOZYCJE = [
+  { luka: 0, tekst: 'dopisać, kto zatwierdza zwrot', przyjeta: true },
+  { luka: 1, tekst: 'dodać ścieżkę bez paragonu', przyjeta: true },
+  { luka: 2, tekst: 'ustalić termin zwrotu środków', przyjeta: false }
+];
+const propozycje = PROPOZYCJE.map((P, i) => { const b = bryla(.5, .3, .5, { line: K.agenci, fill: K.bg.clone().lerp(K.agenci, .3) }); scenaDzialu.add(b);
+  const w = WEZLY[LUKI[P.luka].wezel].p;
+  const q = { b, P, i, wid: 0, zrodlo: TACA.clone().add(V([-1.1, 0, 1.1][i], .6, 0)), nad: V(w[0], 1.35, w[1]), wezel: V(w[0], .4, w[1]), decyzja: 0 };
+  q.et = etykieta('', 'karta' + (i ? ' drug' : ''), () => swiat(b), () => q.wid, ...[[[0, -78], '-50%,-100%'], [[-18, -14], '-100%,-100%'], [[30, -30], '-50%,-100%']][i]);
+  return q; });
+const T_DECYZJI = [1.2, 3.8, 6.4];   // sekundy sceny A9, w których operator rozstrzyga kolejne propozycje
+const operatorS = ludzik(K.ink, { wzrost: 1.04, tusza: 1, laptop: true, skala: 1.3 }); operatorS.position.set(2.1, .02, 3.3); operatorS.rotation.y = 2.6; scenaDzialu.add(operatorS);
+const etOperator = etykieta('', 'karta', () => swiat(operatorS), s => okno(s, 9, 9, .35), [0, 12], '-50%,0');
+
+// ---------- A10–A11: stan działu na elewacji, runda po rundzie ----------
+const fasada = [0, 1, 2].map(() => { const p = pierscien(.36, .46); p.r.renderOrder = 6; scene.add(p.r); return p; });
+const RUNDY = ['Logistyka', 'Realizacja zamówień', 'Sprzedaż', 'Marketing', 'Finanse', 'HR', 'IT', 'Administracja', 'Kontroling', 'Zarząd'].map(nrBloku);
+const T_RUNDY = 2.6, POSTOJ = 2;   // po ostatniej rundzie zielony budynek stoi dwie tury, potem pętla
+const etDzial = etykieta('', 'karta', () => V(0, 5 * H + .5, 0), s => okno(s, 10, 10, .4), [0, -6], '-50%,-100%');
+const etRunda = etykieta('', 'karta', () => V(0, 5 * H + .5, 0), s => okno(s, 11, 11, .4), [0, -6], '-50%,-100%');
+const KROKI_RUNDY = ['luki', 'pytania', 'fakty', 'decyzja'];
+const elStany = document.getElementById('stany'), elLicz = document.getElementById('stanyLicz');
+const licz = h => { if (elLicz.textContent !== h) elLicz.textContent = h; };
+
+// ---------- A12: składniki kosztu ----------
+const plinta = bryla(W + 3.4, .45, D + 3.4, { line: K['turkus-t'], fill: K.bg.clone().lerp(K.turkus, .12) }); plinta.position.y = -.3; scene.add(plinta);
+const agenciKosztu = [[-3.4, 5], [-2.3, 5.2]].map(([x, z]) => { const a = agentAI(1.5); a.position.set(x, 0, z); scene.add(a); return a; });
+const okKoszt = s => okno(s, 12, 12, .45);
+[
+  ['Twoja infrastruktura', 'chmura, własne serwery albo u nas', () => V((W + 3.4) / 2, -.5, -(D + 3.4) / 2), [0, 10], '-100%,0', 'turkus-t'],
+  ['AI za rozmowy', 'użycie modeli i minuty rozmów', () => swiat(agenciKosztu[0]).add(V(0, 1, 0)), [-22, 0], '-100%,-50%', 'agenci'],
+  ['czas operatora', 'po Twojej stronie', () => swiat(biurkoOp), [14, 14], '0,0', 'ink'],
+  ['nasze wsparcie', 'na starcie', () => swiat(konsultant), [-6, 14], '-100%,0', 'turkus-t']
+].forEach(([n, opis, kot, prz, wyr, k]) => etykieta(`<b>${n}</b><span class="dl">${opis}</span>`, 'karta', kot, okKoszt, prz, wyr).el.style.setProperty('--k', `var(--${k})`));
+
+// ---------- B: pomysł pracownika → brief → adres w procesie → kierownik → zarząd → realizacja ----------
+const AUTOR = 0;   // Marek zgłasza pomysł
+const pomysl = osmioscian(.24), pomyslDuzy = osmioscian(.34);
+etykieta('<i>Marek → pitli · Teams</i>Mam pomysł: etykieta zwrotna mogłaby drukować się sama, od razu przy zgłoszeniu.', 'dymek pom', () => swiat(pracownicy[AUTOR].l).add(V(0, 1.55, 0)), s => okno(s, 13, 13, .35) * smooth(.4, .9, U[13]), [14, -6]);
+['Teams', 'telefon'].forEach((k, i) => etykieta(IKONY[k], 'ikona', () => swiat(pracownicy[AUTOR].l).add(V(0, 1.1, 0)), s => okno(s, 13, 13, .35), [-34 + i * 28, 0], '-50%,-50%'));
+const BRIEF = { pyt: ['Co to zmieni dla klienta?', 'Którego kroku procesu dotyczy?'], odp: ['Nie czeka na maila z etykietą.', 'Zgłoszenia zwrotu.'] };
+const CYKL_BRIEFU = 14, T_BRIEFU = .3 + dlugosc(BRIEF);
+const fazaBriefu = () => faza(BRIEF, U[14] % CYKL_BRIEFU - .3);
+const briefer = awatary.find(w => w.L.kto === AUTOR);
+const okBrief = s => okno(s, 14, 14, .4);
+const etBq = etykieta('', 'dymek ai', () => swiat(briefer.a).add(V(0, .1, 0)), s => fazaBriefu().typ === 'pyt' ? okBrief(s) : 0, [16, 10], '0,0');
+const etBa = etykieta('', 'dymek pom', () => swiat(briefer.czl).add(V(0, 1.1, 0)), s => fazaBriefu().typ === 'odp' ? okBrief(s) : 0, [10, -6]);
+etykieta(IKONY.Teams, 'ikona ai', () => swiat(briefer.a).add(V(0, 1.25, 0)), okBrief, [0, -4], '-50%,-100%');
+etykieta('<b>Brief pomysłu</b><div><i>problem</i>klient czeka na maila z etykietą zwrotną</div><div><i>pomysł</i>etykieta drukuje się sama przy zgłoszeniu</div><div><i>potencjał</i>krótszy zwrot, mniej pytań do obsługi</div><em>słowami autora · AI nie ocenia</em>',
+  'brief', () => swiat(briefer.czl).add(V(0, 1.3, 0)), s => okBrief(s) * smooth(T_BRIEFU - .3, T_BRIEFU + .3, U[14] % CYKL_BRIEFU) * (1 - smooth(CYKL_BRIEFU - .7, CYKL_BRIEFU - .1, U[14] % CYKL_BRIEFU)), [14, -6]);
+etykieta('<b>pomysł przypięty do kroku</b>zwroty / zgłoszenie', 'adres', () => swiat(wezly[0].b).add(V(0, 1.2, 0)), s => okno(s, 15, 15, .35) * smooth(2, 2.5, U[15]), [0, -8], '-50%,-100%');
+const kierownik = ludzik(K.zarz, { wzrost: 1.08, tusza: 1.05, laptop: true, skala: 1.2 }); kierownik.position.set(2.1, .02, 3.3); kierownik.rotation.y = 2.6; scenaDzialu.add(kierownik);
+const biurkoK = bryla(.9, .42, .55); biurkoK.position.set(2.95, .21, 3.2); scenaDzialu.add(biurkoK);
+const okKier = s => okno(s, 16, 17, .4);
+const etKier = etykieta('', 'karta', () => swiat(kierownik).add(V(0, 1.4, 0)), okKier, [14, 0], '0,-50%');
+etKier.el.style.setProperty('--k', 'var(--zarz)');
+const zarzad = TB[IDX_ZARZ];
+const czlonkowie = [[-1.2, .9], [.2, -.6], [1.5, 1]].map(([x, z], i) => { const l = ludzik(K.zarz, { wzrost: [1.04, .96, 1][i], tusza: [1, .95, 1.1][i], laptop: false, skala: 1.35 }); l.position.set(x, zarzad.h + .12, z); zarzad.grp.add(l); return l; });
+const okZarzad = s => okno(s, 17, 18, .4);
+const etZarzad = etykieta('', 'karta', () => naBloku(zarzad, 0, zarzad.h + 1.9, 0), s => okno(s, 17, 17, .4), [0, -4], '-50%,-100%');
+etZarzad.el.style.setProperty('--k', 'var(--zarz)');
+etykieta('<b>ticket do IT</b><span class="dl">zmiana w systemie</span>', 'karta', () => naBloku(TB[IDX_IT], 0, TB[IDX_IT].h * .5, TB[IDX_IT].d / 2), s => okno(s, 18, 18, .4) * smooth(2, 2.5, U[18]), [0, 16], '-50%,0').el.style.setProperty('--k', 'var(--innow)');
+etykieta('<b>zmiana w procesie</b><span class="dl">model zaktualizowany</span>', 'karta', () => naBloku(TB[FOK], TB[FOK].w / 2, TB[FOK].h * .6, 0), s => okno(s, 18, 18, .4) * smooth(2.6, 3.1, U[18]), [14, 0], '0,-50%').el.style.setProperty('--k', 'var(--turkus-t)');
+const elLejek = document.getElementById('lejek'), etapyLejka = [...elLejek.querySelectorAll('span')];
+
+// ---------- kamera: klatki kluczowe scen ----------
+const KLATKI = [   // zm: mnożnik zoomu na telefonie, ky: przesunięcie kadru w górę na telefonie (ułamek wysokości)
+  { t: [0, 3.6, 0], zoom: .92, yaw: 45, zm: 1.5, ky: -.34 },
+  { t: [0, 1, 0], zoom: 1.35, yaw: 45, zm: 1.3, ky: .17 },
+  { t: [2.9, .9, 3.9], zoom: 2.3, yaw: 40, zm: 1.3, ky: .09 },
+  { t: [0, 4.3, 0], zoom: .85, yaw: 40, zm: 2.2 },
+  { t: [0, OP_Y + .6, 0], zoom: 1.45, yaw: 42, zm: 1.3, ky: .12 },
+  { t: [0, OP_Y + .6, 0], zoom: 1.45, yaw: 47, zm: 1.3, ky: .12 },
+  { t: [0, OP_Y + .9, .6], zoom: 1.5, yaw: 44, zm: 1.26, ky: .12 },
+  { t: [.2, OP_Y + .6, .4], zoom: 1.7, yaw: 50, zm: 1.15, ky: .1 },
+  { t: [0, OP_Y + .8, -.6], zoom: 1.7, yaw: 40, zm: 1.15, ky: .1 },
+  { t: [.4, OP_Y + .8, 0], zoom: 1.55, yaw: 46, zm: 1.22, ky: .11 },
+  { t: [0, 4.4, 0], zoom: .85, yaw: 45, zm: 2.2 },
+  { t: [0, 4.6, 0], zoom: .8, yaw: 50, zm: 2.3 },
+  { t: [0, 3.2, 1], zoom: .8, yaw: 45, zm: 1.85, ky: .25 },
+  { t: [-1.6, OP_Y + .9, 2.4], zoom: 2, yaw: 40, zm: 1.2, ky: .1 },
+  { t: [-1.6, OP_Y + .9, 2.4], zoom: 2, yaw: 46, zm: 1.2, ky: .1 },
+  { t: [-.8, OP_Y + .7, .6], zoom: 1.6, yaw: 42, zm: 1.2, ky: .11 },
+  { t: [.8, OP_Y + .8, 1.6], zoom: 1.8, yaw: 48, zm: 1.15, ky: .1 },
+  { t: [0, OP_Y + 2.7, .5], zoom: 1, yaw: 45, zm: 1.75, ky: .17 },
+  { t: [0, 4.3, 0], zoom: .85, yaw: 42, zm: 2.2 },
+  { t: [0, 3.8, 0], zoom: .85, yaw: 45, zm: 2.1 }
+];
+const PITCH = Math.atan(1 / Math.SQRT2); // izometria
+const NITKA = ['pitli / jak to działa', 'A · start / pusta działka', 'A · start / operator + zespół pitli', 'A · mapowanie / dział po dziale', 'A · runda / obsługa posprzedażowa / luki: 3', 'A · runda / luka → osoba', 'A · runda / rozmowy: Teams, telefon', 'A · runda / fakty: 5', 'A · runda / propozycje AI: 3', 'A · runda / decyzja operatora', 'A · runda / czerwony → żółty → zielony', 'A · kolejna runda / następny dział', 'A · koszt / cztery składniki',
+  'B · pomysł / zgłoszenie', 'B · pomysł / brief', 'B · pomysł / adres w procesie', 'B · pomysł / ocena kierownika', 'B · pomysł / kierownik albo zarząd', 'B · pomysł / realizacja', 'pitli / demo: 30 min'];
+const PRZYKLADOWE = n => (n >= 4 && n <= 11) || (n >= 13 && n <= 18);   // sceny z wymyślonymi imionami, pytaniami i pomysłami
+
+// ---------- przewijanie, oś scen, przeciąganie ----------
+const sekcje = [...document.querySelectorAll('section.scena')];
+const os = document.getElementById('os');
+sekcje.forEach((sek, i) => { const a = document.createElement('a'); a.href = '#' + sek.id; a.innerHTML = `<span>${sek.dataset.tytul}</span><i></i>`; if ([1, 13, 19].includes(i)) a.className = 'dzial'; os.appendChild(a); });
+const kropki = [...os.children];
+function celS() {
+  const y = scrollY + innerHeight * .5;
+  for (let i = 0; i < sekcje.length; i++) { const r = sekcje[i]; const top = r.offsetTop, h = r.offsetHeight;
+    if (y < top + h || i === sekcje.length - 1) return clamp(i + (y - top) / h - .5, 0, sekcje.length - 1); }
+  return 0;
+}
+s = celS();
+let yawUser = 0, ciagnie = false, ostX = 0;
+canvas.addEventListener('pointerdown', e => { ciagnie = true; ostX = e.clientX; });
+addEventListener('pointerup', () => ciagnie = false);
+addEventListener('pointermove', e => { if (!ciagnie) return; yawUser += (e.clientX - ostX) * .25; ostX = e.clientX; });
+
+let wym;
+function rozmiar() { if (DOTYK && wym && wym.w === innerWidth && Math.abs(wym.h - innerHeight) < 160) return; wym = { w: innerWidth, h: innerHeight }; renderer.setSize(wym.w, wym.h, false); }
+rozmiar(); addEventListener('resize', rozmiar);
+const ekran = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * wym.w, (1 - p.y) / 2 * wym.h]; };
+
+// blok w dwóch draw callach zamiast czterech, gdy kolejność rysowania nie zmienia obrazu: każde widoczne wypełnienie albo kryje
+// w pełni (kolejność rozstrzyga bufor głębi), albo jest tak blade, że różnica mieszania (alfa linii × alfa wypełnienia) ≤ 2%
+function wybierzScalenie(b) {
+  const { wyp, lin } = b.calosc;
+  przepiszScalone(wyp); przepiszScalone(lin);   // czyta widoczność ścian i stropu z tej klatki, więc przed ich ukryciem niżej
+  const aLinii = Math.max(...lin.sekcje.map(sk => sk.a)), widoczne = wyp.sekcje.filter(sk => sk.a > 0);
+  const zgodne = widoczne.every(sk => sk.a >= .999 || sk.a * aLinii <= .02) && new Set(widoczne.map(sk => sk.m.depthWrite)).size <= 1;
+  wyp.obiekt.visible &&= zgodne; lin.obiekt.visible &&= zgodne;
+  if (zgodne) b.sciany.visible = b.strop.visible = false;
+}
+function ustawBlok(b, x, y, a, fill, wysun = 0, skalaX = 1) {
+  b.grp.position.set(x, y, 0); b.grp.scale.x = skalaX;
+  alfa(b.sciany, a, Math.min(a, fill));
+  alfa(b.strop, a * (1 - .7 * wysun), Math.min(a, fill));
+  b.okna.opacity = .35 * a * (fill < .5 ? .3 : 1) * (1 - wysun);
+  b.strzalka.forEach(o => o.material.opacity = a * (1 - wysun));
+}
+// A11: stan działu w danej turze rund (0 czerwony → 2 zielony)
+function stanWRundzie(i, tura, p) {
+  if (i === FOK) return 2;
+  const k = RUNDY.indexOf(i);
+  return tura > k ? 2 : tura === k ? smooth(.3, .45, p) + smooth(.65, .8, p) : 0;
+}
+
+let ostatnia = -1, ostKl = 0, nrKlatki = 0;
+const kol = new THREE.Color();
+function klatka(teraz = performance.now()) {
+  if (teraz - ostKl < 15.5) { requestAnimationFrame(klatka); return; }
+  const dtK = Math.min(.1, (teraz - (ostKl || teraz - 16.7)) / 1000); ostKl = teraz;
+  const t = zegar(); nrKlatki++;
+  s = spokojnie ? celS() : lerp(s, celS(), 1 - Math.pow(1 - .085, dtK * 120));
+  for (const k in KONIEC) U[k] = czas(+k);
+  if (!ciagnie && !spokojnie) yawUser *= .985;
+
+  // --- kamera ---
+  const i0 = Math.floor(s), i1 = Math.min(KLATKI.length - 1, i0 + 1), f = smooth(0, 1, s - i0);
+  const A = KLATKI[i0], B = KLATKI[i1];
+  const cel3 = V(lerp(A.t[0], B.t[0], f), lerp(A.t[1], B.t[1], f), lerp(A.t[2], B.t[2], f));
+  const auto = (okno(s, 0, 0, .6) + okno(s, 19, 19, .6)) * Math.sin(t * .18) * 10;
+  const yaw = THREE.MathUtils.degToRad(lerp(A.yaw, B.yaw, f) + yawUser + auto);
+  const dir = V(Math.cos(PITCH) * Math.sin(yaw), Math.sin(PITCH), Math.cos(PITCH) * Math.cos(yaw));
+  cam.position.copy(cel3).addScaledVector(dir, 100); cam.lookAt(cel3);
+  const waski = wym.w < 760, aspekt = wym.w / wym.h, zm = lerp(A.zm ?? 1, B.zm ?? 1, f);
+  const fh = 24 * Math.max(1, (waski ? 1.25 : .9) / aspekt), fw = fh * aspekt;
+  const zoom = lerp(A.zoom, B.zoom, f), kx = waski ? 0 : fw * .17 / zoom, ky = waski ? fh * lerp(A.ky ?? .2, B.ky ?? .2, f) / zm : 0;   // przesunięcie stałe na ekranie, niezależnie od zbliżenia
+  cam.left = -fw / 2 - kx; cam.right = fw / 2 - kx; cam.top = fh / 2 - ky; cam.bottom = -fh / 2 - ky;
+  cam.zoom = zoom * (waski ? zm : 1); cam.updateProjectionMatrix();
+
+  // --- A1–A2: działka, rzeczy na start, stanowisko operatora ---
+  const fDzialka = smooth(.4, .75, s) * (1 - smooth(2.6, 3, s));
+  dzialka.material.opacity = fDzialka * .8;
+  const fKoszt = okKoszt(s), wKoszcie = s > 7;
+  stanowisko.position.copy(wKoszcie ? POZ_KOSZTU : POZ_OPERATORA).setY(wKoszcie ? 0 : (1 - smooth(.5, .74, s)) * 3);
+  const fOp = wKoszcie ? fKoszt : okStart(s, 0);
+  widac(operator, fOp); widac(biurkoOp, fOp); widac(konsultant, wKoszcie ? fKoszt : fOp * smooth(1.45, 1.75, s));
+  klocki.forEach(q => { const k = smooth(.3 + q.i * .7, 1 + q.i * .7, U[2]);
+    q.b.position.copy(q.cel).setY(q.cel.y + (1 - k) * 2.2); widac(q.b, wKoszcie ? 0 : okno(s, 2, 2, .45) * smooth(0, .3, k)); });
+  osCzasu.el.style.setProperty('--p', smooth(2, 7, U[2]).toFixed(3));
+  [ludzieStart, infraStart, strukturaStart].forEach((r, i) => { const a = okStart(s, i + 1) * (1 - .75 * smooth(1.4, 1.8, s));   // w A2 schodzą na drugi plan
+    r.g.position.y = (1 - smooth(.5 + (i + 1) * .09, .74 + (i + 1) * .09, s)) * 3; r.g.visible = a > .01; r.czesci.forEach(o => widac(o, a)); });
+
+  // --- budynek: znika po hero, w A3 rośnie piętro po piętrze, w rundzie i przy pomysłach dział rozkłada się w piętro ---
+  const hero = 1 - smooth(.35, .75, s), wys = okDzial(s) + okPomysly(s);
+  const mapowanie = U[3], krokMapy = mapowanie < 3.6 ? 0 : mapowanie < 5 ? 1 : 2;
+  const f10 = okno(s, 10, 10, .45), f11 = okno(s, 11, 11, .45), f17 = okno(s, 17, 17, .4), f18 = okno(s, 18, 18, .45), f19 = smooth(18.5, 19, s);
+  // A10: trzy luki działu zamykają się po kolei
+  const stanyLuk = [0, 1, 2].map(j => smooth(.8 + j * 1.1, 1.4 + j * 1.1, U[10] % 11) + smooth(4 + j * 1.1, 4.6 + j * 1.1, U[10] % 11));
+  const stanDzialu = (stanyLuk[0] + stanyLuk[1] + stanyLuk[2]) / 3;
+  // A11: tura rundy
+  const nrRundy = Math.floor(U[11] / T_RUNDY), tura = nrRundy % (RUNDY.length + POSTOJ), pRundy = U[11] / T_RUNDY % 1;
+  TB.forEach((b, i) => {
+    const fok = i === FOK;
+    const g = s < 1.5 || s >= 3.6 ? 1 : Math.max(smooth(.4 + b.poz * .8, 1.2 + b.poz * .8, mapowanie), smooth(3.45, 3.6, s));
+    let a = s < 1.5 ? hero : smooth(0, .12, g);
+    a *= fok ? 1 - .45 * wys : 1 - .92 * wys * (i === IDX_ZARZ ? 1 - f17 : 1);
+    ustawBlok(b, fok ? lerp(b.x, 0, wys) : b.x, POZIOMY[b.poz].y, a, fok ? 1 - .94 * wys : 1, fok ? wys : 0, fok ? lerp(1, W / b.w, wys) : 1);
+    b.grp.scale.y = Math.max(.001, g);
+    const c = b.sciany.userData.mf.color.copy(b.sciany.userData.fill);
+    if (b.typ === 'lan' && krokMapy === 1) c.lerp(K.procesy, .3 * okno(s, 3, 3, .4));
+    if (fok && f10 > .01) c.lerp(kolorStanu(stanDzialu, kol), .55 * f10);
+    if (f11 > .01) c.lerp(kolorStanu(stanWRundzie(i, tura, pRundy), kol), .42 * f11);
+    if (f18 > .01 && fok) c.lerp(K.turkus, .7 * f18 * smooth(2.6, 3.1, U[18]) * (.7 + .3 * Math.sin(t * 3)));
+    if (f18 > .01 && i === IDX_IT) c.lerp(K.innow, .3 * f18 * smooth(2, 2.5, U[18]));
+    if (f19 > .01) c.lerp(ZIELONY, .3 * f19);
+    const fOs = okno(s, 3, 3, .45) * smooth(5, 5.6, mapowanie);
+    widac(odpowiedzialni[i], fOs);
+  });
+  wpisz(etMapa, '<b>pitli mapuje</b>' + KROKI_MAPY.map((k, i) => `<span class="${i === krokMapy ? 'teraz' : ''}">${i + 1} · ${k}</span>`).join(''));
+
+  // --- dział rozłożony w piętro ---
+  scenaDzialu.visible = wys > .01;
+  const fA = okDzial(s), fB = okPomysly(s);
+  wezly.forEach(w => { alfa(w.b, wys, wys); w.b.userData.mf.color.copy(K.bg); });
+  strzalki.forEach(o => o.material.opacity = wys);
+  paczki.forEach(p => { const u = (t * .35 + p.off) % 1; p.pk.position.lerpVectors(p.A, p.B, u); p.pk.material.opacity = wys * Math.sin(u * Math.PI); });
+  pracownicy.forEach(p => { alfa(p.biurko, wys, wys); widac(p.l, wys); });
+
+  // luki: czerwona → żółta, gdy dojdą jej fakty (A7) → zielona, gdy operator przyjmie zmianę (A9)
+  const u7 = U[7] % CYKL_FAKTOW, u9 = U[9] % 13;
+  propozycje.forEach(q => q.decyzja = s < 8.5 ? 0 : smooth(T_DECYZJI[q.i], T_DECYZJI[q.i] + 1, u9));
+  luki.forEach((l, i) => {
+    const ostatni = kostki.filter(q => q.f.luka === i).at(-1);
+    const zOdpowiedzia = s < 6.5 ? 0 : s >= 7.5 ? 1 : lotFaktu(ostatni);
+    l.v = zOdpowiedzia + (PROPOZYCJE[i].przyjeta ? propozycje[i].decyzja : 0);
+    kolorStanu(l.v, l.m.color);
+    l.r.scale.setScalar(1 + (1 - l.v / 2) * .18 * Math.sin(t * 4 + i));
+    l.m.opacity = fA * smooth(3.7 + i * .1, 3.95 + i * .1, s);
+  });
+  const okSk = okno(s, 4, 4.15, .3);
+  skaner.material.opacity = .12 * okSk; krawedzSkanera.material.opacity = okSk;
+  skaner.position.x = krawedzSkanera.position.x = -W / 2 + ((t * .22) % 1) * W;
+
+  // agenci AI przy ludziach: rozmowy (A6) i dopytanie o pomysł (B2)
+  const okAw = okRozmowy(s), fBrief = okBrief(s);
+  awatary.forEach(av => {
+    const fz = fazaRozmowy(av.i), dopytuje = av === briefer && fBrief > .01;
+    const skala = dopytuje ? fBrief : okAw * (fz.typ === 'wejscie' ? fz.p : fz.typ === 'wyjscie' ? 1 - fz.p : fz.typ === 'brak' ? 0 : 1);
+    av.a.scale.setScalar(Math.max(.001, skala)); widac(av.a, skala > .01 ? .85 : 0);
+    av.a.position.y = .3 + Math.sin(t * 2 + av.i) * .06; av.a.userData.aura.rotation.z = t * 2;
+    if (fz.typ === 'pyt') wpisz(av.bq, `<i>AI · ${av.L.kanal} · pytanie ${fz.k + 1} z ${av.L.pyt.length}</i>${av.L.pyt[fz.k]}`);
+    if (fz.typ === 'odp') wpisz(av.ba, `<i>${OSOBY[av.L.kto].n} · odpowiedź</i>${av.L.odp[fz.k]}`);
+  });
+  const fzB = fazaBriefu();
+  if (fzB.typ === 'pyt') wpisz(etBq, `<i>AI · pytanie ${fzB.k + 1} z ${BRIEF.pyt.length}</i>${BRIEF.pyt[fzB.k]}`);
+  if (fzB.typ === 'odp') wpisz(etBa, `<i>Marek</i>${BRIEF.odp[fzB.k]}`);
+
+  // fakty: lecą od ludzi na tacę, potem AI układa je w grupy
+  const fTaca = okno(s, 7, 9, .4), grupowanie = s >= 8.5 ? 1 : s < 7.5 ? 0 : smooth(.8, 2.2, U[8] % 13);
+  alfa(taca, fTaca, fTaca);
+  let naTacy = 0, wLocie = null;
+  kostki.forEach(q => {
+    const k = s >= 7.5 ? 1 : lotFaktu(q), odKogo = scenaDzialu.worldToLocal(swiat(pracownicy[LUKI[q.f.luka].kto].l).add(V(0, .9, 0)));
+    if (k >= 1) { naTacy++; q.b.position.lerpVectors(q.rzad, q.grupa, grupowanie); } else q.b.position.copy(luk(odKogo, q.rzad, k, 2.2));
+    if (k > .02 && k < 1) wLocie = q;
+    alfa(q.b, fTaca * smooth(0, .1, k));
+  });
+  if (wLocie) wpisz(etFakt, `<i>fakt · ${OSOBY[LUKI[wLocie.f.luka].kto].n}, ${OSOBY[LUKI[wLocie.f.luka].kto].rola}</i>„${wLocie.f.tekst}”<span>dotyczy: zwroty / ${WEZLY[LUKI[wLocie.f.luka].wezel].n.toLowerCase()}</span>`);
+  wpisz(etTaca, `<b>fakty w pitli: ${naTacy} z ${FAKTY.length}</b><span class="dl">czekają na przegląd człowieka</span>`);
+
+  // AI proponuje zmiany, operator przyjmuje albo odrzuca; model zmienia się dopiero po decyzji
+  const fAn = okno(s, 8, 8, .4);
+  analityk.scale.setScalar(Math.max(.001, 1.4 * fAn)); widac(analityk, fAn > .01 ? .9 : 0); analityk.userData.aura.rotation.z = t * 2;
+  const fProp = okno(s, 8, 9, .4), u8 = U[8] % 13;
+  let przyjete = 0, odrzucone = 0;
+  propozycje.forEach(q => {
+    const wzlot = s >= 8.5 ? 1 : smooth(2.6 + q.i * .9, 3.6 + q.i * .9, u8), d = q.decyzja;
+    q.b.position.copy(luk(q.zrodlo, q.nad, wzlot, .8)).add(V(0, .08 * Math.sin(t * 2 + q.i), 0));
+    if (q.P.przyjeta) { q.b.position.lerp(q.wezel, d); q.b.userData.ml.color.copy(K.agenci).lerp(ZIELONY, d); wezly[LUKI[q.P.luka].wezel].b.userData.mf.color.lerp(ZIELONY, .4 * d * okno(s, 9, 9, .45)); }
+    else q.b.userData.ml.color.copy(K.agenci).lerp(K.muted, d);
+    q.wid = fProp * smooth(0, .25, wzlot);
+    alfa(q.b, q.wid * (q.P.przyjeta ? 1 - .5 * d : 1 - d));
+    if (d > .5) q.P.przyjeta ? przyjete++ : odrzucone++;
+    wpisz(q.et, d > .5 ? (q.P.przyjeta ? `<b class="ok">✓ przyjęta</b>${q.P.tekst}` : `<b class="nie">✕ odrzucona</b>wraca jako luka do kolejnej rundy`) : `<b>propozycja AI</b>${q.P.tekst}`);
+    q.et.el.style.setProperty('--k', d > .5 ? (q.P.przyjeta ? '#2E9E5B' : 'var(--luka)') : 'var(--agenci)');
+  });
+  widac(operatorS, okno(s, 9, 9, .4));
+  wpisz(etOperator, `<b>operator decyduje</b>przyjęte: ${przyjete} · odrzucone: ${odrzucone}`);
+
+  // --- A10–A11: stan na elewacji ---
+  const blokRundy = tura < RUNDY.length ? TB[RUNDY[tura]] : null;
+  fasada.forEach((g, j) => {
+    if (f10 > .01) { const b = TB[FOK]; g.r.position.copy(naBloku(b, 0, b.h * (.24 + j * .26), b.d / 2 + .06)); kolorStanu(stanyLuk[j], g.m.color); g.m.opacity = f10; }
+    else if (f11 > .01 && blokRundy && j < 2) { const b = blokRundy; g.r.position.copy(naBloku(b, (j - .5) * Math.min(1.1, b.w / 2.5), b.h * .55, b.d / 2 + .06));
+      kolorStanu(stanWRundzie(RUNDY[tura], tura, pRundy), g.m.color); g.m.opacity = f11 * smooth(0, .1, pRundy) * (1 - smooth(.88, 1, pRundy)); }
+    else g.m.opacity = 0;
+  });
+  const otwarte = stanyLuk.filter(v => v < 1.95).length, potwierdzone = TB.filter((b, i) => stanWRundzie(i, tura, pRundy) >= 1.95).length;
+  wpisz(etDzial, `<b>Obsługa posprzedażowa</b>luki otwarte: ${otwarte} z 3`);
+  if (blokRundy) { const krok = Math.min(3, Math.floor(pRundy * 4));
+    wpisz(etRunda, `<b>Runda ${tura + 2} · ${blokRundy.n}</b><span>` + KROKI_RUNDY.map((k, i) => i === krok ? `<span class="teraz" style="display:inline">${k}</span>` : k).join(' → ') + `</span>potwierdzone działy: ${potwierdzone} z ${TB.length}`); }
+  else wpisz(etRunda, '<b class="ok">Wszystkie działy potwierdzone</b>kolejna runda: te same działy, głębiej');
+  const zOdp = luki.filter(l => l.v >= .95 && l.v < 1.95).length, potw = luki.filter(l => l.v >= 1.95).length;
+  licz(s < 9.5 ? `luki w dziale: 3 · z odpowiedzią: ${zOdp} · potwierdzone: ${potw}` : '');
+  elStany.style.opacity = okno(s, 4, 11, .4).toFixed(3);
+
+  // --- A12: koszt ---
+  alfa(plinta, fKoszt, fKoszt);
+  agenciKosztu.forEach((a, i) => { widac(a, fKoszt * .9); a.position.y = .1 + Math.sin(t * 2 + i * 2) * .07; a.userData.aura.rotation.z = t * 2; });
+
+  // --- B: droga pomysłu ---
+  const nadGlowa = swiat(pracownicy[AUTOR].l).add(V(0, 1.3 + .06 * Math.sin(t * 2.5), 0)), nadKrokiem = swiat(wezly[0].b).add(V(0, .8, 0));
+  const uKierownika = swiat(kierownik).add(V(-.1, 1.5, 0)), naDachu = naBloku(zarzad, .2, zarzad.h + 1.5, .2);
+  const wIT = naBloku(TB[IDX_IT], 0, TB[IDX_IT].h * .5, TB[IDX_IT].d / 2 + .4), wProcesie = naBloku(TB[FOK], 0, TB[FOK].h * .6, TB[FOK].d / 2 + .4);
+  const u17 = U[17] % 11, naMiejscu = s >= 17.5 ? 1 : smooth(1.6, 2.2, u17), doZarzadu = s >= 17.5 ? 1 : smooth(3, 5, u17), zarzadZdecydowal = s >= 17.5 ? 1 : smooth(6.2, 6.8, u17);
+  const doRealizacji = smooth(.5, 2.2, U[18]);
+  const pm = s < 14.5 ? nadGlowa : s < 15.5 ? luk(nadGlowa, nadKrokiem, smooth(.5, 2, U[15]), 1.5) : s < 16.5 ? luk(nadKrokiem, uKierownika, smooth(.5, 2, U[16]), 1.5) : s < 17.5 ? uKierownika : luk(uKierownika, wProcesie, doRealizacji, 2);
+  pomysl.o.position.copy(pm); pomysl.o.rotation.y = t * 1.2;
+  pomysl.m.color.copy(K.innow).lerp(ZIELONY, s < 16.5 ? 0 : naMiejscu);
+  pomysl.m.opacity = (s < 13.5 ? fB * smooth(.2, .7, U[13]) : okno(s, 13, 18, .4)) * (1 - f18 * smooth(2.4, 2.9, U[18]));
+  pomyslDuzy.o.position.copy(s < 17.5 ? luk(uKierownika.clone().add(V(.7, .1, 0)), naDachu, doZarzadu, 1.5) : luk(naDachu, wIT, doRealizacji, 2)); pomyslDuzy.o.rotation.y = -t;
+  pomyslDuzy.m.color.copy(K.innow).lerp(ZIELONY, zarzadZdecydowal);
+  pomyslDuzy.m.opacity = okno(s, 17, 18, .4) * (s < 17.5 ? smooth(.3, .8, u17) : 1 - smooth(2.4, 2.9, U[18]));
+  const fKier = okKier(s); widac(kierownik, fKier); alfa(biurkoK, fKier, fKier);
+  wpisz(etKier, s < 16.5 ? `<b>kierownik działu</b>${U[16] > 2 ? 'ocenia pomysł' : 'dostaje brief'}` : `<b>w zakresie kierownika</b>${naMiejscu > .5 ? '<span class="ok">✓ decyzja na miejscu</span>' : 'decyzja na miejscu'}`);
+  const fZ = okZarzad(s); czlonkowie.forEach(l => widac(l, fZ));
+  wpisz(etZarzad, `<b>większa zmiana</b>${zarzadZdecydowal > .5 ? '<span class="ok">✓ zarząd zdecydował</span>' : doZarzadu > .02 ? 'opis idzie do zarządu' : 'decyduje zarząd'}`);
+  const etap = s < 16.5 ? 0 : s < 17.5 ? 1 : U[18] < 3 ? 2 : 3;
+  etapyLejka.forEach((el, i) => { el.classList.toggle('teraz', i === etap); el.classList.toggle('byl', i < etap); });
+  elLejek.style.opacity = okno(s, 13, 18, .4).toFixed(3);
+
+  for (const b of TB) { przepiszScalone(b.linieStropu); wybierzScalenie(b); }
+  // ludzik w pełni kryjący: jeden przebieg zamiast dwóch (tył, przód); półprzezroczysty zostaje przy dwóch
+  materialyLudzi.forEach(m => m.forceSinglePass = m.opacity >= 1);
+  scene.traverse(o => { const m = o.material; if (!m) return; const a = m.opacity;
+    if (a < .01) { if (o.visible) { o.visible = false; o.userData.auto = true; } }
+    else if (o.userData.auto) { o.visible = true; o.userData.auto = false; } });
+  renderer.render(scene, cam);
+  window.__INFO = renderer.info.render;   // hook pomiarowy: draw calle ostatniej klatki
+
+  // --- etykiety ---
+  const sufit = waski ? 62 + 30 * okno(s, 13, 18, .4) : 8;
+  for (const e of etykiety) {
+    if (waski && (e.ukryta ??= getComputedStyle(e.el).display === 'none')) continue;
+    const v = e.widocznosc(s);
+    if (v < .01) { if (e.el.style.opacity !== '0') e.el.style.opacity = '0'; continue; }
+    const [x, y] = ekran(e.kotwica());
+    e.el.style.opacity = clamp(v).toFixed(3);
+    if (!e.w || e.hk !== e.el.dataset.h || nrKlatki % 30 === 0) { e.w = e.el.offsetWidth; e.hk = e.el.dataset.h; }   // treść zmienna (dataset.h) → nowa szerokość
+    // etykieta nie wychodzi za krawędź ekranu
+    const ax = e.wyrownanie.startsWith('-50%') ? .5 : e.wyrownanie.startsWith('-100%') ? 1 : 0;
+    const xx = e.w < wym.w - 16 ? Math.max(8 + ax * e.w, Math.min(x + e.przesun[0], wym.w - 8 - (1 - ax) * e.w)) : x + e.przesun[0];
+    const ay = e.wyrownanie.endsWith(',-50%') ? .5 : e.wyrownanie.endsWith(',-100%') ? 1 : 0;
+    const yy = Math.max(sufit + ay * e.el.offsetHeight, y + e.przesun[1]);   // ani pod nagłówek i pasek lejka
+    const pop = v < 1 ? ` scale(${(.88 + .12 * v).toFixed(3)})` : '';
+    e.el.style.transform = `translate(${xx.toFixed(1)}px,${yy.toFixed(1)}px) translate(${e.wyrownanie})${pop}`;
+  }
+  // A5: linie od luk do ludzi, którzy znają odpowiedź
+  const fa = okAdres(s);
+  adresy.forEach((d, i) => {
+    if (fa < .01) { d.ln.style.opacity = 0; return; }
+    const [x1, y1] = ekran(swiat(luki[i].r)), [x2, y2] = ekran(swiat(pracownicy[d.L.kto].l).add(V(0, 1.05, 0)));
+    const k = smooth(0, 1, (s - 4.45 - i * .06) / .3), dx = x2 - x1, dy = y2 - y1, dl = Math.hypot(dx, dy) || 1;
+    d.ln.setAttribute('x1', x1.toFixed(1)); d.ln.setAttribute('y1', y1.toFixed(1));
+    d.ln.setAttribute('x2', (x1 + dx * k - dx / dl * 12 * k).toFixed(1)); d.ln.setAttribute('y2', (y1 + dy * k - dy / dl * 12 * k).toFixed(1));
+    d.ln.style.opacity = fa.toFixed(3);
+  });
+
+  // --- nitka i oś ---
+  const n = Math.round(s);
+  if (n !== ostatnia) { const elN = document.getElementById('nitka'); elN.textContent = NITKA[n];
+    if (PRZYKLADOWE(n)) { const sp = document.createElement('span'); sp.textContent = '· dane przykładowe'; elN.appendChild(sp); }
+    kropki.forEach((k, i) => k.classList.toggle('teraz', i === n)); ostatnia = n; }
+
+  requestAnimationFrame(klatka);
+}
+requestAnimationFrame(klatka);
+</script>
+<script>
+// Teksty żyją niezależnie od sceny 3D: gdy Three.js albo WebGL nie wystartuje, panele i tak się pokażą.
+// ---------- wejście tekstów: słowo po słowie, potem akapity i przyciski ----------
+function rozbijSlowa(el, litery = false) {
+  let i = 0;
+  const idz = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const frag = document.createDocumentFragment();
+      c.textContent.split(/( +)/).forEach(w => { if (!w) return; if (/^ +$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const zrob = (t, cel) => { const sp = document.createElement('span'); sp.className = 'sl'; sp.style.setProperty('--i', i++); sp.textContent = t; cel.appendChild(sp); };
+        if (!litery) return zrob(w, frag);
+        const wyraz = document.createElement('span'); wyraz.className = 'wyraz'; [...w].forEach(l => zrob(l, wyraz)); frag.appendChild(wyraz); });   // litery jednego słowa nie łamią się między wiersze
+      c.replaceWith(frag); }
+    else if (c.nodeType === 1 && !c.classList.contains('sl')) idz(c); });
+  idz(el); return i;
+}
+// animacja dobrana do tego, co dzieje się w scenie: rzeczy spadają na działkę (opad), budynek rośnie (wznos), agent pisze (pisanie)…
+const ANIM = { s0: 'slowa', s1: 'opad', s2: 'brak', s3: 'wznos', s4: 'rozmycie', s5: 'krok', s6: 'pisanie', s7: 'skala', s8: 'fiolet', s9: 'ciecie', s10: 'stany', s11: 'slowa', s12: 'brak',
+  s13: 'roz', s14: 'pisanie', s15: 'krok', s16: 'brak', s17: 'ciecie', s18: 'podstawa', s19: 'skala' };
+document.querySelectorAll('section.scena .panel').forEach(p => {
+  const sek = p.closest('section'), a = ANIM[sek.id] || 'slowa'; sek.dataset.anim = a;
+  const h = p.querySelector('h1, h2'); const bezRozbicia = !h || ['brak', 'ciecie', 'podstawa'].includes(a);
+  const n = bezRozbicia ? 4 : rozbijSlowa(h, a === 'pisanie') * (a === 'pisanie' ? .45 : a === 'krok' ? 2.7 : 1);
+  let d = 120 + n * 55;
+  p.querySelectorAll(':scope > p, :scope > ul, :scope > .lancuch, :scope > .sciezka, :scope > .akcje, :scope > .podpowiedz').forEach(e => { e.classList.add('wej'); e.style.setProperty('--d', d); d += 110; });
+  p.querySelectorAll('.lancuch span, .akcje .btn').forEach((e, k) => e.style.transitionDelay = (d - 100 + k * 60) + 'ms');
+});
+const obs = new IntersectionObserver(w => w.forEach(x => x.target.classList.toggle('wid', x.isIntersecting)), { threshold: .3 });
+document.querySelectorAll('section.scena').forEach(x => obs.observe(x));
+</script>
+</body>
+</html>
