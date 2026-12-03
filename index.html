@@ -181,6 +181,7 @@ section.scena:last-child{min-height:100vh}
 @media (prefers-reduced-motion: reduce){.akronim i{transition:none}}
 svg#strzalki line.para{stroke:var(--turkus);stroke-width:1.2;stroke-dasharray:3 4}
 .lbl.nz{background:var(--bg);border:1px solid var(--line);padding:6px 10px;font:12px/1.45 var(--mono);color:var(--ink-2);white-space:nowrap}.lbl.nz b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.tarcie{display:flex;align-items:center;gap:6px;font:600 11.5px/1.3 var(--mono);color:var(--luka-t);background:var(--bg);border:1px solid var(--luka);padding:3px 7px;white-space:nowrap}.lbl.tarcie svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--luka);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .lbl.kopia{background:var(--bg);border:1px solid var(--turkus);padding:5px 9px;font:12px/1.4 var(--mono);color:var(--ink-2);white-space:nowrap}.lbl.kopia b{color:var(--ink);font:600 13px var(--sans)}
 .stany .m{display:none}.stany.tryb-mapa .m{display:inline}.stany.tryb-mapa .r{display:none}
 svg#strzalki line.adres{stroke:var(--luka);stroke-dasharray:5 4}
@@ -280,8 +281,8 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
   <section class="scena" id="s5" data-tytul="Technologia">
     <div class="panel">
       <div class="nr">05 · Technologia</div>
-      <h2>Wiesz, który system niesie proces, a&nbsp;który go hamuje.</h2>
-      <p>Pod każdym krokiem widać systemy, na których stoi, i dane, z których korzysta. Zanim ruszysz system, wiesz, które procesy to odczują.</p>
+      <h2>Widzisz, gdzie zmiana w&nbsp;firmie się zacina.</h2>
+      <p>Pod każdym krokiem widać systemy, na których stoi, i dane, z których korzysta. Widać też miejsca tarcia: ręczne przepisywanie, procesy bez właściciela, dane poza systemem. To one sprawiają, że zmiana i zarządzanie idą pod górę.</p>
       <div class="lancuch"><span>Dział</span><em>→</em><span>Proces</span><em>→</em><span>Technologia</span><em>→</em><span>Dane</span></div>
     </div>
   </section>
@@ -635,6 +636,12 @@ etykieta('Technologia', 'warstwa mocna', () => opT.localToWorld(V(-W / 2, TECH_Y
 etykieta('Dane', 'warstwa', () => opT.localToWorld(V(-W / 2, DANE_Y, D / 2)), okWarstw, [-8, 0]);
 wezly.forEach(w => etykieta(w.w.n, 'wezel', () => swiat(w.b).add(V(0, .5, 0)), s => (naTelefonie() ? okno(s, 4, 5.3) : okno(s, 4, 7.2) + okno(s, 9, 9.2)) * (1 - .7 * naTech(s)))); // na telefonie tylko przy dużym planie działu
 TECH.forEach((t, i) => etykieta(t.n, 'wezel tech', () => swiat(tech[i]).add(V(0, .6, 0)), okWarstw));
+// miejsca tarcia: tu zmiana i zarządzanie się zacinają (przykład)
+const TARCIE = [
+  { h: 'ręczne przepisywanie<br>WMS → ERP', kot: () => opT.localToWorld(V(.1, TECH_Y + .9, -1)), prz: [-14, 0], wyr: '-100%,-50%' },
+  { h: 'proces bez właściciela', kot: () => swiat(wezly[2].b).add(V(0, .9, 0)), prz: [0, -18], wyr: '-50%,-100%' },
+  { h: 'dane poza systemem · Excel', kot: () => swiat(dane[1]).add(V(0, -.4, 0)), prz: [0, 22], wyr: '-50%,0' }
+].map((d, i) => etykieta('<svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></svg>' + d.h, 'tarcie', d.kot, s => naTech(s) * smooth(4.75 + i * .08, 4.9 + i * .08, s), d.prz, d.wyr));
 DANE.forEach((d, i) => etykieta(d.n, 'wezel', () => swiat(dane[i]).add(V(0, .6, 0)), okWarstw));
 
 // ---------- luki i skaner ----------
@@ -1051,7 +1058,7 @@ function klatka(teraz = performance.now()) {
   const okW = okWarstw(s);
   [plytaTech, ...nitkiWarstw].forEach(l => { l.material.opacity = okW * (.7 + .3 * tech4); l.visible = okW > .01; });
   plytaDane.material.opacity = okW * (.9 - .3 * tech4); plytaDane.visible = okW > .01;
-  tech.forEach(b => { alfa(b, okW, okW); b.userData.mf.color.copy(K.bg).lerp(K.turkus, .6 * tech4); });
+  tech.forEach((b, i) => { alfa(b, okW, okW); b.userData.mf.color.copy(K.bg).lerp(K.turkus, .6 * tech4); if (i < 2) b.userData.mf.color.lerp(K.luka, .45 * tech4 * (.6 + .4 * Math.sin(t * 3 + i))); });
   dane.forEach(d => { d.userData.ml.opacity = okW * (1 - .35 * tech4); d.userData.mf.opacity = okW; d.visible = okW > .01; });
 
   // luki i skaner
