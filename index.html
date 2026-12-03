@@ -179,6 +179,34 @@ section.scena:last-child{min-height:100vh}
 .akronim span.akt,.akronim span.akt b{color:var(--k)}
 .akronim-opis{font:500 12px var(--mono);color:var(--muted-t);min-height:1.4em;margin:-8px 0 14px}
 @media (prefers-reduced-motion: reduce){.akronim i{transition:none}}
+.scena .sl{display:inline-block;opacity:0;transform:translateY(.5em) rotate(1.5deg);transition:opacity .55s ease-out,transform .75s cubic-bezier(.2,.75,.2,1),filter .7s ease-out,color 1.2s ease-out;transition-delay:calc(var(--i) * var(--kr,55ms))}
+/* warianty wejścia nagłówka, dobrane do treści sceny */
+[data-anim=opad] .sl{transform:translateY(-.8em)}
+[data-anim=krok]{--kr:150ms}[data-anim=krok] .sl{transform:translateX(-.5em)}
+[data-anim=skala] .sl{transform:scale(.55);transform-origin:50% 80%}
+[data-anim=wznos] .sl{transform:translateY(1.3em)}
+[data-anim=rozmycie] .sl{transform:none;filter:blur(9px)}
+[data-anim=pisanie]{--kr:24ms}[data-anim=pisanie] .sl{transform:none;transition-duration:.12s}
+[data-anim=turkus] .sl{transform:translateY(.3em);color:var(--turkus)}
+[data-anim=stany] .sl{transform:none;color:#D64541}
+.scena.wid[data-anim=stany] .sl{animation:stany 2.4s ease-out both;animation-delay:calc(var(--i) * 90ms)}
+@keyframes stany{0%{color:#D64541}45%{color:#C9A21E}100%{color:var(--ink)}}
+.scena.wid .sl.drga{animation:drga .5s steps(2) 3;animation-delay:calc(var(--i) * 55ms + .5s)}
+@keyframes drga{0%{transform:translateX(0)}50%{transform:translateX(-3px)}100%{transform:translateX(2px)}}
+[data-anim=ciecie] h2,[data-anim=podstawa] h2{transition:clip-path 1s cubic-bezier(.6,0,.2,1) .1s}
+.scena[data-anim=ciecie]:not(.wid) h2{clip-path:inset(-10% 100% -10% 0)}
+.scena[data-anim=podstawa]:not(.wid) h2{clip-path:inset(100% -2% -10% -2%)}
+.scena.wid h2{clip-path:inset(-10% -2% -10% -2%)}
+.scena.wid .sl{filter:none}
+.scena .wej{opacity:0;transform:translateY(14px);transition:opacity .6s ease-out,transform .7s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--d) * 1ms)}
+.scena .panel{transition:opacity .5s ease-out,transform .7s cubic-bezier(.2,.75,.2,1)}
+.scena:not(.wid) .panel{opacity:.0;transform:translateY(18px)}
+.scena.wid .sl,.scena.wid .wej{opacity:1;transform:none}
+.scena.wid[data-anim=turkus] .sl,.scena.wid[data-anim=stany] .sl{color:inherit}
+.lancuch span,.akcje .btn{transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.75,.2,1)}
+.scena:not(.wid) .lancuch span,.scena:not(.wid) .akcje .btn{opacity:0;transform:translateY(8px)}
+[data-anim=brak] .wej,.scena[data-anim=brak] .panel{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion: reduce){.scena .sl,.scena .wej,.scena .panel,.lancuch span,.akcje .btn{transition:none!important;opacity:1!important;transform:none!important}}
 svg#strzalki line.para{stroke:var(--turkus);stroke-width:1.2;stroke-dasharray:3 4}
 .lbl.nz{background:var(--bg);border:1px solid var(--line);padding:6px 10px;font:12px/1.45 var(--mono);color:var(--ink-2);white-space:nowrap}.lbl.nz b{display:block;font:600 13px var(--sans);color:var(--ink)}
 .lbl.tarcie{display:flex;align-items:center;gap:6px;font:600 11.5px/1.3 var(--mono);color:var(--luka-t);background:var(--bg);border:1px solid var(--luka);padding:3px 7px;white-space:nowrap}.lbl.tarcie svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--luka);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -879,24 +907,24 @@ for (const x of [-W / 2 - .3, W / 2 + .3]) for (const z of [-D / 2, D / 2]) for 
 // ---------- kamera: klatki kluczowe scen ----------
 const R0 = POZ_R, T0 = POZ_T, OP_Y = 2 * H;
 const KLATKI = [
-  { t: [R0.x, 3.6, R0.z], zoom: .92, yaw: 45 },            // zm (niżej): mnożnik zoomu na telefonie (jeden budynek ma tam zapas szerokości)
-  { t: [R0.x, 4.8, R0.z], zoom: .78, yaw: 38, zm: 1.45 },
-  { t: [R0.x, 7.2, R0.z], zoom: .74, yaw: 32, zm: 1.2 },
-  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.3 },
-  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 42 },
-  { t: [T0.x, OP_Y - 2.2, T0.z], zoom: 1.25, yaw: 56 },
-  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 46 },
+  { t: [R0.x, 3.6, R0.z], zoom: .92, yaw: 45, zm: 1.0 },            // zm (niżej): mnożnik zoomu na telefonie (jeden budynek ma tam zapas szerokości)
+  { t: [R0.x, 4.8, R0.z], zoom: .78, yaw: 38, zm: 2.42 },
+  { t: [R0.x, 7.2, R0.z], zoom: .74, yaw: 32, zm: 1.94 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.55 },
+  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 42, zm: 1.26, ky: .12 },
+  { t: [T0.x, OP_Y - 2.2, T0.z], zoom: 1.25, yaw: 56, zm: 1.51 },
+  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 46, zm: 1.26, ky: .12 },
   { t: [0, OP_Y + .7, 0], zoom: .78, yaw: 45, zm: 1.25 },
-  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.3 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.55 },
   { t: [0, OP_Y + 3, 0], zoom: .78, yaw: 45, zm: 1.25 },
-  { t: [T0.x + 3.2, 4.8, T0.z - 3.2], zoom: .98, yaw: 45 },
-  { t: [T0.x, 3.4, T0.z], zoom: .72, yaw: 40 },
-  { t: [T0.x + 1.3, 4.4, T0.z - 1.3], zoom: .78, yaw: 50, zm: 1.35 },
-  { t: [0, 5.2, 0], zoom: .6, yaw: 45, zm: 1.3 },
-  { t: [0, 4.6, 0], zoom: .6, yaw: 45, zm: 1.3 },
-  { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45, zm: 1.15 },
-  { t: [T0.x, 3.4, T0.z], zoom: .5, yaw: 45 },
-  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.3 }
+  { t: [T0.x + 3.2, 4.8, T0.z - 3.2], zoom: .98, yaw: 45, zm: 1.75 },
+  { t: [T0.x, 3.4, T0.z], zoom: .72, yaw: 40, zm: 1.44 },
+  { t: [T0.x + 1.3, 4.4, T0.z - 1.3], zoom: .78, yaw: 50, zm: 1.9 },
+  { t: [0, 5.2, 0], zoom: .6, yaw: 45, zm: 1.55 },
+  { t: [0, 4.6, 0], zoom: .6, yaw: 45, zm: 1.55 },
+  { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45, zm: 1.96 },
+  { t: [T0.x, 3.4, T0.z], zoom: .5, yaw: 45, zm: 2.23 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.55 }
 ];
 const PITCH = Math.atan(1 / Math.SQRT2); // izometria
 const NITKA = ['firma', 'firma / co widać z góry', 'firma / łańcuch wartości: 5 działów', 'firma → pitli / dział po dziale, 1:1', 'pitli / realizacja-zamowien / zamowienie', 'pitli / realizacja-zamowien / technologia: ERP, WMS, CRM, KSeF', 'pitli / realizacja-zamowien / luki: 4', 'firma ↔ pitli / pytania: 4 · do akceptacji', 'firma ↔ pitli / runda za rundą', 'ludzie ↔ pitli / pomysły: 5 · zielone światło: 3', 'twoje AI ↔ pitli', 'pitli / wdrożenie: Twoja infrastruktura', 'pitli / mapa wiedzy', 'ludzie → pitli → zarząd', 'firma ↔ pitli / aktualizacja: dziś', 'pitli / logistyka → nowa osoba', 'pitli / rdzeń: procesy · dane · dostęp', 'firma / demo: 30 min'];
@@ -962,7 +990,7 @@ function klatka(teraz = performance.now()) {
   cam.position.copy(cel3).addScaledVector(dir, 100); cam.lookAt(cel3);
   const waski = wym.w < 760, aspekt = wym.w / wym.h;
   const fh = 24 * Math.max(1, (waski ? 1.25 : .9) / aspekt), fw = fh * aspekt;
-  const kx = waski ? 0 : fw * (.17 + .05 * okno(s, 2, 2, .6) + .03 * okno(s, 1, 1, .6)), ky = waski ? fh * (.14 - .56 * okno(s, 0, 0, .7) + .1 * okno(s, 16, 16, .6)) : 0;
+  const kx = waski ? 0 : fw * (.17 + .05 * okno(s, 2, 2, .6) + .03 * okno(s, 1, 1, .6)), ky = waski ? fh * (lerp(A.ky ?? .2, B.ky ?? .2, f) - .62 * okno(s, 0, 0, .7) + .1 * okno(s, 16, 16, .6)) / lerp(A.zm ?? 1, B.zm ?? 1, f) : 0;   // przesunięcie w górę stałe na ekranie, niezależnie od zbliżenia
   cam.left = -fw / 2 - kx; cam.right = fw / 2 - kx; cam.top = fh / 2 - ky; cam.bottom = -fh / 2 - ky;
   cam.zoom = lerp(A.zoom, B.zoom, f) * (waski ? lerp(A.zm ?? 1, B.zm ?? 1, f) : 1); cam.updateProjectionMatrix();
 
@@ -1220,7 +1248,8 @@ function klatka(teraz = performance.now()) {
       if (!e.w || nrKlatki % 30 === 0) e.w = e.el.offsetWidth;
       if (e.w > 120 && e.w < wym.w - 16) xx = Math.max(e.w / 2 + 8, Math.min(xx, wym.w - e.w / 2 - 8));
     }
-    e.el.style.transform = `translate(${xx.toFixed(1)}px,${(y + e.przesun[1]).toFixed(1)}px) translate(${e.wyrownanie})`;
+    const pop = v < 1 ? ` scale(${(.88 + .12 * v).toFixed(3)})` : '';
+    e.el.style.transform = `translate(${xx.toFixed(1)}px,${(y + e.przesun[1]).toFixed(1)}px) translate(${e.wyrownanie})${pop}`;
   }
   // rozmowa z firmą: pytania pojawiają się po kolei, każde w innym miejscu, z linią do działu
   if (czatF > .4) { if (tC == null) tC = performance.now(); } else if (czatF < .05) tC = null;
@@ -1303,6 +1332,30 @@ function klatka(teraz = performance.now()) {
   requestAnimationFrame(klatka);
 }
 requestAnimationFrame(klatka);
+
+// ---------- wejście tekstów: słowo po słowie, potem akapity i przyciski ----------
+function rozbijSlowa(el, litery = false) {
+  let i = 0;
+  const idz = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const frag = document.createDocumentFragment();
+      (litery ? c.textContent.split(/( )/).flatMap(w => w === ' ' ? [w] : [...w]) : c.textContent.split(/( +)/)).forEach(w => { if (!w) return; if (/^ +$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const sp = document.createElement('span'); sp.className = 'sl'; sp.style.setProperty('--i', i++); sp.textContent = w; if (/zacina/.test(w)) sp.classList.add('drga'); frag.appendChild(sp); });
+      c.replaceWith(frag); }
+    else if (c.nodeType === 1 && !c.classList.contains('sl')) idz(c); });
+  idz(el); return i;
+}
+const ANIM = { s0: 'slowa', s1: 'opad', s2: 'ciecie', 's-nazwa': 'brak', s3: 'turkus', s4: 'krok', s5: 'slowa', s6: 'rozmycie', s7: 'pisanie', s8: 'slowa', s9: 'skala',
+  s10: 'pisanie', s11: 'brak', s12: 'stany', s13: 'wznos', s14: 'rozmycie', s15: 'brak', s16: 'podstawa', s17: 'skala' };
+document.querySelectorAll('section.scena .panel').forEach(p => {
+  const sek = p.closest('section'), a = ANIM[sek.id] || 'slowa'; sek.dataset.anim = a;
+  const h = p.querySelector('h1, h2'); const bezRozbicia = !h || h.classList.contains('akronim') || ['brak', 'ciecie', 'podstawa'].includes(a);
+  const n = bezRozbicia ? 4 : rozbijSlowa(h, a === 'pisanie') * (a === 'pisanie' ? .45 : a === 'krok' ? 2.7 : 1);
+  let d = 120 + n * 55;
+  p.querySelectorAll(':scope > p, :scope > ul, :scope > .lancuch, :scope > .sciezka, :scope > .akcje, :scope > .podpowiedz, :scope > .akronim-opis').forEach(e => { e.classList.add('wej'); e.style.setProperty('--d', d); d += 110; });
+  p.querySelectorAll('.lancuch span, .akcje .btn').forEach((e, k) => e.style.transitionDelay = (d - 100 + k * 60) + 'ms');
+});
+const obs = new IntersectionObserver(w => w.forEach(x => x.target.classList.toggle('wid', x.isIntersecting)), { threshold: .3 });
+sekcje.forEach(x => obs.observe(x));
 </script>
 </body>
 </html>
