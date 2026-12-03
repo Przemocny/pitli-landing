@@ -260,6 +260,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
 .skip{position:fixed;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;font:500 14px var(--sans);text-decoration:none}
 .skip:focus{top:12px}
 </style>
+<noscript><style>.panel,.panel *{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
 <canvas id="scena" aria-hidden="true"></canvas>
@@ -1367,6 +1368,9 @@ function klatka(teraz = performance.now()) {
 }
 requestAnimationFrame(klatka);
 
+</script>
+<script>
+// Teksty żyją niezależnie od sceny 3D: gdy Three.js albo WebGL nie wystartuje, panele i tak się pokażą.
 // ---------- wejście tekstów: słowo po słowie, potem akapity i przyciski ----------
 function rozbijSlowa(el, litery = false) {
   let i = 0;
@@ -1391,7 +1395,7 @@ document.querySelectorAll('section.scena .panel').forEach(p => {
   p.querySelectorAll('.lancuch span, .akcje .btn').forEach((e, k) => e.style.transitionDelay = (d - 100 + k * 60) + 'ms');
 });
 const obs = new IntersectionObserver(w => w.forEach(x => x.target.classList.toggle('wid', x.isIntersecting)), { threshold: .3 });
-sekcje.forEach(x => obs.observe(x));
+document.querySelectorAll('section.scena').forEach(x => obs.observe(x));
 </script>
 </body>
 </html>
