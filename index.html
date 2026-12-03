@@ -147,7 +147,7 @@ section.scena:last-child{min-height:100vh}
 .stany em:empty{display:none}
 @media (max-width:759px){.stany{right:12px;top:72px;font-size:10px;padding:6px 9px}}
 .lbl.plinta{background:var(--ink);color:var(--bg);padding:7px 12px;font:600 13px var(--sans);text-align:center;white-space:nowrap}
-.lbl.plinta span{display:block;font:500 11px var(--mono);color:var(--turkus-tx);text-transform:uppercase;letter-spacing:.06em}
+.lbl.plinta span{display:block;font:500 11px var(--mono);color:var(--turkus);text-transform:uppercase;letter-spacing:.06em}
 .lbl.system{font:600 11px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--ink);padding:2px 6px;white-space:nowrap}
 .lbl.klodka{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--turkus-tx);background:var(--bg);border:1px solid var(--turkus-t);padding:6px 10px;white-space:nowrap}
 .lbl.klodka svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
@@ -730,7 +730,7 @@ const INFRA = ['Twoja chmura · Azure', 'Twoja chmura · AWS', 'Twoja chmura · 
 const etInfra = etykieta('', 'plinta', () => blizniak.grupa.localToWorld(V(-(W + 3.4) / 2, -.3, (D + 3.4) / 2)), okBez, [0, 16], '-50%,0');
 const SYSTEMY = ['ERP', 'WMS', 'CRM', 'Microsoft 365', 'Teams', 'KSeF', 'dowolne AI · MCP'];
 const systemy = SYSTEMY.map((n, i) => {
-  const kat = -Math.PI * .8 + i / (SYSTEMY.length - 1) * Math.PI * 1.1, r = 11.5;
+  const kat = -Math.PI * .42 + i / (SYSTEMY.length - 1) * Math.PI * .89, r = 11.5; // łuk od prawej strony do frontu: nic nie chowa się za budynkiem
   const pos = V(Math.cos(kat) * r, 0, Math.sin(kat) * r * .9);
   const box = bryla(1.5, .7, 1.1, { line: K.ink }); box.position.copy(pos).setY(.35); blizniak.grupa.add(box);
   const ln = linia([pos.clone().setY(.35), V(0, .35, 0).lerp(pos, .42)], K['turkus-t'], { przerywana: true }); blizniak.grupa.add(ln);
