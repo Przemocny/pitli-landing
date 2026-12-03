@@ -260,6 +260,11 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
 .os a{padding:3px 0}
 .skip{position:fixed;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;font:500 14px var(--sans);text-decoration:none}
 .skip:focus{top:12px}
+.prawa{display:flex;align-items:center;gap:6px}
+.lacze{display:inline-block;line-height:44px;padding:0 8px;font:500 14px var(--sans);color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}
+.lacze:hover{color:var(--turkus-tx);text-decoration-color:var(--turkus-t)}
+@media (max-width:420px){.lacze{font-size:13px;padding:0 4px}}
+@media (max-width:380px){.lacze span{display:none}}
 </style>
 <noscript><style>.panel,.panel *{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
 </head>
@@ -272,7 +277,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
 <a class="skip" href="#s0">Przejdź do treści</a>
 <header class="pasek">
   <a class="logo" href="#s0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5V24.7" stroke-width="3"/><path d="M7.5 2.5H13A10 10 0 0 1 20.33 5.7M22.97 13.3A10 10 0 0 1 13 22.5H7.5" stroke-width="3"/><path d="M12.25 9.5H25.2M15.25 9.5v6" stroke-width="2.4"/><circle cx="27.6" cy="9.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="7.5" cy="29.4" r="2.3" fill="currentColor" stroke="none"/></svg>pitli</a>
-  <a class="btn" href="#s17">Umów demo · 30 min</a>
+  <div class="prawa"><a class="lacze" href="jak-to-dziala/">Jak <span>to </span>działa</a><a class="btn" href="#s17">Umów demo · 30 min</a></div>
 </header>
 
 <nav class="os" id="os" aria-label="Sceny"></nav>
@@ -446,7 +451,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
       <div class="nr">17 · Start</div>
       <h2>Zobacz pitli w&nbsp;30&nbsp;minut.</h2>
       <p>Pokażemy bliźniaka na przykładowej firmie i pytania, które zadaje ludziom. Na koniec wskażemy, od którego procesu warto zacząć u Ciebie.</p>
-      <div class="akcje"><a class="btn" href="mailto:kontakt@example.com?subject=Demo%20pitli%20(30%20min)">Umów demo · 30 min</a><a class="btn jasny" href="#s0">Wróć na górę ↑</a></div>
+      <div class="akcje"><a class="btn" href="mailto:kontakt@example.com?subject=Demo%20pitli%20(30%20min)">Umów demo · 30 min</a><a class="btn jasny" href="jak-to-dziala/">Jak to działa →</a><a class="btn jasny" href="#s0">Wróć na górę ↑</a></div>
     </div>
   </section>
 </main>
