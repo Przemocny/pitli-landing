@@ -545,7 +545,8 @@ const czlonkowie = ZARZAD.map((z, i) => {
   l.position.set(z.p[0], zarzad.h + .12, z.p[1]); zarzad.grp.add(l);
   const b = RB.find(x => x.n === z.cel);
   const ln = linia([V(0, 0, 0), V(0, 0, 0)], K.zarz, { przerywana: true }); scene.add(ln);
-  const koniec = kulka(K.zarz, .07);
+  const koniec = kulka(K.zarz, .09);
+  for (const o of [ln, koniec]) { o.material.depthTest = false; o.renderOrder = 7; } // wzrok widać przez bryłę: inaczej chowa go strop
   etykieta(z.rola, 'rola', () => swiat(l).add(V(0, 1.45, 0)), s => okno(s, 0, 1.4, .4), [0, 0], '-50%,-100%');
   return { l, b, ln, koniec, z, i };
 });
@@ -612,7 +613,7 @@ DANE.forEach(d => d.t.forEach(ti => { const t = TECH[ti].p;
 // ---------- osie czasu scen (s = numer sceny z ułamkiem) ----------
 const okDzialy = s => smooth(.42, .72, s) * (1 - smooth(2.55, 2.85, s));
 const okZasieg = s => smooth(.62, .86, s) * (1 - smooth(1.45, 1.7, s));
-const okProblemy = (s, i) => smooth(.88 + i * .06, 1.06 + i * .06, s) * (1 - smooth(1.45, 1.7, s));
+const okProblemy = (s, i) => smooth(.7 + i * .05, .84 + i * .05, s) * (1 - smooth(1.45, 1.7, s)); // komplet pytań stoi, gdy scena 01 jest na środku
 const okWarstw = s => okno(s, 4.8, 6.6);
 const naTech = s => okno(s, 5, 5, .55);      // dział wyszarzony, technologia na pierwszym planie
 const okAdres = s => smooth(6.45, 6.75, s) * (1 - smooth(7.4, 7.6, s)); // luka → konkretny człowiek
@@ -850,7 +851,7 @@ const PROBLEMY = [
   { q: 'dlaczego klienci czekają?', b: 'Obsługa posprzedażowa', p: b => V(b.w / 2, b.h * .7, 1.5) },
   { q: 'kto odpowiada za opóźnienia?', b: 'Logistyka', p: b => V(0, b.h * .3, b.d / 2) },
   { q: 'ile naprawdę trwa realizacja?', b: 'Realizacja zamówień', p: b => V(0, b.h * .55, b.d / 2) },
-  { q: 'czy ten system ktoś jeszcze używa?', b: 'IT', p: b => V(b.w * .2, b.h * .5, b.d / 2) }
+  { q: 'czy ktoś jeszcze używa tego systemu?', b: 'IT', p: b => V(b.w * .2, b.h * .5, b.d / 2) }
 ];
 const problemy = PROBLEMY.map((p, i) => {
   const b = RB.find(x => x.n === p.b);
