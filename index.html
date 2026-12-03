@@ -451,9 +451,10 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
 </main>
 
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------- kolory z CSS (jedno źródło) ----------
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -494,6 +495,43 @@ function alfa(grp, linie, wypelnienie = linie) {
   ml.opacity = linie; mf.opacity = wypelnienie; mf.depthWrite = wypelnienie > .9;
   grp.visible = linie > .01;
 }
+// scalanie: kilka części o wspólnym rodzicu w jednym draw callu. Każda część dostaje swój zakres wierzchołków z kolorem RGBA;
+// jej stan (kolor, przezroczystość, widoczność właściciela) dalej trzyma jej własny materiał i grupa, które animacja zmienia
+// jak dotąd — przed renderem przepisujemy go do wierzchołków (przepiszScalone). Części muszą stać w miejscu względem rodzica.
+function scal(rodzic, czesci, Rodzaj, opcje = {}) {
+  rodzic.updateWorldMatrix(true, false);
+  const doRodzica = rodzic.matrixWorld.clone().invert();
+  const geo = mergeGeometries(czesci.map(({ obiekt }) => { obiekt.updateWorldMatrix(true, false); return obiekt.geometry.clone().applyMatrix4(doRodzica.clone().multiply(obiekt.matrixWorld)); }));
+  let start = 0;
+  const sekcje = czesci.map(({ obiekt, wlasciciel = null }) => { const n = obiekt.geometry.attributes.position.count, sk = { m: obiekt.material, wlasciciel, start, n, a: -1 }; start += n; return sk; });
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(start * 4), 4));
+  const Material = Rodzaj === THREE.Mesh ? THREE.MeshBasicMaterial : THREE.LineBasicMaterial;
+  const obiekt = new Rodzaj(geo, new Material({ vertexColors: true, transparent: true, alphaTest: .005, ...opcje })); // alphaTest: ukryta część nie zapisuje głębi
+  rodzic.add(obiekt);
+  return { obiekt, sekcje };
+}
+// część widać tak samo jak przed scaleniem: właściciel widoczny i przezroczystość ≥ .01 (próg z ukrywania w klatka())
+const alfaCzesci = sk => (!sk.wlasciciel || sk.wlasciciel.visible) && sk.m.opacity >= .01 ? sk.m.opacity : 0;
+function przepiszScalone({ obiekt, sekcje }) {
+  const kol = obiekt.geometry.attributes.color;
+  let zmiana = false;
+  for (const sk of sekcje) {
+    const a = alfaCzesci(sk), { r, g, b } = sk.m.color;
+    if (sk.a === a && sk.r === r && sk.g === g && sk.b === b) continue;
+    Object.assign(sk, { a, r, g, b }); zmiana = true;
+    for (let i = sk.start; i < sk.start + sk.n; i++) kol.setXYZW(i, r, g, b, a);
+  }
+  if (zmiana) kol.needsUpdate = true;
+  obiekt.visible = sekcje.some(sk => sk.a > 0);
+  if (obiekt.isMesh) obiekt.material.depthWrite = sekcje.some(sk => sk.a > 0 && sk.m.depthWrite);
+}
+// wspólna sfera otaczająca o zadanym środku = ta sama głębokość przy sortowaniu przezroczystych; przy remisie pierwszy rysuje się
+// starszy obiekt, więc wypełnienie wchodzi przed linie — jak w bryla(). Środek wybieramy tam, gdzie siedziała dawna część,
+// żeby kolejność względem sąsiednich obiektów została ta sama (przy pokrywających się krawędziach rozstrzyga o tym, którą linię widać)
+function wspolnaSfera(srodek, ...obiekty) {
+  const r = Math.max(...obiekty.map(({ geometry: g }) => { g.computeBoundingSphere(); return g.boundingSphere.center.distanceTo(srodek) + g.boundingSphere.radius; }));
+  obiekty.forEach(o => o.geometry.boundingSphere = new THREE.Sphere(srodek.clone(), r));
+}
 function linia(punkty, kolor, { przerywana = false } = {}) {
   const g = new THREE.BufferGeometry().setFromPoints(punkty);
   const m = przerywana ? new THREE.LineDashedMaterial({ color: kolor, transparent: true, dashSize: .18, gapSize: .14 })
@@ -509,6 +547,7 @@ function kulka(kolor, r = .08) { const m = new THREE.Mesh(new THREE.SphereGeomet
 const PROFIL = [[0, 0], [.1, 0], [.11, .04], [.1, .3], [.13, .36], [.15, .44], [.19, .54], [.2, .6], [.17, .66], [.08, .7], [.06, .73], [0, .73]];
 const KOLORY_LUDZI = [K.ink, K['ink-2'], K.ink, K.muted, K['ink-2']];
 let nrLudzika = 0;
+const materialyLudzi = [];
 function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
   const n = nrLudzika++;
   kolor = kolor || KOLORY_LUDZI[n % KOLORY_LUDZI.length];
@@ -517,12 +556,12 @@ function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
   laptop = laptop ?? n % 3 === 1;
   const m = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, side: THREE.DoubleSide });
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), m));
-  const glowa = new THREE.Mesh(new THREE.SphereGeometry(.1, 14, 10), m); glowa.position.y = .84; g.add(glowa);
-  if (laptop) { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, .03, .2), m); l.position.set(0, .5, .2); l.rotation.x = -.5; g.add(l); }
+  const czesci = [new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), new THREE.SphereGeometry(.1, 14, 10).translate(0, .84, 0)];
+  if (laptop) czesci.push(new THREE.BoxGeometry(.3, .03, .2).rotateX(-.5).translate(0, .5, .2));
+  g.add(new THREE.Mesh(mergeGeometries(czesci), m)); // sylwetka, głowa i laptop w jednej siatce: wspólny materiał, więc 2 draw calle (przezroczyste DoubleSide = dwa przebiegi) zamiast 4–6
   g.scale.set(1, wzrost, 1);
   g.rotation.y = (n * 1.7) % (Math.PI * 2);
-  g.userData.m = m;
+  g.userData.m = m; materialyLudzi.push(m);
   return g;
 }
 
@@ -573,7 +612,7 @@ function zbudujBudynek(styl) {
       if (r > 0) { const y = r * H; pts.push(V(-b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, -b.d / 2)); }
     }
     const mo = new THREE.LineBasicMaterial({ color: styl.line, transparent: true, opacity: .35 });
-    grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), mo));
+    const okna = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), mo); grp.add(okna);
     const strop = bryla(b.w + .2, .12, b.d + .2, { line: styl.line, fill: styl.fill }); strop.position.y = h + .06; grp.add(strop);
     const strzalka = [];
     if (b.typ === 'lan') { // łańcuch wartości: strzałka przepływu na elewacji segmentu
@@ -582,8 +621,25 @@ function zbudujBudynek(styl) {
       const g = grot(K.procesy, .07, .2); g.position.set(b.w / 2 - .14, y, z); g.rotation.z = -Math.PI / 2; grp.add(g);
       strzalka.push(l, g);
     }
+    const [wypS, linS] = sciany.children, [wypT, linT] = strop.children, gorne = [linT, okna, ...strzalka.filter(o => o.isLine)];
+    // cały blok w dwóch draw callach (wypełnienia + linie); włączany w klatkach, w których kolejność rysowania nie zmienia obrazu
+    // (wybierzScalenie). Grupa w miejscu ścian: ich wierzchołki trafiają na GPU bez zmian, więc pokrywające się krawędzie
+    // sąsiednich bloków rozstrzygają test głębi tak samo jak przed scaleniem; środek ścian = sortowanie jak dawne krawędzie ścian.
+    const warstwa = new THREE.Group(); warstwa.position.copy(sciany.position); grp.add(warstwa);
+    const calosc = {
+      wyp: scal(warstwa, [{ obiekt: wypS, wlasciciel: sciany }, { obiekt: wypT, wlasciciel: strop }], THREE.Mesh, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+      lin: scal(warstwa, [linS, ...gorne].map(obiekt => ({ obiekt, wlasciciel: obiekt === linS ? sciany : strop })), THREE.LineSegments)
+    };
+    wspolnaSfera(V(0, 0, 0), calosc.wyp.obiekt, calosc.lin.obiekt);
+    // w pozostałych klatkach: krawędzie stropu, okna i linia strzałki w jednym LineSegments — 4 draw calle na blok zamiast 5
+    // (w łańcuchu 5 zamiast 7). Siedzi w grupie stropu, ze sferą wypełnienia stropu: rysuje się tuż po nim, jak dawne krawędzie
+    // stropu. Ściany zostają osobno: ich krawędzie muszą wejść przed wypełnienie stropu, które przykrywa je, gdy jest
+    // półprzezroczyste. Ukryty strop chowa też okna i strzałkę — wtedy i tak mają przezroczystość < .01 (ustawBlok).
+    const linieStropu = scal(strop, gorne.map(obiekt => ({ obiekt })), THREE.LineSegments);
+    gorne.forEach(o => o.removeFromParent());
+    wypT.geometry.computeBoundingSphere(); wspolnaSfera(wypT.geometry.boundingSphere.center, linieStropu.obiekt);
     grupa.add(grp);
-    return { ...b, h, grp, sciany, strop, okna: mo, strzalka };
+    return { ...b, h, grp, sciany, strop, okna: mo, strzalka, calosc, linieStropu };
   });
   return { grupa, bloki };
 }
@@ -983,6 +1039,16 @@ rozmiar(); addEventListener('resize', rozmiar);
 
 const wP = V(0, 0, 0);
 const ekran = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * wym.w, (1 - p.y) / 2 * wym.h]; };
+// blok w dwóch draw callach zamiast czterech, gdy kolejność rysowania nie zmienia obrazu: każde widoczne wypełnienie albo kryje
+// w pełni (kolejność rozstrzyga bufor głębi), albo jest tak blade, że różnica mieszania (alfa linii × alfa wypełnienia) ≤ 2%
+function wybierzScalenie(b) {
+  const { wyp, lin } = b.calosc;
+  przepiszScalone(wyp); przepiszScalone(lin);   // czyta widoczność ścian i stropu z tej klatki, więc przed ich ukryciem niżej
+  const aLinii = Math.max(...lin.sekcje.map(sk => sk.a)), widoczne = wyp.sekcje.filter(sk => sk.a > 0);
+  const zgodne = widoczne.every(sk => sk.a >= .999 || sk.a * aLinii <= .02) && new Set(widoczne.map(sk => sk.m.depthWrite)).size <= 1;
+  wyp.obiekt.visible &&= zgodne; lin.obiekt.visible &&= zgodne;
+  if (zgodne) b.sciany.visible = b.strop.visible = false;
+}
 function ustawBlok(b, x, y, a, fill, wysun = 0, skalaX = 1) {
   b.grp.position.set(x, y, 0); b.grp.scale.x = skalaX;
   alfa(b.sciany, a, Math.min(a, fill));
@@ -1265,10 +1331,15 @@ function klatka(teraz = performance.now()) {
   wpiecia.forEach(q => { const w = Math.max(fR * smooth(15.85, 15.95, s), NW[4]); q.ln.material.opacity = w; q.ln.visible = w > .01;
     const u = (t * .35 + q.off) % 1; q.pk.position.lerpVectors(blizniak.grupa.localToWorld(q.gora.clone()), blizniak.grupa.localToWorld(q.dol.clone()), u);
     q.pk.material.opacity = w * Math.sin(u * Math.PI); q.pk.visible = w > .01; });
+  for (const b of [...RB, ...TB]) { przepiszScalone(b.linieStropu); wybierzScalenie(b); }
+  // ludzik w pełni kryjący: jeden przebieg zamiast dwóch (tył, przód) — przy alfie 1 bufor głębi daje ten sam obraz;
+  // półprzezroczysty zostaje przy dwóch, bo tam kolejność ścianek zmienia mieszanie kolorów
+  materialyLudzi.forEach(m => m.forceSinglePass = m.opacity >= 1);
   scene.traverse(o => { const m = o.material; if (!m) return; const a = m.opacity;
     if (a < .01) { if (o.visible) { o.visible = false; o.userData.auto = true; } }
     else if (o.userData.auto) { o.visible = true; o.userData.auto = false; } });
   renderer.render(scene, cam);
+  window.__INFO = renderer.info.render;   // hook pomiarowy: draw calle ostatniej klatki (renderer.info.render.calls)
 
   // --- etykiety ---
   for (const e of etykiety) {
