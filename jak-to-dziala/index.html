@@ -268,7 +268,7 @@ section.scena:last-child{min-height:100vh}
   <section class="scena" id="s2" data-tytul="A2 · Operator">
     <div class="panel">
       <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 2 z 12 · operator</div>
-      <h2>Operator jest Twój. Uczymy go wszystkiego.</h2>
+      <h2>Operator jest Twój. Uczymy go pracy z&nbsp;pitli.</h2>
       <p>Dostaje cały harness, czyli zestaw narzędzi agenta, wszystkie skille i reguły pracy. Pokazujemy, jak pitli działa od środka.</p>
       <p>Jesteśmy z nim przez pierwsze miesiące. Pomagamy uruchomić proces i wspieramy w bieżącej pracy.</p>
     </div>
@@ -321,7 +321,7 @@ section.scena:last-child{min-height:100vh}
     <div class="panel">
       <div class="nr" style="--k:var(--turkus-tx)"><b>A</b> · 8 z 12 · analiza AI</div>
       <h2>AI porządkuje fakty i proponuje zmiany.</h2>
-      <p>AI grupuje fakty i przygotowuje propozycje zmian w modelu procesów. Na tym jego rola się kończy: agent AI niczego w modelu sam nie zapisuje.</p>
+      <p>AI grupuje fakty i przygotowuje propozycje zmian w modelu procesów. Sam niczego w modelu nie zapisuje.</p>
     </div>
   </section>
 
@@ -364,7 +364,7 @@ section.scena:last-child{min-height:100vh}
     <div class="panel">
       <div class="nr" style="--k:var(--innow-t)"><b>B</b> · innowacje · 1 z 6</div>
       <h2>Pracownik ma pomysł. Pisze albo dzwoni.</h2>
-      <p>Ludzie widzą, co w ich pracy da się uprościć. Zgłaszają to do pitli wiadomością albo telefonem, wtedy, gdy pomysł przyjdzie im do głowy.</p>
+      <p>Ludzie widzą, co w ich pracy da się uprościć. Zgłaszają to do pitli wiadomością albo telefonem.</p>
     </div>
   </section>
 
@@ -664,7 +664,7 @@ const operator = ludzik(K.ink, { wzrost: 1.04, tusza: 1, laptop: true, skala: 1.
 const biurkoOp = bryla(1.1, .5, .65); biurkoOp.position.set(.95, .25, -.1);
 const konsultant = ludzik(K['turkus-t'], { wzrost: 1, tusza: .95, laptop: false, skala: 1.3 }); konsultant.position.set(-.85, 0, .55);
 stanowisko.add(operator, biurkoOp, konsultant);
-const KLOCKI = [['harness', 'narzędzia agenta', K.agenci], ['skille', 'gotowe umiejętności', K.agenci], ['reguły pracy', 'co wolno, a czego nie', K.ink]];
+const KLOCKI = [['harness', 'zestaw narzędzi agenta', K.agenci], ['skille', 'wszystkie', K.agenci], ['reguły pracy', 'całość', K.ink]];
 const klocki = KLOCKI.map(([n, opis, kolor], i) => { const b = bryla(.5, .36, .5, { line: kolor, fill: K.bg.clone().lerp(kolor, .22) }); stanowisko.add(b);
   const cel = V(-1 + i * .9, .18, 2.6 - i * .9), nad = i === 1;   // w rzędzie w poprzek ekranu; środkowy podpis nad klockiem
   etykieta(`<b>${n}</b><span class="dl">${opis}</span>`, 'karta', () => swiat(b), s => okno(s, 2, 2, .4) * smooth(.5 + i * .7, 1 + i * .7, U[2]), nad ? [0, -18] : [0, 16], nad ? '-50%,-100%' : '-50%,0').el.style.setProperty('--k', i < 2 ? 'var(--agenci)' : 'var(--ink)');
@@ -1049,7 +1049,7 @@ function klatka(teraz = performance.now()) {
     q.wid = fProp * smooth(0, .25, wzlot);
     alfa(q.b, q.wid * (q.P.przyjeta ? 1 - .5 * d : 1 - d));
     if (d > .5) q.P.przyjeta ? przyjete++ : odrzucone++;
-    wpisz(q.et, d > .5 ? (q.P.przyjeta ? `<b class="ok">✓ przyjęta</b>${q.P.tekst}` : `<b class="nie">✕ odrzucona</b>wraca jako luka do kolejnej rundy`) : `<b>propozycja AI</b>${q.P.tekst}`);
+    wpisz(q.et, d > .5 ? (q.P.przyjeta ? `<b class="ok">✓ przyjęta</b>${q.P.tekst}` : `<b class="nie">✕ odrzucona</b>model bez zmian, luka zostaje żółta`) : `<b>propozycja AI</b>${q.P.tekst}`);
     q.et.el.style.setProperty('--k', d > .5 ? (q.P.przyjeta ? '#2E9E5B' : 'var(--luka)') : 'var(--agenci)');
   });
   widac(operatorS, okno(s, 9, 9, .4));
