@@ -754,8 +754,8 @@ const DOLNE = RB.filter(b => b.poz < 3 && b !== RB[FOK]);
 const nadawcy = DOLNE.map((b, i) => { const l = ludzik(K.ink, { laptop: true }); l.scale.multiplyScalar(1.15); l.position.set(-b.w / 2 + .6 + (i % 3) * .5, .05, b.d / 2 + .45); l.rotation.y = 0; b.grp.add(l); return l; });
 const wznoszace = Array.from({ length: 16 }, (_, i) => { const m = new THREE.MeshBasicMaterial({ color: K.innow, transparent: true });
   const o = new THREE.Mesh(new THREE.OctahedronGeometry(.26), m); scene.add(o); return { o, m, n: i % DOLNE.length, off: i / 16 }; });
-etykieta('<b>pitli</b>przypisuje pomysł do procesu', 'dol gora pitli', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.4, 0)), okDol, [0, -6], '-50%,-100%');
-etykieta('<b>zarząd</b>12 nowych pomysłów w tym tygodniu', 'dol gora', () => swiat(zarzad.grp).add(V(0, zarzad.h + 2.2, 0)), okDol, [0, -6], '-50%,-100%');
+etykieta('<b>pitli</b>przypisuje pomysł do procesu', 'dol gora pitli', () => blizniak.grupa.localToWorld(V(0, 5 * H + 4.6, 0)), okDol, [0, -6], '-50%,-100%');
+etykieta('<b>zarząd</b>12 nowych pomysłów w tym tygodniu', 'dol gora', () => swiat(zarzad.grp).add(V(0, zarzad.h + 5, 0)), okDol, [0, -6], '-50%,-100%');
 etykieta('ludzie z hali, magazynu i biura', 'dol', () => prawdziwy.grupa.localToWorld(V(W / 2, 0, D / 2)), okDol, [0, 14], '-50%,0');
 // zawsze aktualny: agenci krążą wokół bliźniaka, działy się odświeżają
 const patrol = Array.from({ length: 6 }, (_, i) => { const a = ludzik(K.agenci, { wzrost: 1, tusza: .9, laptop: false }); a.userData.m.opacity = .9; a.scale.multiplyScalar(1.75); scene.add(a); return { a, j: i, off: i / 6 }; });
@@ -840,8 +840,8 @@ etykieta('<b>Zarząd i kontroling</b>decyzje, cele, raporty', 'dzial', () => { c
 etykieta('<b>Łańcuch wartości</b>' + BLOKI.filter(b => b.typ === 'lan').map(b => `<span>0${b.k + 1}</span> ${b.n}`).join('<br>'), 'dzial lan', () => { const b = blokLewy(2); return b.grp.localToWorld(V(-b.w / 2, b.h * .5, b.d / 2)); }, okDzialy, [-18, 0], '-100%,-50%');
 etykieta('<b>Działy wspierające</b>finanse · HR<br>IT · administracja', 'dzial', () => { const b = blokLewy(0); return b.grp.localToWorld(V(-b.w / 2, b.h, b.d / 2)); }, okDzialy, [-18, 0], '-100%,-50%');
 RB.forEach((b, i) => etykieta(b.typ === 'lan' ? '0' + (b.k + 1) : b.tag, 'tabliczka', () => b.grp.localToWorld(V(0, b.h - (b.typ === 'lan' ? .55 : .3), b.d / 2 + .02)), okDzialy, [0, 0], '-50%,-50%'));
-etykieta('Twoja firma', 'nazwa', () => prawdziwy.grupa.localToWorld(V(0, 5 * H + 4.4, 0)), s => okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5)), [0, 0], '-50%,-100%');
-etykieta('pitli · cyfrowy bliźniak', 'nazwa cyfrowa', () => blizniak.grupa.localToWorld(V(0, 5 * H + 3.4, 0)), s => smooth(2.55, 2.95, s) * (okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5))) * (1 - Math.min(1, NW[3] + NW[4])), [0, 0], '-50%,-100%');
+etykieta('Twoja firma', 'nazwa', () => prawdziwy.grupa.localToWorld(V(0, 5 * H + 5.6, 0)), s => okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5)), [0, 0], '-50%,-100%');
+etykieta('pitli · cyfrowy bliźniak', 'nazwa cyfrowa', () => blizniak.grupa.localToWorld(V(0, 5 * H + 5.6, 0)), s => smooth(2.55, 2.95, s) * (okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5))) * (1 - Math.min(1, NW[3] + NW[4])), [0, 0], '-50%,-100%');
 etykieta('prawdziwy dział', 'nazwa', () => opR.localToWorld(V(W / 2, 0, D / 2)), s => okno(s, 7, 7.3, .5) + okno(s, 9, 9.3, .5), [0, 14], '-50%,0');
 etykieta('dział w bliźniaku', 'nazwa cyfrowa', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okno(s, 7, 7.3, .4), [0, 14], '-50%,0');
 
