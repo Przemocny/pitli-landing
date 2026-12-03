@@ -619,6 +619,9 @@ const naTech = s => okno(s, 5, 5, .55);      // dział wyszarzony, technologia n
 const okAdres = s => smooth(6.45, 6.75, s) * (1 - smooth(7.4, 7.6, s)); // luka → konkretny człowiek
 const okAwatary = s => okno(s, 7, 7.4, .2);
 const okInn = s => okno(s, 8.8, 9.45, .3);
+// scena 09 gra w czasie, nie w scrollu: rozmowy → pomysły do kierownika → ocena → zatwierdzone na siatkę celów → tickety
+const T_INN = 16; let tI = null, uI = 0;
+const innKon = () => 1 - smooth(T_INN - 1, T_INN - .3, uI);
 const okCzat = s => okno(s, 10, 10, .4);
 const okRundy = s => okno(s, 8, 8, .45);
 const okPara = s => okno(s, 3, 3, .55) + okno(s, 7, 7, .5) + okno(s, 8, 8, .45) * 0 + okno(s, 9, 9.45, .45) + okno(s, 17, 17, .6); // widać oba budynki
@@ -718,7 +721,7 @@ const DWIE = [
   { kto: 5, html: `<i>pitli → Ola · telefon</i>Co byś tu zmieniła, żeby braki towaru nie blokowały zamówień?`, klasa: 'dymek ai dwie', ik: 'telefon' }
 ];
 DWIE.forEach((d, i) => {
-  const wid = s => okno(s, 8.82, 8.97, .08);
+  const wid = s => okInn(s) * smooth(.3, .8, uI) * (1 - smooth(4.4, 4.9, uI));
   etykieta(d.html, d.klasa, () => swiat(pracownicy[d.kto].l).add(V(0, i ? .1 : 1.25, 0)), wid, i ? [18, 10] : [16, -6], i ? '0,0' : '0,-100%');
   etykieta(IKONY[d.ik], i ? 'ikona ai' : 'ikona', () => swiat(pracownicy[d.kto].l).add(V(0, 1.2, 0)), wid, [0, -4], '-50%,-100%');
 });
@@ -789,7 +792,7 @@ for (let k = 0; k <= 3; k++) { const z = -D / 2 + k * D / 3; siatkaPts.push(V(-W
 const siatkaM = new THREE.LineBasicMaterial({ color: K.innow, transparent: true });
 const siatka = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(siatkaPts), siatkaM); opT.add(siatka);
 ['wzrost marży', 'czas realizacji', 'jakość obsługi', 'koszty'].forEach((c, k) => etykieta(c, 'cel', () => opT.localToWorld(V(-W / 2 + (k + .5) * W / 4, SIATKA_Y, -D / 2 - .2)), okInn));
-const POMYSLY = [{ z: 2, cel: [0, 1], n: 'automatyczna faktura z WMS' }, { z: 5, cel: [2, 2] }, { z: 1, cel: [1, 0], n: 'alert o brakach w magazynie' }, { z: 3, cel: [1, 1] }, { z: 0, cel: [3, 2] }];
+const POMYSLY = [{ z: 2, cel: [1, 1], n: 'automatyczna faktura z WMS' }, { z: 5, cel: [2, 2] }, { z: 1, cel: [2, 0], n: 'alert o brakach w magazynie' }, { z: 3, cel: [1, 1] }, { z: 0, cel: [3, 2] }]; // kolumny zatwierdzonych (0, 2, 4) = cele ticketów w backlogu
 const pomysly = POMYSLY.map((p, i) => { const m = new THREE.MeshBasicMaterial({ color: K.innow, transparent: true });
   const o = new THREE.Mesh(new THREE.OctahedronGeometry(.24), m); scene.add(o);
   const celL = V(-W / 2 + (p.cel[0] + .5) * W / 4, SIATKA_Y + .25, -D / 2 + (p.cel[1] + .5) * D / 3);
@@ -829,11 +832,11 @@ const ZIELONY = new THREE.Color('#2E9E5B'), ZATWIERDZONE = [0, 2, 4];
 // stan informacji: 0 brak wiedzy (czerwony) → 1 odpowiedź do potwierdzenia (żółty) → 2 potwierdzone (zielony)
 const ST_CZ = new THREE.Color('#D64541'), ST_ZO = new THREE.Color('#E8B931'), ST_ZI = ZIELONY;
 const kolorStanu = (v, out = new THREE.Color()) => v <= 1 ? out.copy(ST_CZ).lerp(ST_ZO, Math.max(0, v)) : out.copy(ST_ZO).lerp(ST_ZI, Math.min(1, v - 1));
-const etKier = etykieta('<b>kierownik działu</b>ocenia pomysły<span>zielone światło: 3 z 5</span>', 'kierownik', () => swiat(kierownik).add(V(0, 1.35, 0)), s => okInn(s) * smooth(8.95, 9.02, s), [0, -4], '-50%,-100%');
+const etKier = etykieta('', 'kierownik', () => swiat(kierownik).add(V(0, 1.35, 0)), s => okInn(s) * smooth(4.4, 5, uI) * innKon(), [0, -4], '-50%,-100%');
 const CELE = ['wzrost marży', 'czas realizacji', 'jakość obsługi', 'koszty'];
 const TICKETY = [['IT-142', 'automatyczna faktura z WMS', 'czas realizacji'], ['IT-143', 'alert o brakach w magazynie', 'jakość obsługi'], ['IT-144', 'jeden ekran zwrotów w ERP', 'koszty']];
 const backlog = etykieta('<b>Backlog IT</b>' + TICKETY.map(t => `<div class="t"><i>${t[0]}</i>${t[1]}<span>cel: ${t[2]}</span></div>`).join('') + '<em>przykład</em>',
-  'tickety', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okInn(s) * smooth(9.18, 9.25, s), [0, 10], '-50%,0');
+  'tickety', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okInn(s) * smooth(10.6, 11.2, uI) * innKon(), [0, 10], '-50%,0');
 
 // ---------- etykiety budynków ----------
 const blokLewy = poz => RB.find(b => b.poz === poz && (b.typ === 'lan' ? b.k === 0 : b.dx < 0));
@@ -1083,14 +1086,18 @@ function klatka() {
 
   // innowacje
   const oi = okInn(s);
+  if (oi > .5) { if (tI == null) tI = performance.now(); } else if (oi < .05) tI = null;
+  uI = spokojnie ? 12 : window.__UI ?? (tI == null ? 0 : ((performance.now() - tI) / 1000 + (waski ? 4.4 : 0)) % T_INN); // na telefonie dymków nie ma, więc start od lotu pomysłów
+  const hK = '<b>kierownik działu</b>' + (uI < 7.7 ? 'ocenia pomysły' : 'ocenił pomysły<span>zielone światło: 3 z 5</span>');
+  if (etKier.el.dataset.h !== hK) { etKier.el.innerHTML = hK; etKier.el.dataset.h = hK; }
   siatkaM.opacity = oi; siatka.visible = oi > .01;
   pomysly.forEach(p => { const zielone = ZATWIERDZONE.includes(p.i);
     const start = swiat(pracownicy[p.p.z].l).add(V(0, 1.2, 0)), cel = opT.localToWorld(p.celL.clone()), kier = swiat(kierownik).add(V(0, 1.3, 0));
-    const l1 = smooth(8.93 + p.i * .02, 9.03 + p.i * .02, s), l2 = zielone ? smooth(9.1 + p.i * .02, 9.2 + p.i * .02, s) : 0;
-    p.m.color.copy(K.innow).lerp(ZIELONY, zielone ? smooth(9.05, 9.1, s) : 0);
+    const l1 = smooth(4.8 + p.i * .25, 6.3 + p.i * .25, uI), l2 = zielone ? smooth(8.8 + p.i * .2, 10.4 + p.i * .2, uI) : 0;
+    p.m.color.copy(K.innow).lerp(ZIELONY, zielone ? smooth(7.7, 8.2, uI) : 0);
     if (l2 > 0) { p.o.position.lerpVectors(kier, cel, l2); p.o.position.y += Math.sin(l2 * Math.PI) * 2.5; }
     else { p.o.position.lerpVectors(start, kier, l1); p.o.position.y += Math.sin(l1 * Math.PI) * 1.2; }
-    const oo = oi * (zielone ? 1 : 1 - smooth(9.08, 9.14, s)) * smooth(8.9, 8.94, s);
+    const oo = oi * (zielone ? innKon() : 1 - smooth(8, 8.6, uI)) * smooth(4.5, 4.8, uI);
     p.o.rotation.y = t * 1.2 + p.i; p.m.opacity = oo; p.o.visible = oo > .01; });
 
   // przepływ wiedzy między firmą a bliźniakiem
