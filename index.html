@@ -692,14 +692,14 @@ awatary.forEach(w => {
   etykieta(IKONY[w.r.kanal], 'ikona', () => swiat(w.czl).add(V(0, 1.2, 0)), wid, [0, -4], '-50%,-100%');
 });
 // ---------- rundy: luki przenoszą się do kolejnych działów ----------
-const RUNDY = [['Logistyka', 2, 3], ['Sprzedaż', 1, 2], ['Finanse', 2, 2], ['Obsługa posprzedażowa', 3, 4], ['IT', 1, 2], ['Marketing', 2, 3], ['HR', 1, 1]];
+const RUNDY = [['Logistyka', 2, 3], ['Sprzedaż', 1, 2], ['Finanse', 2, 2], ['Obsługa posprzedażowa', 3, 4], ['IT', 1, 2], ['Marketing', 2, 3], ['HR', 1, 1], ['Kontroling', 2, 2], ['Administracja', 1, 2], ['Zarząd', 2, 3]]; // każdy dział ma swoją rundę: inaczej firma nigdy nie zrobi się zielona
 const runda = () => { const u = zegar() / 2.8; return { k: Math.floor(u) % RUNDY.length, n: Math.floor(u), p: u % 1 }; };
 const rundaRingi = [0, 1, 2].map(() => { const m = new THREE.MeshBasicMaterial({ color: K.luka.clone(), transparent: true, side: THREE.DoubleSide, depthTest: false });
   const r = new THREE.Mesh(new THREE.RingGeometry(.42, .52, 36), m); r.renderOrder = 6; scene.add(r); return { r, m }; });
 const rundaLinia = liniaSvg('adres');
 let rundaOst = null, stanyOn = false;
 const BEZ_ODP = 'IT';                                       // w tym dziale nikt nie odpowiedział: zostaje czerwony
-const stanBaza = b => b.n === 'Realizacja zamówień' ? 2 : b.n === 'Finanse' ? 1 : 0;
+const stanBaza = b => ({ 'Realizacja zamówień': 2, 'Finanse': 1, 'Logistyka': 1, 'Sprzedaż': 1 })[b.n] ?? 0; // start: jeden dział domknięty, trzy z odpowiedziami do potwierdzenia
 function stanDzialu(b, ru) {
   const k = RUNDY.findIndex(r => r[0] === b.n); if (k < 0) return stanBaza(b);
   if (b.n === BEZ_ODP) return 0;
@@ -799,7 +799,7 @@ const pomysly = POMYSLY.map((p, i) => { const m = new THREE.MeshBasicMaterial({ 
 // ---------- przepływ wiedzy: firma → bliźniak (scena 3) i synchronizacja (scena 10) ----------
 const duchy = RB.map(b => { const g = bryla(b.w, b.h, b.d, { line: K.turkus, fill: K.bg.clone().lerp(K.turkus, .45) }); scene.add(g); alfa(g, 0, 0); return g; });
 const paryLinie = RB.map(() => liniaSvg('para'));
-let kopiaI = 0, kopiaOn = false;
+let kopiaI = 0, kopiaOn = false, czatOn = false;
 const etKopia = etykieta('', 'kopia', () => duchy[kopiaI].position.clone().add(V(0, RB[kopiaI].h / 2 + .3, 0)), () => okno(sRaw, IDX_N + 1, IDX_N + 1, .5), [0, -6], '-50%,-100%');
 const przeplyw = Array.from({ length: 14 }, (_, i) => ({ k: kulka(i % 3 ? K.turkus : K.procesy, .09), b: i % RB.length, off: i / 14 }));
 
@@ -1025,7 +1025,7 @@ function klatka() {
     const x = fok ? lerp(b.x, 0, wysunT) : b.x;
     ustawBlok(b, x, POZIOMY[b.poz].y + b.poz * 2.3 * wL, a, fok ? 1 - .94 * wysunT : 1, fok ? wysunT : 0, fok ? lerp(1, W / b.w, wysunT) : 1);
     b.grp.scale.y = Math.max(.001, g);
-    if (fok) b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, .7 * czatF * (.6 + .4 * Math.sin(t * 3)));
+    if (fok && (czatF > .01 || czatOn)) { b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, .7 * czatF * (.6 + .4 * Math.sin(t * 3))); czatOn = czatF > .01; } // tylko w scenie rozmowy: inaczej kasuje kolor stanu w rundach i na mapie
   });
   opT.position.copy(TB[FOK].grp.position);
 
