@@ -519,6 +519,7 @@ function kulka(kolor, r = .08) { const m = new THREE.Mesh(new THREE.SphereGeomet
 const PROFIL = [[0, 0], [.1, 0], [.11, .04], [.1, .3], [.13, .36], [.15, .44], [.19, .54], [.2, .6], [.17, .66], [.08, .7], [.06, .73], [0, .73]];
 const KOLORY_LUDZI = [K.ink, K['ink-2'], K.ink, K.muted, K['ink-2']];
 let nrLudzika = 0;
+const materialyLudzi = [];
 function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
   const n = nrLudzika++;
   kolor = kolor || KOLORY_LUDZI[n % KOLORY_LUDZI.length];
@@ -532,7 +533,7 @@ function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
   g.add(new THREE.Mesh(mergeGeometries(czesci), m)); // sylwetka, głowa i laptop w jednej siatce: wspólny materiał, więc 2 draw calle (przezroczyste DoubleSide = dwa przebiegi) zamiast 4–6
   g.scale.set(1, wzrost, 1);
   g.rotation.y = (n * 1.7) % (Math.PI * 2);
-  g.userData.m = m;
+  g.userData.m = m; materialyLudzi.push(m);
   return g;
 }
 
@@ -1282,6 +1283,9 @@ function klatka(teraz = performance.now()) {
     const u = (t * .35 + q.off) % 1; q.pk.position.lerpVectors(blizniak.grupa.localToWorld(q.gora.clone()), blizniak.grupa.localToWorld(q.dol.clone()), u);
     q.pk.material.opacity = w * Math.sin(u * Math.PI); q.pk.visible = w > .01; });
   scalone.forEach(przepiszScalone);
+  // ludzik w pełni kryjący: jeden przebieg zamiast dwóch (tył, przód) — przy alfie 1 bufor głębi daje ten sam obraz;
+  // półprzezroczysty zostaje przy dwóch, bo tam kolejność ścianek zmienia mieszanie kolorów
+  materialyLudzi.forEach(m => m.forceSinglePass = m.opacity >= 1);
   scene.traverse(o => { const m = o.material; if (!m) return; const a = m.opacity;
     if (a < .01) { if (o.visible) { o.visible = false; o.userData.auto = true; } }
     else if (o.userData.auto) { o.visible = true; o.userData.auto = false; } });
