@@ -131,7 +131,7 @@ section.scena:last-child{min-height:100vh}
 }
 @media (prefers-reduced-motion: reduce){ .os a span,.os a i{transition:none} }
 
-@media (max-width:759px){.lbl.dzial,.lbl.pyt,.lbl.rola,.lbl.nazwa,.lbl.tabliczka,.lbl.zarabia,.lbl.zl,.lbl.adresat,.lbl.kierownik,.lbl.tickety,.lbl.dwie,.lbl.onb,.lbl.rdzen,.lbl.aiw,.lbl.rdzen-t,.lbl.system,.lbl.mapa,.lbl.kopia,.lbl.nz,.lbl.dol.pitli,.lbl.dol:not(.gora),.lbl.pomysl,.lbl.cel,.lbl.luka,.lbl.akcept,.podpowiedz,svg#strzalki line:not(.czat){display:none!important}}
+@media (max-width:759px){.lbl.dzial,.lbl.pyt,.lbl.rola,.lbl.nazwa,.lbl.tabliczka,.lbl.zarabia,.lbl.zl,.lbl.adresat,.lbl.kierownik,.lbl.tickety,.lbl.dwie,.lbl.onb,.lbl.rdzen,.lbl.aiw,.lbl.rdzen-t,.lbl.system,.lbl.mapa,.lbl.kopia,.lbl.nz,.lbl.dol.pitli,.lbl.kier,.lbl.dol:not(.gora),.lbl.pomysl,.lbl.cel,.lbl.luka,.lbl.akcept,.podpowiedz,svg#strzalki line:not(.czat){display:none!important}}
 .lbl.runda{min-width:230px;background:var(--bg);border:1px solid var(--ink);padding:9px 12px;font:12px/1.45 var(--mono);color:var(--ink-2)}
 .lbl.runda b{display:block;font:600 14px var(--sans);color:var(--ink)}
 .lbl.runda span{display:block;color:var(--luka-t)}
@@ -795,9 +795,12 @@ TB.forEach(b => { const v = MAPA[b.n] ?? 0; if (v === 2) return;
 // zmiany z dołu: pomysły wznoszą się z niższych pięter do zarządu
 const DOLNE = RB.filter(b => b.poz < 3 && b !== RB[FOK]);
 const nadawcy = DOLNE.map((b, i) => { const l = ludzik(K.ink, { laptop: true }); l.scale.multiplyScalar(1.15); l.position.set(-b.w / 2 + .6 + (i % 3) * .5, .05, b.d / 2 + .45); l.rotation.y = 0; b.grp.add(l); return l; });
+// kierownik działu: ocenia pomysł, zanim trafi do zarządu (droga: pracownik → pitli → kierownik → zarząd)
+const kierownicy = DOLNE.map(b => { const l = ludzik(K.zarz, { laptop: false }); l.scale.multiplyScalar(1.2); l.position.set(b.w / 2 - .6, .05, b.d / 2 + .45); l.rotation.y = 0; b.grp.add(l); return l; });
 const wznoszace = Array.from({ length: 16 }, (_, i) => { const m = new THREE.MeshBasicMaterial({ color: K.innow, transparent: true });
   const o = new THREE.Mesh(new THREE.OctahedronGeometry(.26), m); scene.add(o); return { o, m, n: i % DOLNE.length, off: i / 16 }; });
 etykieta('<b>pitli</b>przypisuje pomysł do procesu', 'dol gora pitli', () => blizniak.grupa.localToWorld(V(0, 5 * H + 4.6, 0)), okDol, [0, -6], '-50%,-100%');
+etykieta('<b>kierownik działu</b>ocenia i przekazuje do zarządu', 'dol gora kier', () => prawdziwy.grupa.localToWorld(V(W / 2, 0, D / 2)), okDol, [0, 42], '-50%,0');
 etykieta('<b>zarząd</b>12 nowych pomysłów w tym tygodniu', 'dol gora', () => swiat(zarzad.grp).add(V(0, zarzad.h + 5, 0)), okDol, [0, -6], '-50%,-100%');
 etykieta('ludzie z hali, magazynu i biura', 'dol', () => prawdziwy.grupa.localToWorld(V(W / 2, 0, D / 2)), okDol, [0, 14], '-50%,0');
 // zawsze aktualny: agenci krążą wokół bliźniaka, działy się odświeżają
@@ -927,7 +930,7 @@ const KLATKI = [
   { t: [0, 4.8, 0], zoom: .6, yaw: 45, zm: 1.55 }
 ];
 const PITCH = Math.atan(1 / Math.SQRT2); // izometria
-const NITKA = ['firma', 'firma / co widać z góry', 'firma / łańcuch wartości: 5 działów', 'firma → pitli / dział po dziale, 1:1', 'pitli / realizacja-zamowien / zamowienie', 'pitli / realizacja-zamowien / technologia: ERP, WMS, CRM, KSeF', 'pitli / realizacja-zamowien / luki: 4', 'firma ↔ pitli / pytania: 4 · do akceptacji', 'firma ↔ pitli / runda za rundą', 'ludzie ↔ pitli / pomysły: 5 · zielone światło: 3', 'twoje AI ↔ pitli', 'pitli / wdrożenie: Twoja infrastruktura', 'pitli / mapa wiedzy', 'ludzie → pitli → zarząd', 'firma ↔ pitli / aktualizacja: dziś', 'pitli / logistyka → nowa osoba', 'pitli / rdzeń: procesy · dane · dostęp', 'firma / demo: 30 min'];
+const NITKA = ['firma', 'firma / co widać z góry', 'firma / łańcuch wartości: 5 działów', 'firma → pitli / dział po dziale, 1:1', 'pitli / realizacja-zamowien / zamowienie', 'pitli / realizacja-zamowien / technologia: ERP, WMS, CRM, KSeF', 'pitli / realizacja-zamowien / luki: 4', 'firma ↔ pitli / pytania: 4 · do akceptacji', 'firma ↔ pitli / runda za rundą', 'ludzie ↔ pitli / pomysły: 5 · zielone światło: 3', 'twoje AI ↔ pitli', 'pitli / wdrożenie: Twoja infrastruktura', 'pitli / mapa wiedzy', 'ludzie → pitli → kierownik → zarząd', 'firma ↔ pitli / aktualizacja: dziś', 'pitli / logistyka → nowa osoba', 'pitli / rdzeń: procesy · dane · dostęp', 'firma / demo: 30 min'];
 
 // ---------- przewijanie, oś scen, przeciąganie ----------
 const sekcje = [...document.querySelectorAll('section.scena')];
@@ -1016,7 +1019,7 @@ function klatka(teraz = performance.now()) {
   for (let i = 0; i < 5; i++) NW[i] = lerp(NW[i], wN(i), window.__KN != null ? 1 : .09); wL = NW[3];
 
   // prawdziwy budynek
-  const aR = 1 - .92 * tylkoT;
+  const aR = 1 - tylkoT;                                                  // w 04–06 budynek firmy znika całkiem, kadr tylko dla pitli
   RB.forEach((b, i) => {
     const fok = i === FOK;
     let x = b.x + (b.typ === 'lan' ? (b.k - 2) * .45 : (b.dx || 0)) * rozsun;
@@ -1193,11 +1196,15 @@ function klatka(teraz = performance.now()) {
   elStany.classList.toggle('tryb-mapa', s > 10);
   // zmiany z dołu
   nadawcy.forEach(l => { l.userData.m.opacity = fD; l.visible = fD > .01; });
+  kierownicy.forEach(l => { l.userData.m.opacity = fD; l.visible = fD > .01; });
   const wPitli = blizniak.grupa.localToWorld(V(0, 5 * H + .6, 0)), wZarz = swiat(zarzad.grp).add(V(0, zarzad.h + .9, 0));
   wznoszace.forEach(w => { const u = (t * .16 + w.off) % 1, a = swiat(nadawcy[w.n]).add(V(0, 1.2, 0));
-    if (u < .5) { const k = smooth(0, 1, u / .5); w.o.position.lerpVectors(a, wPitli, k); w.o.position.y += Math.sin(k * Math.PI) * 3; }
-    else { const k = smooth(0, 1, (u - .5) / .5); w.o.position.lerpVectors(wPitli, wZarz, k); w.o.position.y += Math.sin(k * Math.PI) * 2.5; }
-    w.o.rotation.y = t * 2 + w.off * 6; w.o.scale.setScalar(u > .45 && u < .55 ? 1.4 : 1);
+    const wKier = swiat(kierownicy[w.n]).add(V(0, 1.4, 0));
+    if (u < .34) { const k = smooth(0, 1, u / .34); w.o.position.lerpVectors(a, wPitli, k); w.o.position.y += Math.sin(k * Math.PI) * 3; }
+    else if (u < .68) { const k = smooth(0, 1, (u - .34) / .34); w.o.position.lerpVectors(wPitli, wKier, k); w.o.position.y += Math.sin(k * Math.PI) * 3; }
+    else { const k = smooth(0, 1, (u - .68) / .32); w.o.position.lerpVectors(wKier, wZarz, k); w.o.position.y += Math.sin(k * Math.PI) * 2.5; }
+    w.m.color.copy(u < .68 ? K.innow : K.zarz);   // po ocenie kierownika pomysł idzie do zarządu jako zaakceptowany
+    w.o.rotation.y = t * 2 + w.off * 6; w.o.scale.setScalar((u > .3 && u < .38) || (u > .64 && u < .72) ? 1.4 : 1);
     w.m.opacity = fD * Math.min(1, 6 * Math.sin(u * Math.PI)); w.o.visible = fD > .01; });
   // zawsze aktualny
   const pulsT = new Array(TB.length).fill(0), pulsR = new Array(RB.length).fill(0); let ostDz = null;
