@@ -3,6 +3,7 @@
 Landing pitli (**P**rocess **I**n **T**echnology, **L**ayered **I**ntelligence): jedna strona, izometryczne sceny 3D (Three.js z CDN), scroll prowadzi kamerę.
 
 - Całość w `index.html`, bez builda i zależności.
+- Podstrona `jak-to-dziala/index.html`: dwa procesy pracy z pitli (A: mapowanie i rundy, B: innowacje) w tym samym stylu. Ma własną kopię silnika scen, więc poprawkę silnika nanosi się w obu plikach.
 - Podgląd lokalny: `hv index.html` albo dowolny serwer statyczny.
 - Publikacja: GitHub Pages z gałęzi `main`, katalog główny. Adres: https://przemocny.github.io/pitli-landing/
 
