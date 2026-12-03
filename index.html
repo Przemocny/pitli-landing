@@ -651,7 +651,7 @@ const zegar = () => spokojnie ? 1.5 : (performance.now() - t0) / 1000;
 const CZ = { we: .4, pyt: 2.1, odp: 1.7, wy: .4, przerwa: 1 };
 const dlugosc = r => CZ.we + r.pyt.length * (CZ.pyt + CZ.odp) + CZ.wy;
 const STARTY = ROZMOWY.map((r, i) => ROZMOWY.slice(0, i).reduce((a, q) => a + dlugosc(q) + CZ.przerwa, .3));
-const CYKL = STARTY[STARTY.length - 1] + dlugosc(ROZMOWY[ROZMOWY.length - 1]) + CZ.przerwa;
+const CYKL = STARTY[STARTY.length - 1] + dlugosc(ROZMOWY[ROZMOWY.length - 1]) + CZ.przerwa + 3; // stan końcowy stoi chwilę, potem pętla zaczyna od czerwonych luk
 let tRozm = null;
 const zegarR = () => spokojnie ? 1.5 : tRozm == null ? 0 : (performance.now() - tRozm) / 1000;
 function faza(r, i) {
@@ -1046,11 +1046,12 @@ function klatka() {
 
   // luki i skaner
   const okLuk = okno(s, 6, 7.3, .35);
-  let zamkniete = 0;
+  let czeka = 0, zatw = 0;
+  const uR = zegarR() % CYKL, doKonca = 1 - smooth(CYKL - .5, CYKL, uR);   // luki wracają do czerwieni razem z pętlą rozmów
   luki.forEach((l, i) => {
     const p = swiat(LUKI[i].gdzie()); l.r.position.set(p.x, p.y - (i === 3 ? .34 : .18), p.z);
-    const odp = i < 3 ? smooth(0, .4, zegarR() - (STARTY[i] + CZ.we + CZ.pyt)) : 0, akc = i < 3 ? smooth(0, .4, zegarR() - (STARTY[i] + dlugosc(ROZMOWY[i]) + .4)) : 0, zam = akc;
-    if (odp > .5) zamkniete++;
+    const odp = i < 3 ? doKonca * smooth(0, .4, uR - (STARTY[i] + CZ.we + CZ.pyt)) : 0, akc = i < 3 ? doKonca * smooth(0, .4, uR - (STARTY[i] + dlugosc(ROZMOWY[i]) + 1.4)) : 0, zam = akc;
+    if (akc > .5) zatw++; else if (odp > .5) czeka++;
     kolorStanu(odp + akc, l.m.color);
     l.r.scale.setScalar(1 + (1 - zam) * .18 * Math.sin(t * 4 + i));
     l.m.opacity = okLuk * smooth(5.8 + i * .12, 6.1 + i * .12, s) * (i === 3 ? okW : 1);
@@ -1060,7 +1061,8 @@ function klatka() {
   skaner.material.opacity = .13 * okSk; krawedzSkanera.material.opacity = okSk;
   const sx = -W / 2 + ((t * .22) % 1) * W; skaner.position.x = sx; krawedzSkanera.position.x = sx;
   skaner.visible = krawedzSkanera.visible = okSk > .01;
-  etAkcept.el.innerHTML = `<b>${zamkniete} ${zamkniete === 1 ? 'zmiana' : (zamkniete >= 2 && zamkniete <= 4 ? 'zmiany' : 'zmian')} w modelu</b>czekają na akceptację: kierownik działu`;
+  const hAk = `<b>do akceptacji kierownika: ${czeka}</b>zatwierdzone w modelu: ${zatw} z ${ROZMOWY.length}`;
+  if (etAkcept.el.dataset.h !== hAk) { etAkcept.el.innerHTML = hAk; etAkcept.el.dataset.h = hAk; }
 
   // awatary AI
   const okAv = okAwatary(s);
