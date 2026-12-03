@@ -424,9 +424,10 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offse
 </main>
 
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // ---------- kolory z CSS (jedno źródło) ----------
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -490,9 +491,9 @@ function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
   laptop = laptop ?? n % 3 === 1;
   const m = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, side: THREE.DoubleSide });
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), m));
-  const glowa = new THREE.Mesh(new THREE.SphereGeometry(.1, 14, 10), m); glowa.position.y = .84; g.add(glowa);
-  if (laptop) { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, .03, .2), m); l.position.set(0, .5, .2); l.rotation.x = -.5; g.add(l); }
+  const czesci = [new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), new THREE.SphereGeometry(.1, 14, 10).translate(0, .84, 0)];
+  if (laptop) czesci.push(new THREE.BoxGeometry(.3, .03, .2).rotateX(-.5).translate(0, .5, .2));
+  g.add(new THREE.Mesh(mergeGeometries(czesci), m)); // sylwetka, głowa i laptop w jednej siatce: jeden materiał, więc jeden draw call zamiast trzech
   g.scale.set(1, wzrost, 1);
   g.rotation.y = (n * 1.7) % (Math.PI * 2);
   g.userData.m = m;
