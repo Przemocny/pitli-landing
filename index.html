@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pitli · Twoja firma to budynek</title>
+<meta name="description" content="pitli buduje cyfrowego bliźniaka Twojej firmy: procesy, systemy, ludzi i wiedzę w jednym modelu. Umów 30 minut demo.">
+<meta property="og:title" content="pitli · Twoja firma to budynek">
+<meta property="og:description" content="Cyfrowy bliźniak procesów firmy: Process In Technology, Layered Intelligence.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F0EEE9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='7.5' fill='%238B8EF9'/><g transform='translate(4.8 4.6) scale(.7)' fill='none' stroke='%2309090B' stroke-linecap='round' stroke-linejoin='round'><path d='M7.5 2.5V24.7' stroke-width='3'/><path d='M7.5 2.5H13A10 10 0 0 1 20.33 5.7M22.97 13.3A10 10 0 0 1 13 22.5H7.5' stroke-width='3'/><path d='M12.25 9.5H25.2M15.25 9.5v6' stroke-width='2.4'/><circle cx='27.6' cy='9.5' r='2.2' fill='%2309090B' stroke='none'/><circle cx='7.5' cy='29.4' r='2.3' fill='%2309090B' stroke='none'/></g></svg>">
+<!-- Landing pitli: izometryczne sceny rysowane liniami (Three.js), scroll prowadzi kamerę. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F0EEE9; --ink:#14171A; --ink-2:#464B51; --muted:#868A8F; --line:#D8D3C8;
+  --turkus:#85CED1; --turkus-t:#1F7A80;
+  --procesy:#3C8DDE; --agenci:#6B4EE6; --innow:#E0527A; --zarz:#B4673A; --luka:#E8862A;
+  --muted-t:#63676C; --luka-t:#9A520C; --innow-t:#B8325A; --zarz-t:#96522A; --turkus-tx:#1A6A70;
+  --panel:color-mix(in srgb,var(--bg) 88%,transparent);
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",-apple-system,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+canvas#scena{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:pan-y;cursor:grab}
+canvas#scena:active{cursor:grabbing}
+.etykiety{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font:500 12px/1.3 var(--mono);color:var(--ink);opacity:0;will-change:transform,opacity}
+.lbl.dzial{padding-right:10px;border-right:1.5px solid var(--ink);text-align:right}
+.lbl.dzial b{display:block;font:600 14px var(--sans)}
+.lbl.pyt{font:italic 400 18px/1.2 var(--serif);color:var(--ink)}
+.lbl.pyt span{display:block;font:500 11px var(--mono);font-style:normal;color:var(--luka-t);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.lbl.dzial.lan{line-height:1.55}
+.lbl.dzial.lan span{color:var(--procesy);font-weight:600}
+.lbl.tabliczka{font:600 11px var(--mono);letter-spacing:.08em;color:var(--ink-2);background:var(--bg);padding:1px 4px}
+.lbl.akcept{font:12px/1.35 var(--mono);color:var(--turkus-tx);border-left:1.5px solid var(--turkus-t);padding-left:8px}
+.lbl.akcept b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.wezel.tech{border-color:var(--turkus-t);color:var(--turkus-tx);font-weight:600}
+.lbl.warstwa.mocna{font-size:13px}
+svg#strzalki{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1;overflow:visible}
+svg#strzalki line{stroke:var(--luka);stroke-width:1.5;opacity:0}
+.lbl.rola{font:600 11px var(--mono);color:var(--zarz-t);letter-spacing:.04em}
+.lbl.nazwa{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.lbl.nazwa.cyfrowa{color:var(--turkus-tx)}
+.lbl.dymek.ai{border-color:var(--agenci)}
+.lbl.dymek.ai i{color:var(--agenci)}
+.lbl.czat{white-space:normal;width:330px;background:var(--bg);border:1px solid var(--turkus-t);padding:12px 14px;font:13px/1.45 var(--sans);box-shadow:6px 6px 0 color-mix(in srgb,var(--turkus) 45%,transparent)}
+.lbl.czat-p{white-space:normal;width:280px;background:var(--bg);border:1px solid var(--turkus-t);padding:4px 8px 8px;font:12.5px/1.4 var(--sans);box-shadow:4px 4px 0 color-mix(in srgb,var(--turkus) 40%,transparent)}
+.lbl.czat-p .m{padding:6px 8px;margin-top:4px}.lbl.czat-p .m i{display:block;font:600 11px var(--mono);font-style:normal;margin-bottom:2px}
+.lbl.czat-p .m.ja{background:color-mix(in srgb,var(--zarz) 10%,var(--bg))}.lbl.czat-p .m.ja i{color:var(--zarz-t)}
+.lbl.czat-p .m.ai{background:color-mix(in srgb,var(--turkus) 22%,var(--bg))}.lbl.czat-p .m.ai i{color:var(--turkus-tx)}
+@media (max-width:759px){.lbl.czat-p{width:calc(100vw - 24px);max-width:360px}}
+.czat-g{font:600 13px var(--sans)}
+.czat-g span{display:block;font:500 11px var(--mono);color:var(--turkus-tx);margin-top:2px}
+.chipy{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
+.chipy span{font:500 11px var(--mono);border:1px solid var(--line);padding:1px 6px}
+.czat .m{padding:7px 9px;margin-top:6px}
+.czat .m i{display:block;font:600 11px var(--mono);font-style:normal;margin-bottom:2px}
+.czat .m.ja{background:color-mix(in srgb,var(--zarz) 10%,var(--bg))}
+.czat .m.ja i{color:var(--zarz-t)}
+.czat .m.ai{background:color-mix(in srgb,var(--turkus) 22%,var(--bg))}
+.czat .m.ai i{color:var(--turkus-tx)}
+.czat .m em{display:block;font:italic 11px var(--sans);color:var(--muted-t);margin-top:4px}
+svg#strzalki line.czat{stroke:var(--turkus-t);stroke-dasharray:4 4}
+
+.lbl.wezel{font-size:11px;color:var(--ink-2);background:var(--bg);padding:1px 5px;border:1px solid var(--line)}
+.lbl.warstwa{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--turkus-tx)}
+.lbl.dymek{white-space:normal;width:230px;font:400 13px/1.4 var(--sans);background:var(--bg);border:1px solid var(--ink);padding:8px 10px;border-radius:2px}
+.lbl.dymek i{display:block;font:500 11px var(--mono);font-style:normal;color:var(--muted-t);margin-bottom:3px}
+.lbl.dymek.odp{border-color:var(--turkus-t)}
+.lbl.dymek.odp i{color:var(--turkus-tx)}
+.lbl.pomysl{font:500 12px var(--sans);color:var(--innow-t)}
+.lbl.cel{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--innow-t)}
+.lbl.luka{font:600 11px var(--mono);color:var(--luka-t)}
+
+header.pasek{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,3vw,36px);pointer-events:none}
+header.pasek > *{pointer-events:auto}
+.logo{font:600 22px var(--sans);letter-spacing:-.03em;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo svg{width:22px;height:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--sans);color:var(--bg);background:var(--ink);border:1px solid var(--ink);padding:10px 16px;border-radius:2px;text-decoration:none;cursor:pointer}
+.btn.jasny{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--turkus-t);border-color:var(--turkus-t);color:var(--bg)}
+
+main{position:relative;z-index:2;pointer-events:none}
+section.scena{min-height:130vh;display:flex;align-items:center;padding:0 clamp(18px,5vw,80px)}
+section.scena:last-child{min-height:100vh}
+.panel{pointer-events:auto;max-width:460px;background:var(--panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:28px 30px 30px;border:1px solid var(--line);border-radius:2px}
+.panel .nr{font:500 12px var(--mono);color:var(--muted-t);letter-spacing:.02em}
+.panel h2{font:400 clamp(32px,3.4vw,46px)/1.04 var(--serif);letter-spacing:-.015em;margin:12px 0 16px}
+.panel p{font-size:17px;line-height:1.55;color:var(--ink-2);margin:0 0 12px}
+.panel ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.panel li{font-size:15px;color:var(--ink-2);padding-left:18px;position:relative}
+.panel li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:1.5px;background:var(--luka)}
+.panel .sciezka{font:500 12px var(--mono);color:var(--turkus-tx);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.panel .lancuch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font:500 12px var(--mono)}
+.panel .lancuch span{border:1px solid var(--ink);padding:3px 8px}
+.panel .lancuch em{font-style:normal;color:var(--muted-t)}
+.hero .panel{max-width:600px;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+.hero h1{font:400 clamp(44px,5.6vw,82px)/.98 var(--serif);letter-spacing:-.02em;margin:14px 0 22px}
+.hero h1 em{font-style:italic;color:var(--zarz-t)}
+.hero p{font-size:19px;max-width:470px}
+.akcje{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.podpowiedz{font:500 12px var(--mono);color:var(--muted-t);margin-top:26px}
+
+.os{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:10px;pointer-events:auto}
+.os a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font:500 11px var(--mono);color:var(--muted-t);text-decoration:none}
+.os a span{opacity:0;transition:opacity .25s}
+.os a:hover span,.os a.teraz span{opacity:1}
+.os a i{width:7px;height:7px;border:1.5px solid var(--muted);border-radius:50%;transition:all .25s}
+.os a.teraz{color:var(--ink)}
+.os a.teraz i{background:var(--ink);border-color:var(--ink);transform:scale(1.3)}
+.nitka{position:fixed;left:clamp(18px,5vw,80px);bottom:20px;z-index:4;font:500 12px var(--mono);color:var(--turkus-tx);display:flex;align-items:center;gap:8px;pointer-events:none}
+.nitka::before{content:"";width:24px;height:1.5px;background:var(--turkus-t)}
+.blad{position:fixed;inset:auto 20px 20px auto;z-index:9;font:13px var(--sans);background:var(--bg);border:1px solid var(--ink);padding:10px 14px;display:none}
+
+@media (max-width:760px){
+  .lbl.czat{width:250px;font-size:12px}
+  section.scena{align-items:flex-end;padding-bottom:12vh}
+  .panel{padding:20px 20px 22px;max-width:none}
+  .panel p{font-size:15px}
+  .hero{align-items:flex-start!important;padding-top:14vh!important}
+  .hero p{font-size:16px}
+  .os{display:none}
+  .nitka{bottom:10px;font-size:11px}
+  .lbl.dymek{width:180px;font-size:12px}
+}
+@media (prefers-reduced-motion: reduce){ .os a span,.os a i{transition:none} }
+
+@media (max-width:759px){.lbl.dzial,.lbl.pyt,.lbl.rola,.lbl.nazwa,.lbl.tabliczka,.lbl.zarabia,.lbl.zl,.lbl.adresat,.lbl.kierownik,.lbl.tickety,.lbl.dwie,.lbl.onb,.lbl.rdzen,.lbl.aiw,.lbl.rdzen-t,.lbl.system,.lbl.mapa,.lbl.kopia,.lbl.nz,.lbl.dol.pitli,.lbl.dol:not(.gora),.lbl.pomysl,.lbl.cel,.podpowiedz,svg#strzalki line:not(.czat){display:none!important}}
+.lbl.runda{min-width:230px;background:var(--bg);border:1px solid var(--ink);padding:9px 12px;font:12px/1.45 var(--mono);color:var(--ink-2)}
+.lbl.runda b{display:block;font:600 14px var(--sans);color:var(--ink)}
+.lbl.runda span{display:block;color:var(--luka-t)}
+.lbl.runda span.ok{color:var(--turkus-tx)}
+.lbl.runda em{display:block;font-style:normal;color:var(--muted-t);border-top:1px solid var(--line);margin-top:5px;padding-top:4px}
+.lbl.dymek.pom{border-color:var(--innow)}
+.lbl.dymek.pom i{color:var(--innow-t)}
+.lbl.kierownik span{display:block;color:#2E9E5B;font-weight:600}
+.stany{position:fixed;right:72px;top:96px;z-index:2;pointer-events:none;opacity:0;background:var(--bg);border:1px solid var(--line);padding:9px 12px;font:11.5px/1.7 var(--mono);color:var(--ink-2)}
+.stany b{display:block;font:600 12px var(--sans);color:var(--ink);margin-bottom:2px}
+.stany span{display:flex;align-items:center;gap:7px}
+.stany i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.stany i.cz{background:#D64541}.stany i.zo{background:#E8B931}.stany i.zi{background:#2E9E5B}
+.stany em{display:block;font-style:normal;color:var(--ink);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}
+.stany em:empty{display:none}
+@media (max-width:759px){.stany{right:12px;top:72px;font-size:10px;padding:6px 9px}}
+.lbl.plinta{background:var(--ink);color:var(--bg);padding:7px 12px;font:600 13px var(--sans);text-align:center;white-space:nowrap}
+.lbl.plinta span{display:block;font:500 11px var(--mono);color:var(--turkus-tx);text-transform:uppercase;letter-spacing:.06em}
+.lbl.system{font:600 11px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--ink);padding:2px 6px;white-space:nowrap}
+.lbl.klodka{display:flex;align-items:center;gap:8px;font:600 13px var(--sans);color:var(--turkus-tx);background:var(--bg);border:1px solid var(--turkus-t);padding:6px 10px;white-space:nowrap}
+.lbl.klodka svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.lbl.mapa{font:11.5px/1.4 var(--mono);color:var(--ink-2);background:var(--bg);padding:4px 8px;border-left:3px solid;white-space:nowrap}
+.lbl.mapa b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.mapa.zi{border-color:#2E9E5B}.lbl.mapa.zo{border-color:#E8B931}.lbl.mapa.cz{border-color:#D64541}
+.lbl.dol{font:12px/1.4 var(--mono);color:var(--innow-t);white-space:nowrap}
+.lbl.dol.gora{background:var(--bg);border:1px solid var(--innow);padding:6px 10px;color:var(--ink-2)}
+.lbl.dol b{display:block;font:600 13px var(--sans);color:var(--innow-t)}
+.lbl.aktualny{background:var(--bg);border:1px solid var(--agenci);padding:7px 11px;font:12px/1.45 var(--mono);color:var(--ink-2);white-space:nowrap}
+.lbl.aktualny b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.aktualny span{display:block;color:var(--agenci)}
+.lbl.onb{background:var(--bg);border:1px solid #2E9E5B;padding:7px 11px;font:11.5px/1.45 var(--mono);color:var(--ink-2);width:230px;white-space:normal;text-align:center}
+.lbl.onb b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.rdzen{font:600 12px var(--mono);color:var(--turkus-tx);white-space:nowrap}
+.lbl.rdzen-t{background:var(--ink);color:var(--bg);padding:8px 12px;font:11.5px/1.45 var(--mono);white-space:nowrap}
+.lbl.rdzen-t b{display:block;font:600 14px var(--sans);color:var(--turkus)}
+.lbl.aiw{font:600 11.5px var(--mono);color:var(--agenci);background:var(--bg);border:1px solid var(--agenci);padding:3px 7px;white-space:nowrap}
+.lbl.ikona{width:24px;height:24px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;color:var(--ink)}
+.lbl.ikona.ai{border-color:var(--agenci);color:var(--agenci)}
+.lbl.ikona svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.akronim{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 18px;font:400 clamp(30px,3.2vw,42px)/1.15 var(--serif);letter-spacing:-.01em}
+.akronim span{white-space:nowrap;color:var(--muted-t);transition:color .4s}
+.akronim b{font-weight:600;color:var(--ink);transition:color .4s}
+.akronim i{font-style:normal;display:inline-block;max-width:0;opacity:0;overflow:hidden;vertical-align:bottom;transition:max-width .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.akronim span.on i{max-width:7em;opacity:1}
+.akronim span.akt,.akronim span.akt b{color:var(--k)}
+.akronim-opis{font:500 12px var(--mono);color:var(--muted-t);min-height:1.4em;margin:-8px 0 14px}
+@media (prefers-reduced-motion: reduce){.akronim i{transition:none}}
+svg#strzalki line.para{stroke:var(--turkus);stroke-width:1.2;stroke-dasharray:3 4}
+.lbl.nz{background:var(--bg);border:1px solid var(--line);padding:6px 10px;font:12px/1.45 var(--mono);color:var(--ink-2);white-space:nowrap}.lbl.nz b{display:block;font:600 13px var(--sans);color:var(--ink)}
+.lbl.kopia{background:var(--bg);border:1px solid var(--turkus);padding:5px 9px;font:12px/1.4 var(--mono);color:var(--ink-2);white-space:nowrap}.lbl.kopia b{color:var(--ink);font:600 13px var(--sans)}
+.stany .m{display:none}.stany.tryb-mapa .m{display:inline}.stany.tryb-mapa .r{display:none}
+svg#strzalki line.adres{stroke:var(--luka);stroke-dasharray:5 4}
+.lbl.adresat{font:600 11px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--luka);padding:1px 5px;white-space:nowrap}
+.lbl.kierownik{font:11px/1.35 var(--mono);color:var(--ink-2);text-align:center;white-space:nowrap}
+.lbl.kierownik b{display:block;font:600 12px var(--sans);color:var(--zarz-t)}
+.lbl.tickety{width:250px;background:var(--bg);border:1px solid var(--ink);padding:10px 12px;font:12px/1.35 var(--sans);color:var(--ink)}
+.lbl.tickety b{display:block;font:600 13px var(--sans);margin-bottom:6px}
+.lbl.tickety .t{border-top:1px solid var(--line);padding:5px 0}
+.lbl.tickety .t i{font:600 11px var(--mono);font-style:normal;color:var(--innow-t);margin-right:6px}
+.lbl.tickety .t span{display:block;font:11px var(--mono);color:var(--muted-t)}
+.lbl.tickety em{display:block;font:italic 11px var(--sans);color:var(--muted-t);margin-top:4px}
+.lbl.zl{font:600 11px var(--mono);color:#fff;background:var(--zarz);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.lbl.zarabia{font:400 12px/1.45 var(--mono);color:var(--ink-2);border-left:2px solid var(--zarz);padding:2px 0 2px 10px}
+.lbl.zarabia b{display:block;font:600 15px var(--sans);color:var(--zarz-t);margin-bottom:2px}
+.lbl.pyt{max-width:250px;white-space:normal;font-size:17px}
+
+.btn{min-height:44px;transition:background .2s,border-color .2s,color .2s}
+.btn.jasny:hover{color:var(--bg)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--agenci);outline-offset:3px}
+.os a{padding:3px 0}
+.skip{position:fixed;left:12px;top:-60px;z-index:10;background:var(--ink);color:var(--bg);padding:10px 14px;font:500 14px var(--sans);text-decoration:none}
+.skip:focus{top:12px}
+</style>
+</head>
+<body>
+<canvas id="scena" aria-hidden="true"></canvas>
+<svg id="strzalki" aria-hidden="true"><defs><marker id="grot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs></svg>
+<div class="etykiety" id="etykiety" aria-hidden="true"></div>
+<div class="stany" id="stany" aria-hidden="true"><b><t class="r">Stan wiedzy w bliźniaku</t><t class="m">Gdzie jest wiedza</t></b><span><i class="cz"></i><t class="r">brak wiedzy</t><t class="m">tylko w głowach ludzi</t></span><span><i class="zo"></i><t class="r">odpowiedź do potwierdzenia</t><t class="m">częściowo spisana</t></span><span><i class="zi"></i><t class="r">potwierdzone</t><t class="m">w procesach, potwierdzona</t></span><em id="stanyLicz"></em></div>
+
+<a class="skip" href="#s0">Przejdź do treści</a>
+<header class="pasek">
+  <a class="logo" href="#s0"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5V24.7" stroke-width="3"/><path d="M7.5 2.5H13A10 10 0 0 1 20.33 5.7M22.97 13.3A10 10 0 0 1 13 22.5H7.5" stroke-width="3"/><path d="M12.25 9.5H25.2M15.25 9.5v6" stroke-width="2.4"/><circle cx="27.6" cy="9.5" r="2.2" fill="currentColor" stroke="none"/><circle cx="7.5" cy="29.4" r="2.3" fill="currentColor" stroke="none"/></svg>pitli</a>
+  <a class="btn" href="#s17">Umów demo · 30 min</a>
+</header>
+
+<nav class="os" id="os" aria-label="Sceny"></nav>
+<div class="nitka" id="nitka">firma</div>
+<div class="blad" id="blad">Twoja przeglądarka nie uruchomiła grafiki 3D. Treść strony działa bez niej.</div>
+
+<main>
+  <section class="scena hero" id="s0" data-tytul="Budynek">
+    <div class="panel">
+      <div class="nr">pitli · cyfrowy bliźniak Twojej firmy</div>
+      <h1>Twoja firma to budynek. Zobacz go <em>od dachu po fundamenty.</em></h1>
+      <p>pitli buduje cyfrowego bliźniaka Twojej firmy: procesy, systemy, ludzi i wiedzę w jednym modelu. Pytasz go o firmę i dostajesz odpowiedź opartą na tym, jak naprawdę pracuje.</p>
+      <div class="akcje"><a class="btn" href="#s17">Umów demo · 30 min</a><a class="btn jasny" href="#s1">Zobacz, jak to działa ↓</a></div>
+      <div class="podpowiedz">przeciągnij budynek, żeby go obrócić</div>
+    </div>
+  </section>
+
+  <section class="scena" id="s1" data-tytul="Problem">
+    <div class="panel">
+      <div class="nr">01 · Problem</div>
+      <h2>Z góry widać tylko dach.</h2>
+      <p>Decyzje zapadają na górze, a wiedza leży niżej: w skrzynkach, Excelach i głowach ludzi. Im większa firma, tym krócej sięga wzrok zarządu.</p>
+      <ul><li>każdy widzi swój kawałek, nikt całości</li><li>na zejście niżej brakuje czasu i danych</li><li>wiedza odchodzi z firmy razem z ludźmi</li></ul>
+    </div>
+  </section>
+
+  <section class="scena" id="s2" data-tytul="Przekrój">
+    <div class="panel">
+      <div class="nr">02 · Przekrój</div>
+      <h2>Zacznij tam, gdzie firma zarabia.</h2>
+      <p>Patrzymy na firmę przez łańcuch wartości: od marketingu po obsługę posprzedażową. Tu powstają pieniądze, więc tu zaczynamy. Zarząd i kontroling na górze, działy wspierające na dole. Firma taka, jak naprawdę działa, a nie jak wygląda na organigramie.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s-nazwa" data-tytul="Skąd nazwa">
+    <div class="panel">
+      <div class="nr">pitli · skąd nazwa</div>
+      <h2 class="akronim" id="akronim" aria-label="pitli: Process In Technology, Layered Intelligence"><span style="--k:var(--procesy)"><b>P</b><i>rocess</i></span><span style="--k:var(--ink)"><b>I</b><i>n</i></span><span style="--k:var(--turkus-tx)"><b>T</b><i>echnology,</i></span><span style="--k:var(--ink)"><b>L</b><i>ayered</i></span><span style="--k:var(--agenci)"><b>I</b><i>ntelligence</i></span></h2>
+      <div class="akronim-opis" id="akronimOpis" aria-hidden="true"></div>
+      <p>Po lewej Twoja firma, po prawej jej cyfrowy model. pitli osadza Twoje procesy w technologii i układa wiedzę o firmie warstwa po warstwie. Tę wiedzę podpinasz do dowolnego AI.</p>
+    </div>
+  </section>
+
+  <section class="scena" id="s3" data-tytul="Bliźniak">
+    <div class="panel">
+      <div class="nr">03 · Cyfrowy bliźniak</div>
+      <h2>Cyfrowa kopia firmy, dział po dziale.</h2>
+      <p>pitli przenosi każdy dział do modelu jeden do jednego: procesy, systemy, dane i ludzi.</p>
+      <p>Dostajesz jedno miejsce, w którym firma jest opisana tak, jak naprawdę pracuje. Model rośnie razem z nią.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s4" data-tytul="Procesy">
+    <div class="panel">
+      <div class="nr">04 · Procesy</div>
+      <h2>Każdy krok procesu ma swój adres.</h2>
+      <p>Realizacja zamówień krok po kroku: zamówienie, weryfikacja, kompletacja, wysyłka, faktura. Kto, w jakiej kolejności, z czym. Gdy coś się zacina, wiesz dokładnie, w którym miejscu.</p>
+      <div class="sciezka">firma/realizacja-zamowien/zamowienie/etap-3</div>
+    </div>
+  </section>
+
+  <section class="scena" id="s5" data-tytul="Technologia">
+    <div class="panel">
+      <div class="nr">05 · Technologia</div>
+      <h2>Wiesz, który system niesie proces, a&nbsp;który go hamuje.</h2>
+      <p>Pod każdym procesem widać systemy, na których stoi, i dane, które trzymają. Od razu wiesz, gdzie szukać dźwigni.</p>
+      <div class="lancuch"><span>Dział</span><em>→</em><span>Proces</span><em>→</em><span>Technologia</span><em>→</em><span>Dane</span></div>
+    </div>
+  </section>
+
+  <section class="scena" id="s6" data-tytul="Luki">
+    <div class="panel">
+      <div class="nr">06 · Luki</div>
+      <h2>pitli sam znajduje białe plamy.</h2>
+      <p>AI porównuje to, co opisane, ze stanem faktycznym i wskazuje, gdzie firmie brakuje wiedzy.</p>
+      <ul><li>krok, którego nikt nie opisał</li><li>system bez właściciela</li><li>dane, których nikt nie sprawdza</li></ul>
+    </div>
+  </section>
+
+  <section class="scena" id="s7" data-tytul="Pytania">
+    <div class="panel">
+      <div class="nr">07 · Pytania</div>
+      <h2>Jedno, dwa pytania. Bez odrywania od pracy.</h2>
+      <p>Każda luka trafia do osoby, która zna odpowiedź. Agent AI pisze do niej na Teams albo dzwoni, zadaje najwyżej dwa pytania i wraca do modelu.</p>
+      <p>Odpowiedź zmienia lukę z czerwonej w żółtą. Zielona robi się dopiero wtedy, gdy zmianę zatwierdzi człowiek. Luka bez odpowiedzi zostaje czerwona.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s8" data-tytul="Rundy">
+    <div class="panel">
+      <div class="nr">08 · Rundy</div>
+      <h2>Runda za rundą, aż firma zrobi się zielona.</h2>
+      <p>Gdy jeden dział się domyka, pitli przechodzi do następnego: nowe luki, nowi adresaci, kolejna runda. Taką rundę można powtarzać kilkanaście razy na godzinę, jeśli Twoja firma wytrzyma to tempo.</p>
+      <p>Na bieżąco widzisz postęp: które działy są potwierdzone, a gdzie wciąż brakuje odpowiedzi.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s9" data-tytul="Innowacje">
+    <div class="panel">
+      <div class="nr">09 · Innowacje</div>
+      <h2>Pomysły Twoich ludzi przestają ginąć.</h2>
+      <p>Ludzie widzą, co uprościć i co zautomatyzować, ale zwykle nikt tego nie zbiera. pitli sam pyta o usprawnienia, a ludzie piszą do pitli, gdy coś wymyślą.</p>
+      <p>Pomysł trafia do kierownika działu. Ten ocenia i daje zielone światło, a zatwierdzone lądują w IT jako tickety do realizacji.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s10" data-tytul="Rozmowa">
+    <div class="panel">
+      <div class="nr">10 · Rozmowa z firmą</div>
+      <h2>Zapytaj firmę o&nbsp;cokolwiek.</h2>
+      <p>Gdzie tracimy czas? Kto odpowiada za ten proces? Co się stanie, gdy zmienimy system? Pytasz w AI, którego już używasz: Claude, ChatGPT, Copilot albo własnym agencie. Odpowiedź dostajesz ze wskazaniem działu i źródła.</p>
+      <div class="lancuch"><span>Claude</span><span>ChatGPT</span><span>Copilot</span><span>Gemini</span><span>własny agent</span><em>· przez MCP</em></div>
+      <div class="sciezka">pytania i odpowiedzi na ekranie to przykład</div>
+      </div>
+  </section>
+
+  <section class="scena" id="s11" data-tytul="Bezpieczeństwo">
+    <div class="panel">
+      <div class="nr">11 · Bezpieczeństwo</div>
+      <h2>Twoje dane. Twoja infrastruktura.</h2>
+      <p>pitli stawiasz tam, gdzie wymaga tego Twoje compliance: w swojej chmurze, na własnych serwerach albo u nas. Podpinasz go do systemów, które już masz, i do dowolnego AI.</p>
+      <p>Dane zostają tam, gdzie zdecydujesz.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s12" data-tytul="Mapa wiedzy">
+    <div class="panel">
+      <div class="nr">12 · Mapa wiedzy</div>
+      <h2>Widzisz, gdzie wiedza siedzi w&nbsp;głowach, a&nbsp;gdzie w&nbsp;procesach.</h2>
+      <p>Zielone działy mają wiedzę spisaną i potwierdzoną. Żółte tylko częściowo. Czerwone trzymają ją wyłącznie w głowach ludzi.</p>
+      <p>Wiesz, gdzie odejście jednej osoby zatrzyma pracę, zanim to się stanie.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s13" data-tytul="Zmiany z dołu">
+    <div class="panel">
+      <div class="nr">13 · Zmiany z dołu</div>
+      <h2>Zarząd słyszy to, co widzi hala.</h2>
+      <p>Ludzie z hali, magazynu i biura piszą do pitli. Każdy pomysł dostaje adres w procesie i ocenę kierownika, a na górę trafia gotowy do decyzji, zamiast zginąć po drodze.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s14" data-tytul="Zawsze aktualny">
+    <div class="panel">
+      <div class="nr">14 · Zawsze aktualny</div>
+      <h2>Model, który sam się aktualizuje.</h2>
+      <p>Agenci codziennie dopytują ludzi w działach i od razu poprawiają bliźniaka. Nie starzeje się jak dokumentacja w szufladzie.</p>
+      <p>Nie budujesz zespołu do utrzymania. Koszt zależy głównie od infrastruktury, którą wybierzesz.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s15" data-tytul="Onboarding">
+    <div class="panel">
+      <div class="nr">15 · Onboarding</div>
+      <h2>Nowa osoba zna dział od pierwszego dnia.</h2>
+      <p>Dajesz jej wycinek bliźniaka: procesy działu, systemy, ludzi i całą zebraną wiedzę. Pyta pitli, zamiast odciągać kolegów od pracy.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s16" data-tytul="Fundament pod AI">
+    <div class="panel">
+      <div class="nr">16 · Fundament pod AI</div>
+      <h2>Fundament, na którym postawisz AI.</h2>
+      <p>AI potrzebuje porządku: kto za co odpowiada, jak naprawdę płynie proces, które dane są źródłem prawdy i kto ma do czego dostęp. pitli buduje ten rdzeń przy okazji, z każdą rundą.</p>
+      <p>Na nim stawiasz kolejnych agentów i data governance, zamiast zaczynać od zera przy każdym wdrożeniu.</p>
+      </div>
+  </section>
+
+  <section class="scena" id="s17" data-tytul="Start">
+    <div class="panel">
+      <div class="nr">17 · Start</div>
+      <h2>Zobacz pitli w&nbsp;30&nbsp;minut.</h2>
+      <p>Pokażemy bliźniaka na przykładowej firmie i pytania, które zadaje ludziom. Na koniec wskażemy, od którego procesu warto zacząć u Ciebie.</p>
+      <div class="akcje"><a class="btn" href="mailto:kontakt@example.com?subject=Demo%20pitli%20(30%20min)">Umów demo · 30 min</a><a class="btn jasny" href="#s0">Wróć na górę ↑</a></div>
+    </div>
+  </section>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ---------- kolory z CSS (jedno źródło) ----------
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const K = Object.fromEntries(['bg','ink','ink-2','muted','line','turkus','turkus-t','procesy','agenci','innow','zarz','luka'].map(n => [n, new THREE.Color(css('--' + n))]));
+const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- narzędzia ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const okno = (s, a, b, f = .35) => smooth(a - f, a, s) * (1 - smooth(b, b + f, s)); // 0→1 w [a,b] z miękkimi brzegami
+const lerp = (a, b, t) => a + (b - a) * t;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const swiat = o => o.getWorldPosition(V(0, 0, 0));
+
+// ---------- renderer ----------
+const canvas = document.getElementById('scena');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { document.getElementById('blad').style.display = 'block'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = K.bg.clone();
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -300, 300);
+
+// bryła rysowana liniami: wypełnienie (ukrywa linie za nią) + krawędzie
+function bryla(w, h, d, { line = K.ink, fill = K.bg } = {}) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const mf = new THREE.MeshBasicMaterial({ color: fill.clone(), transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const ml = new THREE.LineBasicMaterial({ color: line, transparent: true });
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(g, mf), new THREE.LineSegments(new THREE.EdgesGeometry(g), ml));
+  grp.userData = { mf, ml, fill: fill.clone() };
+  return grp;
+}
+function alfa(grp, linie, wypelnienie = linie) {
+  const { mf, ml } = grp.userData;
+  ml.opacity = linie; mf.opacity = wypelnienie; mf.depthWrite = wypelnienie > .9;
+  grp.visible = linie > .01;
+}
+function linia(punkty, kolor, { przerywana = false } = {}) {
+  const g = new THREE.BufferGeometry().setFromPoints(punkty);
+  const m = przerywana ? new THREE.LineDashedMaterial({ color: kolor, transparent: true, dashSize: .18, gapSize: .14 })
+                       : new THREE.LineBasicMaterial({ color: kolor, transparent: true });
+  const l = new THREE.Line(g, m);
+  if (przerywana) l.computeLineDistances();
+  return l;
+}
+function grot(kolor, r = .09, h = .26) { return new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), new THREE.MeshBasicMaterial({ color: kolor, transparent: true })); }
+function kulka(kolor, r = .08) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color: kolor, transparent: true })); scene.add(m); return m; }
+
+// ludzik: sylwetka z obrotu (nogi, biodra, ramiona) + głowa; warianty wzrostu, tuszy, koloru, laptopa
+const PROFIL = [[0, 0], [.1, 0], [.11, .04], [.1, .3], [.13, .36], [.15, .44], [.19, .54], [.2, .6], [.17, .66], [.08, .7], [.06, .73], [0, .73]];
+const KOLORY_LUDZI = [K.ink, K['ink-2'], K.ink, K.muted, K['ink-2']];
+let nrLudzika = 0;
+function ludzik(kolor, { wzrost, tusza, laptop } = {}) {
+  const n = nrLudzika++;
+  kolor = kolor || KOLORY_LUDZI[n % KOLORY_LUDZI.length];
+  wzrost = wzrost ?? [1, .92, 1.08, .97, 1.04][n % 5];
+  tusza = tusza ?? [1, 1.12, .92, 1.05, .96][(n * 3) % 5];
+  laptop = laptop ?? n % 3 === 1;
+  const m = new THREE.MeshBasicMaterial({ color: kolor, transparent: true, side: THREE.DoubleSide });
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(PROFIL.map(([r, y]) => new THREE.Vector2(r * tusza, y)), 16), m));
+  const glowa = new THREE.Mesh(new THREE.SphereGeometry(.1, 14, 10), m); glowa.position.y = .84; g.add(glowa);
+  if (laptop) { const l = new THREE.Mesh(new THREE.BoxGeometry(.3, .03, .2), m); l.position.set(0, .5, .2); l.rotation.x = -.5; g.add(l); }
+  g.scale.set(1, wzrost, 1);
+  g.rotation.y = (n * 1.7) % (Math.PI * 2);
+  g.userData.m = m;
+  return g;
+}
+
+// ---------- etykiety HTML zakotwiczone w 3D ----------
+const warstwaEtykiet = document.getElementById('etykiety');
+const etykiety = [];
+function etykieta(html, klasa, kotwica, widocznosc, przesun = [0, 0], wyrownanie = '0,-100%') {
+  const el = document.createElement('div');
+  el.className = 'lbl ' + klasa; el.innerHTML = html;
+  warstwaEtykiet.appendChild(el);
+  const e = { el, kotwica, widocznosc, przesun, wyrownanie };
+  etykiety.push(e); return e;
+}
+const svg = document.getElementById('strzalki');
+function liniaSvg(klasa = '') { const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('marker-end', 'url(#grot)'); if (klasa) ln.setAttribute('class', klasa); svg.appendChild(ln); return ln; }
+
+// ---------- budynek: góra (zarząd, kontroling), środek (łańcuch wartości), dół (wsparcie) ----------
+const W = 10, D = 8, H = 1.7, ROZSTAW = 1.9;
+const POZIOMY = [{ y: 0, h: H }, { y: H, h: H }, { y: 2 * H, h: 2 * H }, { y: 4 * H, h: H }];
+const BLOKI = [
+  { n: 'IT', tag: 'IT', poz: 0, x: -2, w: 6, d: D, typ: 'wsp', dx: -.45 },
+  { n: 'Administracja', tag: 'ADMINISTRACJA', poz: 0, x: 3, w: 4, d: D, typ: 'wsp', dx: .45 },
+  { n: 'Finanse', tag: 'FINANSE', poz: 1, x: -2, w: 6, d: D, typ: 'wsp', dx: -.45 },
+  { n: 'HR', tag: 'HR', poz: 1, x: 3, w: 4, d: D, typ: 'wsp', dx: .45 },
+  { n: 'Marketing', poz: 2, x: -4, w: 2, d: D, typ: 'lan', k: 0 },
+  { n: 'Sprzedaż', poz: 2, x: -2, w: 2, d: D, typ: 'lan', k: 1 },
+  { n: 'Realizacja zamówień', poz: 2, x: 0, w: 2, d: D, typ: 'lan', k: 2 },
+  { n: 'Logistyka', poz: 2, x: 2, w: 2, d: D, typ: 'lan', k: 3 },
+  { n: 'Obsługa posprzedażowa', poz: 2, x: 4, w: 2, d: D, typ: 'lan', k: 4 },
+  { n: 'Zarząd', tag: 'ZARZĄD', poz: 3, x: -1.6, w: 6, d: 6, typ: 'gora', dx: -.4 },
+  { n: 'Kontroling', tag: 'KONTROLING', poz: 3, x: 3.3, w: 3.4, d: 6, typ: 'gora', dx: .4 }
+];
+const FOK = BLOKI.findIndex(b => b.n === 'Realizacja zamówień');
+const IDX_ZARZ = BLOKI.findIndex(b => b.n === 'Zarząd');
+const POZ_R = V(-5.5, 0, 5.5), POZ_T = V(5.5, 0, -5.5); // prawdziwa firma i cyfrowy bliźniak, obok siebie na ekranie
+
+function zbudujBudynek(styl) {
+  const grupa = new THREE.Group(); scene.add(grupa);
+  const bloki = BLOKI.map(b => {
+    const h = POZIOMY[b.poz].h, grp = new THREE.Group();
+    const sciany = bryla(b.w, h, b.d, { line: styl.line, fill: styl.fill }); sciany.position.y = h / 2; grp.add(sciany);
+    const pts = [], rzedy = Math.round(h / H);
+    for (let r = 0; r < rzedy; r++) {
+      const y0 = r * H + .42, y1 = r * H + H - .34;
+      const nx = Math.max(1, Math.round(b.w / 1.25)), nz = Math.round(b.d / 1.25);
+      for (let k = 0; k < nx; k++) { const x = -b.w / 2 + (k + .5) * b.w / nx; pts.push(V(x - .2, y0, b.d / 2 + .01), V(x - .2, y1, b.d / 2 + .01), V(x + .2, y0, b.d / 2 + .01), V(x + .2, y1, b.d / 2 + .01)); }
+      for (let k = 0; k < nz; k++) { const z = -b.d / 2 + (k + .5) * b.d / nz; pts.push(V(b.w / 2 + .01, y0, z - .2), V(b.w / 2 + .01, y1, z - .2), V(b.w / 2 + .01, y0, z + .2), V(b.w / 2 + .01, y1, z + .2)); }
+      if (r > 0) { const y = r * H; pts.push(V(-b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, b.d / 2), V(b.w / 2, y, -b.d / 2)); }
+    }
+    const mo = new THREE.LineBasicMaterial({ color: styl.line, transparent: true, opacity: .35 });
+    grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), mo));
+    const strop = bryla(b.w + .2, .12, b.d + .2, { line: styl.line, fill: styl.fill }); strop.position.y = h + .06; grp.add(strop);
+    const strzalka = [];
+    if (b.typ === 'lan') { // łańcuch wartości: strzałka przepływu na elewacji segmentu
+      const y = h - .17, z = b.d / 2 + .03;
+      const l = linia([V(-b.w / 2 + .12, y, z), V(b.w / 2 - .2, y, z)], K.procesy); grp.add(l);
+      const g = grot(K.procesy, .07, .2); g.position.set(b.w / 2 - .14, y, z); g.rotation.z = -Math.PI / 2; grp.add(g);
+      strzalka.push(l, g);
+    }
+    grupa.add(grp);
+    return { ...b, h, grp, sciany, strop, okna: mo, strzalka };
+  });
+  return { grupa, bloki };
+}
+const prawdziwy = zbudujBudynek({ line: K.ink, fill: K.bg });
+const blizniak = zbudujBudynek({ line: K['turkus-t'], fill: K.bg.clone().lerp(K.turkus, .14) });
+prawdziwy.grupa.position.copy(POZ_R); blizniak.grupa.position.copy(POZ_T);
+const RB = prawdziwy.bloki, TB = blizniak.bloki;
+
+// zarząd: kilka osób na górze, każda patrzy na swoją część firmy
+const zarzad = RB[IDX_ZARZ];
+const ZARZAD = [
+  { rola: 'CEO', p: [1.2, 1.1], cel: 'Realizacja zamówień', pkt: b => V(0, b.h * .7, b.d / 2) },
+  { rola: 'CFO', p: [-1.3, -1.1], cel: 'Finanse', pkt: b => V(-1, b.h * .6, b.d / 2) },
+  { rola: 'COO', p: [1.3, -1.3], cel: 'Logistyka', pkt: b => V(0, b.h * .4, b.d / 2) },
+  { rola: 'CSO', p: [-1.2, 1.3], cel: 'Sprzedaż', pkt: b => V(0, b.h * .55, b.d / 2) }
+];
+const czlonkowie = ZARZAD.map((z, i) => {
+  const l = ludzik(K.zarz, { wzrost: [1.04, .96, 1, 1.08][i], tusza: [1, .95, 1.1, .92][i], laptop: false }); l.scale.multiplyScalar(1.35);
+  l.position.set(z.p[0], zarzad.h + .12, z.p[1]); zarzad.grp.add(l);
+  const b = RB.find(x => x.n === z.cel);
+  const ln = linia([V(0, 0, 0), V(0, 0, 0)], K.zarz, { przerywana: true }); scene.add(ln);
+  const koniec = kulka(K.zarz, .07);
+  etykieta(z.rola, 'rola', () => swiat(l).add(V(0, 1.45, 0)), s => okno(s, 0, 1.4, .4), [0, 0], '-50%,-100%');
+  return { l, b, ln, koniec, z, i };
+});
+// hero: pieniądze płyną wzdłuż łańcucha wartości (tu firma zarabia)
+const okZarabia = s => 1 - smooth(.35, .7, s);
+const monety = Array.from({ length: 7 }, (_, i) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .05, 24), new THREE.MeshBasicMaterial({ color: K.zarz, transparent: true }));
+  m.rotation.x = Math.PI / 2; prawdziwy.grupa.add(m);
+  const r = new THREE.Mesh(new THREE.TorusGeometry(.15, .015, 6, 24), new THREE.MeshBasicMaterial({ color: K.ink, transparent: true })); m.add(r); r.rotation.x = Math.PI / 2;
+  m.visible = false;
+  const e = etykieta('zł', 'zl', () => prawdziwy.grupa.localToWorld(m.position.clone()), () => m.userData.f || 0, [0, 0], '-50%,-50%');
+  return { m, r, i, e };
+});
+etykieta('<b>Tu firma zarabia</b>łańcuch wartości', 'zarabia', () => prawdziwy.grupa.localToWorld(V(W / 2 + .2, 3 * H + 1.15, -D / 2)), okZarabia, [20, 0], '0,-50%');
+// ludzie w pokojach (widoczni, gdy ściany przezroczyste)
+const ludzieWBlokach = [];
+RB.forEach((b, i) => { if (i === FOK || i === IDX_ZARZ) return;
+  const ile = b.typ === 'lan' ? 2 : 3;
+  for (let k = 0; k < ile; k++) { const l = ludzik(); l.position.set(-b.w / 2 + (k + .5) * b.w / ile, .12, (k % 2 ? -1 : 1) * b.d * .18); b.grp.add(l); ludzieWBlokach.push(l); } });
+
+// ---------- proces: w bliźniaku (model) i w prawdziwym dziale (ludzie przy biurkach) ----------
+const WEZLY = [
+  { n: 'Zamówienie', p: [-3.6, -2.2] }, { n: 'Weryfikacja', p: [-1.1, -2.6] }, { n: 'Kompletacja', p: [1.5, -1.4] },
+  { n: 'Wysyłka', p: [3.6, .6] }, { n: 'Faktura', p: [1.2, 2.4] }, { n: 'Brak towaru', p: [-2.4, 1.9] }
+];
+const KRAWEDZIE = [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5]];
+const opT = new THREE.Group(); blizniak.grupa.add(opT);
+const proces = new THREE.Group(); proces.position.y = .14; opT.add(proces);
+const wezly = WEZLY.map(w => { const b = bryla(1.15, .38, .78, { line: K.procesy }); b.position.set(w.p[0], .19, w.p[1]); proces.add(b); return { b, w }; });
+const strzalki = [], paczki = [];
+KRAWEDZIE.forEach(([a, b], i) => {
+  const A = V(WEZLY[a].p[0], .19, WEZLY[a].p[1]), B = V(WEZLY[b].p[0], .19, WEZLY[b].p[1]);
+  const dir = B.clone().sub(A).normalize();
+  const A2 = A.clone().addScaledVector(dir, .7), B2 = B.clone().addScaledVector(dir, -.7);
+  const l = linia([A2, B2], K.procesy); proces.add(l); strzalki.push(l);
+  const g = grot(K.procesy); g.position.copy(B2); g.quaternion.setFromUnitVectors(V(0, 1, 0), dir); proces.add(g); strzalki.push(g);
+  const pk = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: K.procesy, transparent: true }));
+  proces.add(pk); paczki.push({ pk, A: A2, B: B2, off: i * .37 });
+});
+// prawdziwy dział: ci sami ludzie przy biurkach
+const opR = new THREE.Group(); prawdziwy.grupa.add(opR);
+const pracownicy = WEZLY.map(w => { const biurko = bryla(.9, .42, .55); biurko.position.set(w.p[0] + .35, .21, w.p[1]); opR.add(biurko);
+  const l = ludzik(null, { laptop: false }); l.position.set(w.p[0] - .45, .02, w.p[1] + .1); opR.add(l); return { biurko, l }; });
+
+// ---------- warstwy bliźniaka: technologia i dane pod procesem ----------
+const TECH_Y = -2.6, DANE_Y = -5.0;
+function plyta(y) { const pts = [[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2], [-W / 2, -D / 2]].map(([x, z]) => V(x, y, z));
+  const l = linia(pts, K['turkus-t'], { przerywana: true }); opT.add(l); return l; }
+const plytaTech = plyta(TECH_Y), plytaDane = plyta(DANE_Y);
+const TECH = [{ n: 'ERP', p: [-2.2, -1.6], z: [0, 1, 2] }, { n: 'WMS', p: [2.4, -.4], z: [2, 3, 5] }, { n: 'CRM', p: [-1.2, 2.2], z: [0] }, { n: 'KSeF', p: [2.2, 2.4], z: [4] }];
+const DANE = [{ n: 'zamówienia', p: [-1.6, -1], t: [0, 2] }, { n: 'stany', p: [2.6, .2], t: [1] }, { n: 'klienci', p: [-.6, 2.4], t: [2, 3] }];
+const tech = TECH.map(t => { const b = bryla(1.3, .7, .9, { line: K['turkus-t'] }); b.position.set(t.p[0], TECH_Y + .35, t.p[1]); opT.add(b); return b; });
+const dane = DANE.map(d => { const g = new THREE.CylinderGeometry(.55, .55, .7, 20); const grp = new THREE.Group();
+  const mf = new THREE.MeshBasicMaterial({ color: K.bg.clone(), transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const ml = new THREE.LineBasicMaterial({ color: K['turkus-t'], transparent: true });
+  grp.add(new THREE.Mesh(g, mf), new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), ml)); grp.userData = { mf, ml };
+  grp.position.set(d.p[0], DANE_Y + .35, d.p[1]); opT.add(grp); return grp; });
+const nitkiWarstw = [];
+TECH.forEach(t => t.z.forEach(zi => { const w = WEZLY[zi].p;
+  const l = linia([V(w[0], .14, w[1]), V(t.p[0], TECH_Y + .7, t.p[1])], K['turkus-t'], { przerywana: true }); opT.add(l); nitkiWarstw.push(l); }));
+DANE.forEach(d => d.t.forEach(ti => { const t = TECH[ti].p;
+  const l = linia([V(t[0], TECH_Y, t[1]), V(d.p[0], DANE_Y + .7, d.p[1])], K['turkus-t'], { przerywana: true }); opT.add(l); nitkiWarstw.push(l); }));
+
+// ---------- osie czasu scen (s = numer sceny z ułamkiem) ----------
+const okDzialy = s => smooth(.42, .72, s) * (1 - smooth(2.55, 2.85, s));
+const okZasieg = s => smooth(.62, .86, s) * (1 - smooth(1.45, 1.7, s));
+const okProblemy = (s, i) => smooth(.88 + i * .06, 1.06 + i * .06, s) * (1 - smooth(1.45, 1.7, s));
+const okWarstw = s => okno(s, 4.8, 6.6);
+const naTech = s => okno(s, 5, 5, .55);      // dział wyszarzony, technologia na pierwszym planie
+const okAdres = s => smooth(6.45, 6.75, s) * (1 - smooth(7.4, 7.6, s)); // luka → konkretny człowiek
+const okAwatary = s => okno(s, 7, 7.4, .2);
+const okInn = s => okno(s, 8.8, 9.45, .3);
+const okCzat = s => okno(s, 10, 10, .4);
+const okRundy = s => okno(s, 8, 8, .45);
+const okPara = s => okno(s, 3, 3, .55) + okno(s, 7, 7, .5) + okno(s, 8, 8, .45) * 0 + okno(s, 9, 9.45, .45) + okno(s, 17, 17, .6); // widać oba budynki
+
+etykieta('Proces', 'warstwa', () => opT.localToWorld(V(-W / 2, .3, D / 2)), s => okWarstw(s) * (1 - .6 * naTech(s)), [-8, 0]);
+etykieta('Technologia', 'warstwa mocna', () => opT.localToWorld(V(-W / 2, TECH_Y, D / 2)), okWarstw, [-8, 0]);
+etykieta('Dane', 'warstwa', () => opT.localToWorld(V(-W / 2, DANE_Y, D / 2)), okWarstw, [-8, 0]);
+wezly.forEach(w => etykieta(w.w.n, 'wezel', () => swiat(w.b).add(V(0, .5, 0)), s => (okno(s, 4, 7.2) + okno(s, 9, 9.2)) * (1 - .7 * naTech(s))));
+TECH.forEach((t, i) => etykieta(t.n, 'wezel tech', () => swiat(tech[i]).add(V(0, .6, 0)), okWarstw));
+DANE.forEach((d, i) => etykieta(d.n, 'wezel', () => swiat(dane[i]).add(V(0, .6, 0)), okWarstw));
+
+// ---------- luki i skaner ----------
+const LUKI = [{ gdzie: () => wezly[1].b, opis: 'krok bez opisu' }, { gdzie: () => wezly[3].b, opis: 'brak właściciela' }, { gdzie: () => wezly[5].b, opis: 'ręczny Excel' }, { gdzie: () => tech[3], opis: 'dane bez kontroli' }];
+const luki = LUKI.map(() => { const m = new THREE.MeshBasicMaterial({ color: K.luka.clone(), transparent: true, side: THREE.DoubleSide, depthTest: false });
+  const r = new THREE.Mesh(new THREE.RingGeometry(.62, .72, 40), m); r.rotation.x = -Math.PI / 2; r.renderOrder = 5; scene.add(r); return { r, m }; });
+const skaner = new THREE.Mesh(new THREE.PlaneGeometry(D + 1, 2.2), new THREE.MeshBasicMaterial({ color: K.agenci, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+skaner.rotation.y = Math.PI / 2; skaner.position.y = 1.1; opT.add(skaner);
+const krawedzSkanera = linia([V(0, 0, -(D + 1) / 2), V(0, 2.2, -(D + 1) / 2), V(0, 2.2, (D + 1) / 2), V(0, 0, (D + 1) / 2)], K.agenci); opT.add(krawedzSkanera);
+luki.forEach((l, i) => { const lewa = i === 2; etykieta('luka · ' + LUKI[i].opis, 'luka', () => swiat(l.r).add(V(lewa ? 0 : .8, 0, 0)), s => okno(s, 6, 6.6, .3) * (i === 3 ? okWarstw(s) : 1), lewa ? [0, 22] : [6, -4], lewa ? '-50%,0' : '0,-100%'); });
+
+// ---------- awatary AI: pojawiają się obok ludzi, 1–2 pytania, znikają ----------
+const ROZMOWY = [
+  { kto: 1, luka: 0, osoba: 'Ewa · weryfikacja', kanal: 'Teams', pyt: ['Co robisz z zamówieniem, gdy brakuje towaru?', 'Ile to zwykle trwa?'], odp: ['Czekam na maila z zakupów.', 'Około 2 dni.'] },
+  { kto: 3, luka: 1, osoba: 'Marek · wysyłka', kanal: 'Teams', pyt: ['Kto wybiera kuriera?'], odp: ['Ja, według tabeli w Excelu.'] },
+  { kto: 5, luka: 2, osoba: 'Ola · zakupy', kanal: 'telefon', pyt: ['Skąd wiesz, kiedy towar dojdzie?'], odp: ['Z maila od dostawcy, sprawdzam ręcznie.'] }
+];
+const t0 = performance.now();
+const zegar = () => spokojnie ? 1.5 : (performance.now() - t0) / 1000;
+// rozmowy idą po kolei: najpierw z pierwszą osobą, potem z drugą, potem z trzecią; zegar rusza przy wejściu w scenę
+const CZ = { we: .4, pyt: 2.1, odp: 1.7, wy: .4, przerwa: 1 };
+const dlugosc = r => CZ.we + r.pyt.length * (CZ.pyt + CZ.odp) + CZ.wy;
+const STARTY = ROZMOWY.map((r, i) => ROZMOWY.slice(0, i).reduce((a, q) => a + dlugosc(q) + CZ.przerwa, .3));
+const CYKL = STARTY[STARTY.length - 1] + dlugosc(ROZMOWY[ROZMOWY.length - 1]) + CZ.przerwa;
+let tRozm = null;
+const zegarR = () => spokojnie ? 1.5 : tRozm == null ? 0 : (performance.now() - tRozm) / 1000;
+function faza(r, i) {
+  const u = zegarR() % CYKL - STARTY[i];
+  if (u < 0 || u > dlugosc(r)) return { typ: 'brak' };
+  if (u < CZ.we) return { typ: 'wejscie', p: u / CZ.we };
+  let t = u - CZ.we;
+  for (let k = 0; k < r.pyt.length; k++) {
+    if (t < CZ.pyt) return { typ: 'pyt', k, p: t / CZ.pyt }; t -= CZ.pyt;
+    if (t < CZ.odp) return { typ: 'odp', k, p: t / CZ.odp }; t -= CZ.odp;
+  }
+  if (t < CZ.wy) return { typ: 'wyjscie', p: t / CZ.wy };
+  return { typ: 'brak' };
+}
+const naTelefonie = () => innerWidth < 760;
+const awatary = ROZMOWY.map((r, i) => {
+  const a = ludzik(K.agenci, { wzrost: 1, tusza: .9, laptop: false });
+  a.userData.m.opacity = .85;
+  const aura = new THREE.Mesh(new THREE.TorusGeometry(.17, .018, 8, 32), new THREE.MeshBasicMaterial({ color: K.agenci, transparent: true }));
+  aura.rotation.x = Math.PI / 2; aura.position.y = 1.08; a.add(aura);
+  opR.add(a);
+  const czl = pracownicy[r.kto].l;
+  a.position.set(WEZLY[r.kto].p[0] - 1.25, .3, WEZLY[r.kto].p[1] + .75);
+  const paczka = kulka(K.turkus, .1);
+  const jeden = () => true;
+  etykieta('', 'dymek ai', () => swiat(a).add(V(0, i === 2 ? .1 : 1.3, 0)), s => { const f = faza(r, i); return f.typ === 'pyt' && jeden() ? okAwatary(s) : 0; }, i === 2 ? [16, 10] : [16, -8], i === 2 ? '0,0' : '0,-100%');
+  etykieta('', 'dymek odp', () => swiat(czl).add(V(0, 1.1, 0)), s => { const f = faza(r, i); return f.typ === 'odp' && jeden() ? okAwatary(s) : 0; }, [10, -6]);
+  return { a, aura, czl, paczka, r, i, bq: etykiety[etykiety.length - 2], ba: etykiety[etykiety.length - 1] };
+});
+// ikona kanału nad awatarem i nad człowiekiem: chmurka (Teams) albo słuchawka (telefon)
+const IKONY = {
+  Teams: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></svg>',
+  telefon: '<svg viewBox="0 0 24 24"><path d="M7 3.5l3 3.2-2 2.1a12 12 0 0 0 7.2 7.2l2.1-2 3.2 3-2.2 2.6C11.4 19.8 4.2 12.6 4.4 5.7z"/></svg>'
+};
+awatary.forEach(w => {
+  const wid = s => { const f = faza(w.r, w.i), jed = true; return f.typ !== 'brak' && jed ? okAwatary(s) : 0; };
+  etykieta(IKONY[w.r.kanal], 'ikona ai', () => swiat(w.a).add(V(0, 1.25, 0)), wid, [0, -4], '-50%,-100%');
+  etykieta(IKONY[w.r.kanal], 'ikona', () => swiat(w.czl).add(V(0, 1.2, 0)), wid, [0, -4], '-50%,-100%');
+});
+// ---------- rundy: luki przenoszą się do kolejnych działów ----------
+const RUNDY = [['Logistyka', 2, 3], ['Sprzedaż', 1, 2], ['Finanse', 2, 2], ['Obsługa posprzedażowa', 3, 4], ['IT', 1, 2], ['Marketing', 2, 3], ['HR', 1, 1]];
+const runda = () => { const u = zegar() / 2.8; return { k: Math.floor(u) % RUNDY.length, n: Math.floor(u), p: u % 1 }; };
+const rundaRingi = [0, 1, 2].map(() => { const m = new THREE.MeshBasicMaterial({ color: K.luka.clone(), transparent: true, side: THREE.DoubleSide, depthTest: false });
+  const r = new THREE.Mesh(new THREE.RingGeometry(.42, .52, 36), m); r.renderOrder = 6; scene.add(r); return { r, m }; });
+const rundaLinia = liniaSvg('adres');
+let rundaOst = null, stanyOn = false;
+const BEZ_ODP = 'IT';                                       // w tym dziale nikt nie odpowiedział: zostaje czerwony
+const stanBaza = b => b.n === 'Realizacja zamówień' ? 2 : b.n === 'Finanse' ? 1 : 0;
+function stanDzialu(b, ru) {
+  const k = RUNDY.findIndex(r => r[0] === b.n); if (k < 0) return stanBaza(b);
+  if (b.n === BEZ_ODP) return 0;
+  const nn = ru.n % (RUNDY.length * 3), ile = nn > k ? Math.floor((nn - 1 - k) / RUNDY.length) + 1 : 0;
+  const biez = nn % RUNDY.length === k ? smooth(.55, .7, ru.p) : 0;
+  return Math.min(2, stanBaza(b) + ile + biez);
+}
+const elStany = document.getElementById('stany'), elLicz = document.getElementById('stanyLicz');
+const rundaKarta = etykieta('', 'runda', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.6, 0)), okRundy, [0, -6], '-50%,-100%');
+const rundaBlok = (zbior, k) => zbior[RB.findIndex(b => b.n === RUNDY[k][0])];
+const rundaAi = etykieta(IKONY.Teams, 'ikona ai', () => { const b = rundaBlok(RB, runda().k); return b.grp.localToWorld(V(0, b.h * .55, b.d / 2)); },
+  s => okRundy(s) * smooth(.2, .3, runda().p) * (1 - smooth(.75, .85, runda().p)), [0, 0], '-50%,-50%');
+// ---------- innowacje: rozmowa w obie strony ----------
+const DWIE = [
+  { kto: 2, html: `<i>Bartek → pitli · Teams</i>Mam pomysł: faktura mogłaby wychodzić sama, gdy WMS zamknie wysyłkę.`, klasa: 'dymek pom dwie', ik: 'Teams' },
+  { kto: 5, html: `<i>pitli → Ola · telefon</i>Co byś tu zmieniła, żeby braki towaru nie blokowały zamówień?`, klasa: 'dymek ai dwie', ik: 'telefon' }
+];
+DWIE.forEach((d, i) => {
+  const wid = s => okno(s, 8.82, 8.97, .08);
+  etykieta(d.html, d.klasa, () => swiat(pracownicy[d.kto].l).add(V(0, i ? .1 : 1.25, 0)), wid, i ? [18, 10] : [16, -6], i ? '0,0' : '0,-100%');
+  etykieta(IKONY[d.ik], i ? 'ikona ai' : 'ikona', () => swiat(pracownicy[d.kto].l).add(V(0, 1.2, 0)), wid, [0, -4], '-50%,-100%');
+});
+// ---------- walory: bezpieczeństwo, mapa wiedzy, zmiany z dołu, aktualność, onboarding ----------
+const okBez = s => okno(s, 11, 11, .45), okMapa = s => okno(s, 12, 12, .45), okDol = s => okno(s, 13, 13, .45), okAkt = s => okno(s, 14, 14, .45), okOnb = s => okno(s, 15, 15, .45);
+// bezpieczeństwo: podstawa infrastruktury + podłączone systemy
+const plinta = bryla(W + 3.4, .45, D + 3.4, { line: K['turkus-t'], fill: K.bg }); blizniak.grupa.add(plinta); plinta.position.y = -.3;
+const INFRA = ['Twoja chmura · Azure', 'Twoja chmura · AWS', 'Twoja chmura · Google Cloud', 'własne serwery · on-premise', 'chmura pitli'];
+const etInfra = etykieta('', 'plinta', () => blizniak.grupa.localToWorld(V(-(W + 3.4) / 2, -.3, (D + 3.4) / 2)), okBez, [0, 16], '-50%,0');
+const SYSTEMY = ['ERP', 'WMS', 'CRM', 'Microsoft 365', 'Teams', 'KSeF', 'dowolne AI · MCP'];
+const systemy = SYSTEMY.map((n, i) => {
+  const kat = -Math.PI * .8 + i / (SYSTEMY.length - 1) * Math.PI * 1.1, r = 11.5;
+  const pos = V(Math.cos(kat) * r, 0, Math.sin(kat) * r * .9);
+  const box = bryla(1.5, .7, 1.1, { line: K.ink }); box.position.copy(pos).setY(.35); blizniak.grupa.add(box);
+  const ln = linia([pos.clone().setY(.35), V(0, .35, 0).lerp(pos, .42)], K['turkus-t'], { przerywana: true }); blizniak.grupa.add(ln);
+  const pk = kulka(K.turkus, .11);
+  etykieta(n, 'system', () => blizniak.grupa.localToWorld(pos.clone().setY(.75)), s => Math.max(okBez(s), NW[2]), [0, -4], '-50%,-100%');
+  return { box, ln, pk, pos, off: i / SYSTEMY.length };
+});
+etykieta('<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>dane zostają tam, gdzie zdecydujesz', 'klodka', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.6, 0)), okBez, [0, -6], '-50%,-100%');
+// mapa wiedzy: stan każdego działu (przykład)
+const MAPA = { 'Realizacja zamówień': 2, 'Logistyka': 2, 'Sprzedaż': 2, 'Obsługa posprzedażowa': 2, 'Finanse': 1, 'Marketing': 1, 'HR': 1, 'Kontroling': 1, 'IT': 0, 'Administracja': 0, 'Zarząd': 0 };
+const mapaEt = [['Logistyka', '<b>w procesach</b>spisane i potwierdzone, nie zależy od jednej osoby', 'zi'], ['Marketing', '<b>częściowo spisane</b>reszta w głowach dwóch osób', 'zo'], ['IT', '<b>tylko w głowach</b>odejdzie jedna osoba, zniknie wiedza', 'cz']]
+  .map(([n, h, k]) => { const b = TB[RB.findIndex(x => x.n === n)]; return etykieta(h, 'mapa ' + k, () => b.grp.localToWorld(V(b.w / 2, b.h * .5, b.d / 2)), okMapa, [14, 0], '0,-50%'); });
+let mapaOn = false;
+const glowy = [];
+TB.forEach(b => { const v = MAPA[b.n] ?? 0; if (v === 2) return;
+  for (let k = 0; k < (v === 0 ? 2 : 1); k++) { const l = ludzik(K.ink, { laptop: false }); l.scale.multiplyScalar(1.1); l.position.set(b.w / 2 - .45 - k * .6, .05, b.d / 2 + .5); l.rotation.y = 0; b.grp.add(l);
+    const c = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), new THREE.MeshBasicMaterial({ color: v === 0 ? 0xD64541 : 0xE8B931, transparent: true })); c.position.set(l.position.x, 1.35, l.position.z); b.grp.add(c);
+    glowy.push({ l, c, k: glowy.length }); } });
+// zmiany z dołu: pomysły wznoszą się z niższych pięter do zarządu
+const DOLNE = RB.filter(b => b.poz < 3 && b !== RB[FOK]);
+const nadawcy = DOLNE.map((b, i) => { const l = ludzik(K.ink, { laptop: true }); l.scale.multiplyScalar(1.15); l.position.set(-b.w / 2 + .6 + (i % 3) * .5, .05, b.d / 2 + .45); l.rotation.y = 0; b.grp.add(l); return l; });
+const wznoszace = Array.from({ length: 16 }, (_, i) => { const m = new THREE.MeshBasicMaterial({ color: K.innow, transparent: true });
+  const o = new THREE.Mesh(new THREE.OctahedronGeometry(.26), m); scene.add(o); return { o, m, n: i % DOLNE.length, off: i / 16 }; });
+etykieta('<b>pitli</b>przypisuje pomysł do procesu', 'dol gora pitli', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.4, 0)), okDol, [0, -6], '-50%,-100%');
+etykieta('<b>zarząd</b>12 nowych pomysłów w tym tygodniu', 'dol gora', () => swiat(zarzad.grp).add(V(0, zarzad.h + 2.2, 0)), okDol, [0, -6], '-50%,-100%');
+etykieta('ludzie z hali, magazynu i biura', 'dol', () => prawdziwy.grupa.localToWorld(V(W / 2, 0, D / 2)), okDol, [0, 14], '-50%,0');
+// zawsze aktualny: agenci krążą wokół bliźniaka, działy się odświeżają
+const patrol = Array.from({ length: 6 }, (_, i) => { const a = ludzik(K.agenci, { wzrost: 1, tusza: .9, laptop: false }); a.userData.m.opacity = .9; a.scale.multiplyScalar(1.75); scene.add(a); return { a, j: i, off: i / 6 }; });
+const AKT_DZ = RB.map((b, i) => i).filter(i => i !== IDX_ZARZ);
+const etAkt = etykieta('', 'aktualny', () => blizniak.grupa.localToWorld(V(0, 5 * H + 1.6, 0)), okAkt, [0, -6], '-50%,-100%');
+let aktOn = false;
+// onboarding: dział wylatuje z bliźniaka do nowej osoby
+const IDX_ONB = RB.findIndex(b => b.n === 'Logistyka');
+const nowa = ludzik(K.ink, { wzrost: 1.02, tusza: .95, laptop: true }); nowa.scale.multiplyScalar(1.6); blizniak.grupa.add(nowa); nowa.position.set(W / 2 + 5.5, 0, D / 2 + 2.5); nowa.rotation.y = -2.4;
+etykieta('<b>Kasia · dzień 1 w Logistyce</b>pakiet: 6 procesów · 4 systemy · 11 osób · 23 potwierdzone odpowiedzi', 'onb', () => swiat(nowa).add(V(0, -.2, 0)), s => okOnb(s) * smooth(14.85, 14.95, s), [0, 12], '-50%,0');
+// fundament pod AI: warstwy rdzenia pod bliźniakiem, agenci AI wpinają się z góry
+const okRdzen = s => okno(s, 16, 16, .45);
+const RDZEN = ['procesy i właściciele', 'systemy i integracje', 'dane i źródła prawdy', 'uprawnienia i dostęp', 'historia zmian i akceptacje'];
+const plyty = RDZEN.map((n, k) => { const b = bryla(W + 2 - k * .3, .55, D + 2 - k * .3, { line: K['turkus-t'], fill: K.bg }); b.position.y = -.9 - k * 1.35; blizniak.grupa.add(b);
+  const e = etykieta(n, 'rdzen', () => blizniak.grupa.localToWorld(V((W + 2 - k * .3) / 2, -.9 - k * 1.35, -(D + 2 - k * .3) / 2)), s => okRdzen(s) * smooth(15.6 + k * .07, 15.7 + k * .07, s), [14, 0], '0,-50%');
+  return { b, k, e }; });
+const AI_W = [['agent sprzedaży', -4.5, 3.5, 3.6], ['Copilot · ChatGPT · Claude', 0, 0, 6.2], ['własny model', 4.5, -3.5, 3.6]];
+const wpiecia = AI_W.map(([n, x, z, h], i) => { const gora = V(x, 5 * H + h, z), dol = V(x * .4, -.9, z * .4);
+  const ln = linia([gora, dol], K.agenci, { przerywana: true }); blizniak.grupa.add(ln); const pk = kulka(K.agenci, .12);
+  etykieta(n, 'aiw', () => blizniak.grupa.localToWorld(gora.clone()), s => Math.max(okRdzen(s) * smooth(15.85, 15.95, s), NW[4]), [0, -4], '-50%,-100%');
+  return { ln, pk, gora, dol, off: i / 3 }; });
+etykieta('<b>rdzeń organizacji</b>fundament pod AI i data governance', 'rdzen-t', () => blizniak.grupa.localToWorld(V((W + 2) / 2, -.9 - 4 * 1.35 - .3, (D + 2) / 2)), s => okRdzen(s) * smooth(15.8, 15.9, s), [0, 18], '-50%,0');
+const etAkcept = etykieta('', 'akcept', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okAwatary(s), [0, 34], '-50%,0');
+
+// ---------- innowacje: pomysły ludzi lecą na siatkę celów w bliźniaku ----------
+const SIATKA_Y = 4.4;
+const siatkaPts = [];
+for (let k = 0; k <= 4; k++) { const x = -W / 2 + k * W / 4; siatkaPts.push(V(x, SIATKA_Y, -D / 2), V(x, SIATKA_Y, D / 2)); }
+for (let k = 0; k <= 3; k++) { const z = -D / 2 + k * D / 3; siatkaPts.push(V(-W / 2, SIATKA_Y, z), V(W / 2, SIATKA_Y, z)); }
+const siatkaM = new THREE.LineBasicMaterial({ color: K.innow, transparent: true });
+const siatka = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(siatkaPts), siatkaM); opT.add(siatka);
+['wzrost marży', 'czas realizacji', 'jakość obsługi', 'koszty'].forEach((c, k) => etykieta(c, 'cel', () => opT.localToWorld(V(-W / 2 + (k + .5) * W / 4, SIATKA_Y, -D / 2 - .2)), okInn));
+const POMYSLY = [{ z: 2, cel: [0, 1], n: 'automatyczna faktura z WMS' }, { z: 5, cel: [2, 2] }, { z: 1, cel: [1, 0], n: 'alert o brakach w magazynie' }, { z: 3, cel: [1, 1] }, { z: 0, cel: [3, 2] }];
+const pomysly = POMYSLY.map((p, i) => { const m = new THREE.MeshBasicMaterial({ color: K.innow, transparent: true });
+  const o = new THREE.Mesh(new THREE.OctahedronGeometry(.24), m); scene.add(o);
+  const celL = V(-W / 2 + (p.cel[0] + .5) * W / 4, SIATKA_Y + .25, -D / 2 + (p.cel[1] + .5) * D / 3);
+  if (false) etykieta('pomysł: ' + p.n, 'pomysl', () => swiat(o).add(V(0, .5, 0)), s => okInn(s) * smooth(9.15 + i * .02, 9.2 + i * .02, s), [0, 12], '-50%,0');
+  return { o, m, celL, p, i }; });
+
+// ---------- przepływ wiedzy: firma → bliźniak (scena 3) i synchronizacja (scena 10) ----------
+const duchy = RB.map(b => { const g = bryla(b.w, b.h, b.d, { line: K.turkus, fill: K.bg.clone().lerp(K.turkus, .45) }); scene.add(g); alfa(g, 0, 0); return g; });
+const paryLinie = RB.map(() => liniaSvg('para'));
+let kopiaI = 0, kopiaOn = false;
+const etKopia = etykieta('', 'kopia', () => duchy[kopiaI].position.clone().add(V(0, RB[kopiaI].h / 2 + .3, 0)), () => okno(sRaw, IDX_N + 1, IDX_N + 1, .5), [0, -6], '-50%,-100%');
+const przeplyw = Array.from({ length: 14 }, (_, i) => ({ k: kulka(i % 3 ? K.turkus : K.procesy, .09), b: i % RB.length, off: i / 14 }));
+
+// ---------- czat z bliźniakiem przez dowolne AI ----------
+const czat = etykieta(`<div class="czat-g">Twoje AI <span>połączone z pitli przez MCP</span></div>
+  <div class="chipy"><span>Claude</span><span>ChatGPT</span><span>Copilot</span><span>Gemini</span><span>własny agent</span></div>
+  <div class="m ja"><i>COO</i>Gdzie tracimy najwięcej czasu w realizacji zamówień?</div>
+  <div class="m ai"><i>pitli</i>Na weryfikacji: przy brakach towaru zamówienie czeka średnio 2 dni na zakupy. Dotyczy ok. 18% zamówień. Właściciel kroku nie jest wskazany.<em>przykład · źródła: rozmowa z magazynem, WMS, ERP</em></div>`,
+  'czat', () => blizniak.grupa.localToWorld(V(W / 2 + .6, 5 * H + .4, -D / 2)), () => 0, [26, 0], '0,-30%');
+const czatLinia = liniaSvg('czat');
+const PYT_CZAT = [
+  { kto: 'COO', dz: 'Realizacja zamówień', q: 'Gdzie tracimy najwięcej czasu w realizacji zamówień?', a: 'Na weryfikacji: przy brakach towaru zamówienie czeka średnio 2 dni na zakupy.', slot: [.04, .1] },
+  { kto: 'CFO', dz: 'Finanse', q: 'Co w finansach wciąż robimy ręcznie?', a: 'Uzgadnianie faktur z WMS: trzy osoby, kilkadziesiąt godzin w miesiącu.', slot: [.6, .36] },
+  { kto: 'CEO', dz: 'IT', q: 'Co się stanie, gdy wyłączymy stary ERP?', a: 'Zatrzyma się 6 procesów, w tym fakturowanie i rezerwacje magazynu.', slot: [.6, .64] },
+  { kto: 'CSO', dz: 'Sprzedaż', q: 'Kto odpowiada za oferty dla dużych klientów?', a: 'Formalnie nikt. Robią to dwie osoby, proces nie jest opisany.', slot: [.04, .8] }
+].map(p => { const el = document.createElement('div'); el.className = 'lbl czat-p';
+  el.innerHTML = `<div class="m ja"><i>${p.kto}</i>${p.q}</div><div class="m ai"><i>pitli · ${p.dz}</i>${p.a}</div>`;
+  warstwaEtykiet.appendChild(el); return { ...p, el, ln: liniaSvg('czat'), b: TB[RB.findIndex(x => x.n === p.dz)] }; });
+let tC = null;
+const adresy = ROZMOWY.map(r => ({ r, ln: liniaSvg('adres'),
+  e: etykieta(r.osoba, 'adresat', () => swiat(pracownicy[r.kto].l), s => okAdres(s) * (1 - smooth(6.82, 6.94, s)), [0, 8], '-50%,0') }));
+// kierownik działu: ocenia pomysły, zanim trafią dalej
+const kierownik = ludzik(K.zarz, { wzrost: 1.08, tusza: 1.05, laptop: true });
+const biurkoK = bryla(.9, .42, .55); biurkoK.position.set(3.95, .21, -2.8); opR.add(biurkoK);
+kierownik.position.set(3.15, .02, -2.7); opR.add(kierownik);
+const ZIELONY = new THREE.Color('#2E9E5B'), ZATWIERDZONE = [0, 2, 4];
+// stan informacji: 0 brak wiedzy (czerwony) → 1 odpowiedź do potwierdzenia (żółty) → 2 potwierdzone (zielony)
+const ST_CZ = new THREE.Color('#D64541'), ST_ZO = new THREE.Color('#E8B931'), ST_ZI = ZIELONY;
+const kolorStanu = (v, out = new THREE.Color()) => v <= 1 ? out.copy(ST_CZ).lerp(ST_ZO, Math.max(0, v)) : out.copy(ST_ZO).lerp(ST_ZI, Math.min(1, v - 1));
+const etKier = etykieta('<b>kierownik działu</b>ocenia pomysły<span>zielone światło: 3 z 5</span>', 'kierownik', () => swiat(kierownik).add(V(0, 1.35, 0)), s => okInn(s) * smooth(8.95, 9.02, s), [0, -4], '-50%,-100%');
+const CELE = ['wzrost marży', 'czas realizacji', 'jakość obsługi', 'koszty'];
+const TICKETY = [['IT-142', 'automatyczna faktura z WMS', 'czas realizacji'], ['IT-143', 'alert o brakach w magazynie', 'jakość obsługi'], ['IT-144', 'jeden ekran zwrotów w ERP', 'koszty']];
+const backlog = etykieta('<b>Backlog IT</b>' + TICKETY.map(t => `<div class="t"><i>${t[0]}</i>${t[1]}<span>cel: ${t[2]}</span></div>`).join('') + '<em>przykład</em>',
+  'tickety', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okInn(s) * smooth(9.18, 9.25, s), [0, 10], '-50%,0');
+
+// ---------- etykiety budynków ----------
+const blokLewy = poz => RB.find(b => b.poz === poz && (b.typ === 'lan' ? b.k === 0 : b.dx < 0));
+etykieta('<b>Zarząd i kontroling</b>decyzje, cele, raporty', 'dzial', () => { const b = blokLewy(3); return b.grp.localToWorld(V(-b.w / 2, b.h * .5, b.d / 2)); }, okDzialy, [-18, 0], '-100%,-50%');
+etykieta('<b>Łańcuch wartości</b>' + BLOKI.filter(b => b.typ === 'lan').map(b => `<span>0${b.k + 1}</span> ${b.n}`).join('<br>'), 'dzial lan', () => { const b = blokLewy(2); return b.grp.localToWorld(V(-b.w / 2, b.h * .5, b.d / 2)); }, okDzialy, [-18, 0], '-100%,-50%');
+etykieta('<b>Działy wspierające</b>finanse · HR<br>IT · administracja', 'dzial', () => { const b = blokLewy(0); return b.grp.localToWorld(V(-b.w / 2, b.h, b.d / 2)); }, okDzialy, [-18, 0], '-100%,-50%');
+RB.forEach((b, i) => etykieta(b.typ === 'lan' ? '0' + (b.k + 1) : b.tag, 'tabliczka', () => b.grp.localToWorld(V(0, b.h - (b.typ === 'lan' ? .55 : .3), b.d / 2 + .02)), okDzialy, [0, 0], '-50%,-50%'));
+etykieta('Twoja firma', 'nazwa', () => prawdziwy.grupa.localToWorld(V(0, 5 * H + 4.4, 0)), s => okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5)), [0, 0], '-50%,-100%');
+etykieta('pitli · cyfrowy bliźniak', 'nazwa cyfrowa', () => blizniak.grupa.localToWorld(V(0, 5 * H + 3.4, 0)), s => smooth(2.55, 2.95, s) * (okPara(s) * (1 - okno(s, 7, 7, .5) - okno(s, 9, 9.45, .5))) * (1 - Math.min(1, NW[3] + NW[4])), [0, 0], '-50%,-100%');
+etykieta('prawdziwy dział', 'nazwa', () => opR.localToWorld(V(W / 2, 0, D / 2)), s => okno(s, 7, 7.3, .5) + okno(s, 9, 9.3, .5), [0, 14], '-50%,0');
+etykieta('dział w bliźniaku', 'nazwa cyfrowa', () => opT.localToWorld(V(W / 2, 0, D / 2)), s => okno(s, 7, 7.3, .4), [0, 14], '-50%,0');
+
+// strzałki z pytaniami: dopiero po nazwach działów, każda wskazuje konkretne miejsce
+const PROBLEMY = [
+  { q: 'skąd ta liczba w raporcie?', b: 'Kontroling', p: b => V(b.w / 2, b.h * .5, 0) },
+  { q: 'dlaczego klienci czekają?', b: 'Obsługa posprzedażowa', p: b => V(b.w / 2, b.h * .7, 1.5) },
+  { q: 'kto odpowiada za opóźnienia?', b: 'Logistyka', p: b => V(0, b.h * .3, b.d / 2) },
+  { q: 'ile naprawdę trwa realizacja?', b: 'Realizacja zamówień', p: b => V(0, b.h * .55, b.d / 2) },
+  { q: 'czy ten system ktoś jeszcze używa?', b: 'IT', p: b => V(b.w * .2, b.h * .5, b.d / 2) }
+];
+const problemy = PROBLEMY.map((p, i) => {
+  const b = RB.find(x => x.n === p.b);
+  const el = document.createElement('div'); el.className = 'lbl pyt'; el.innerHTML = `${p.q}<span>${p.b}</span>`; warstwaEtykiet.appendChild(el);
+  return { el, ln: liniaSvg(), kotwica: () => b.grp.localToWorld(p.p(b)), i };
+});
+const NAROZNIKI = [];
+for (const x of [-W / 2 - .3, W / 2 + .3]) for (const z of [-D / 2, D / 2]) for (const y of [0, 5 * H]) NAROZNIKI.push(V(x, y, z));
+
+// ---------- kamera: klatki kluczowe scen ----------
+const R0 = POZ_R, T0 = POZ_T, OP_Y = 2 * H;
+const KLATKI = [
+  { t: [R0.x, 3.6, R0.z], zoom: .92, yaw: 45 },
+  { t: [R0.x, 4.8, R0.z], zoom: .78, yaw: 38 },
+  { t: [R0.x, 7.2, R0.z], zoom: .74, yaw: 32 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45 },
+  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 42 },
+  { t: [T0.x, OP_Y - 2.2, T0.z], zoom: 1.25, yaw: 56 },
+  { t: [T0.x, OP_Y + .6, T0.z], zoom: 1.5, yaw: 46 },
+  { t: [0, OP_Y + .7, 0], zoom: .78, yaw: 45 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45 },
+  { t: [0, OP_Y + 3, 0], zoom: .78, yaw: 45 },
+  { t: [T0.x + 3.2, 4.8, T0.z - 3.2], zoom: .98, yaw: 45 },
+  { t: [T0.x, 3.4, T0.z], zoom: .72, yaw: 40 },
+  { t: [T0.x, 4.4, T0.z], zoom: .85, yaw: 50 },
+  { t: [0, 5.2, 0], zoom: .6, yaw: 45 },
+  { t: [0, 4.6, 0], zoom: .6, yaw: 45 },
+  { t: [T0.x + 2.5, 4.2, T0.z + 1], zoom: .78, yaw: 45 },
+  { t: [T0.x, 3.4, T0.z], zoom: .5, yaw: 45 },
+  { t: [0, 4.8, 0], zoom: .6, yaw: 45 }
+];
+const PITCH = Math.atan(1 / Math.SQRT2); // izometria
+const NITKA = ['firma', 'firma / co widać z góry', 'firma / łańcuch wartości: 5 działów', 'firma → pitli / dział po dziale, 1:1', 'pitli / realizacja-zamowien / zamowienie', 'pitli / realizacja-zamowien / technologia: ERP, WMS, CRM, KSeF', 'pitli / realizacja-zamowien / luki: 4', 'firma ↔ pitli / pytania: 4 · do akceptacji', 'firma ↔ pitli / runda za rundą', 'ludzie ↔ pitli / pomysły: 5 · zielone światło: 3', 'twoje AI ↔ pitli', 'pitli / wdrożenie: Twoja infrastruktura', 'pitli / mapa wiedzy', 'ludzie → pitli → zarząd', 'firma ↔ pitli / aktualizacja: dziś', 'pitli / logistyka → nowa osoba', 'pitli / rdzeń: procesy · dane · dostęp', 'firma / demo: 30 min'];
+
+// ---------- przewijanie, oś scen, przeciąganie ----------
+const sekcje = [...document.querySelectorAll('section.scena')];
+const os = document.getElementById('os');
+sekcje.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = `<span>${s.dataset.tytul}</span><i></i>`; os.appendChild(a); });
+const kropki = [...os.children];
+function celS() {
+  const y = scrollY + innerHeight * .5;
+  for (let i = 0; i < sekcje.length; i++) { const r = sekcje[i]; const top = r.offsetTop, h = r.offsetHeight;
+    if (y < top + h || i === sekcje.length - 1) return clamp(i + (y - top) / h - .5, 0, sekcje.length - 1); }
+  return 0;
+}
+const IDX_N = sekcje.findIndex(x => x.id === 's-nazwa');
+const logika = r => r <= IDX_N - 1 ? r : r <= IDX_N ? IDX_N - 1 + (r - IDX_N + 1) * .95 : r <= IDX_N + 1 ? IDX_N - .05 + (r - IDX_N) * .05 : r - 1;
+let sRaw = celS(), s = logika(sRaw), tN = null, yawUser = 0, ciagnie = false, ostX = 0;
+canvas.addEventListener('pointerdown', e => { ciagnie = true; ostX = e.clientX; });
+addEventListener('pointerup', () => ciagnie = false);
+addEventListener('pointermove', e => { if (!ciagnie) return; yawUser += (e.clientX - ostX) * .25; ostX = e.clientX; });
+
+let wym;
+function rozmiar() { wym = { w: innerWidth, h: innerHeight }; renderer.setSize(wym.w, wym.h, false); }
+rozmiar(); addEventListener('resize', rozmiar);
+
+const wP = V(0, 0, 0);
+const ekran = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * wym.w, (1 - p.y) / 2 * wym.h]; };
+function ustawBlok(b, x, y, a, fill, wysun = 0, skalaX = 1) {
+  b.grp.position.set(x, y, 0); b.grp.scale.x = skalaX;
+  alfa(b.sciany, a, Math.min(a, fill));
+  alfa(b.strop, a * (1 - .7 * wysun), Math.min(a, fill));
+  b.okna.opacity = .35 * a * (fill < .5 ? .3 : 1) * (1 - wysun);
+  b.strzalka.forEach(o => o.material.opacity = a * (1 - wysun));
+}
+let ostatnia = -1;
+const akronimSl = [...document.querySelectorAll('#akronim span')], akronimOpis = document.getElementById('akronimOpis');
+const AKRONIM_OPIS = ['procesy: jak firma naprawdę pracuje', 'proces osadzony w technologii', 'systemy i dane pod procesami', 'warstwa po warstwie: zarząd, łańcuch wartości, wsparcie', 'podpinasz ją do dowolnego AI: Copilot, ChatGPT, Claude, własny model'];
+let wL = 0, nazwaOn = false;
+const NW = [0, 0, 0, 0, 0];
+const LAN_T = TB.filter(b => b.typ === 'lan').sort((a, b) => a.x - b.x);
+const procesKulki = Array.from({ length: 9 }, (_, i) => ({ k: kulka(K.procesy, .13), off: i / 9 }));
+etykieta('<b>Process · proces</b>zamówienie → weryfikacja → kompletacja → wysyłka → faktura', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[0], [0, 92], '-50%,0');
+etykieta('<b>Technology · technologia</b>systemy i dane, na których stoją procesy', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[2], [0, 92], '-50%,0');
+etykieta('<b>Layered · warstwy</b>zarząd · łańcuch wartości · działy wspierające', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[3], [0, 92], '-50%,0');
+etykieta('<b>Intelligence · podpinasz AI</b>Copilot · ChatGPT · Claude · własny model', 'nz', () => blizniak.grupa.localToWorld(V(W / 2, 0, D / 2)), () => NW[4], [0, 92], '-50%,0');
+function klatka() {
+  const t = zegar();
+  sRaw = spokojnie ? celS() : lerp(sRaw, celS(), .085); s = logika(sRaw);
+  if (okAwatary(s) > .01 || okAdres(s) > .5) { if (tRozm == null) tRozm = performance.now(); } else tRozm = null;
+  if (!ciagnie && !spokojnie) yawUser *= .985;
+
+  // --- kamera ---
+  const i0 = Math.floor(s), i1 = Math.min(KLATKI.length - 1, i0 + 1), f = smooth(0, 1, s - i0);
+  const A = KLATKI[i0], B = KLATKI[i1];
+  const cel3 = V(lerp(A.t[0], B.t[0], f), lerp(A.t[1], B.t[1], f), lerp(A.t[2], B.t[2], f));
+  const auto = (okno(s, 0, 0, .6) + okno(s, 17, 17, .6)) * Math.sin(t * .18) * 10;
+  const yaw = THREE.MathUtils.degToRad(lerp(A.yaw, B.yaw, f) + yawUser + auto);
+  const dir = V(Math.cos(PITCH) * Math.sin(yaw), Math.sin(PITCH), Math.cos(PITCH) * Math.cos(yaw));
+  cam.position.copy(cel3).addScaledVector(dir, 100); cam.lookAt(cel3);
+  const waski = wym.w < 760, aspekt = wym.w / wym.h;
+  const fh = 24 * Math.max(1, (waski ? 1.25 : .9) / aspekt), fw = fh * aspekt;
+  const kx = waski ? 0 : fw * (.17 + .05 * okno(s, 2, 2, .6) + .03 * okno(s, 1, 1, .6)), ky = waski ? fh * (.14 - .56 * okno(s, 0, 0, .7) + .1 * okno(s, 16, 16, .6)) : 0;
+  cam.left = -fw / 2 - kx; cam.right = fw / 2 - kx; cam.top = fh / 2 - ky; cam.bottom = -fh / 2 - ky;
+  cam.zoom = lerp(A.zoom, B.zoom, f); cam.updateProjectionMatrix();
+
+  // --- stany scen ---
+  const rozsun = smooth(1.5, 2.3, s) * (1 - smooth(2.6, 3.05, s));
+  const rozw = 1 - smooth(1.4, 1.9, s);                                   // trzy warstwy firmy osobno (sceny 0–1)
+  const pasmo = poz => poz < 2 ? 0 : poz === 2 ? 1 : 2;       // przekrój prawdziwego budynku
+  const wysunT = smooth(3.45, 4.0, s) * (1 - smooth(7.4, 7.9, s)) + okno(s, 9, 9.45, .45);       // dział bliźniaka rozkłada się w piętro
+  const wysunR = smooth(6.45, 7.0, s) * (1 - smooth(7.4, 7.9, s)) + okno(s, 9, 9.45, .45);       // prawdziwy dział też
+  const tylkoT = okno(s, 4, 6, .55);                                       // sceny w samym bliźniaku
+  const para = okno(s, 7, 7, .55) + okno(s, 9, 9.45, .45);                                         // oba działy obok siebie
+  const czatF = okCzat(s);
+  const tech4 = naTech(s);
+  const mgla = okno(s, .5, 1.5, .4);
+
+  // slajd nazwy: słowa akronimu rozwijają się po kolei, potem podświetlają na zmianę
+  const fN = okno(sRaw, IDX_N, IDX_N, .5);
+  if (fN > .4) { if (tN == null) tN = performance.now(); } else if (fN < .05) tN = null;
+  const kN = window.__KN ?? (tN == null ? -1 : Math.floor((performance.now() - tN) / 1000 / 1.9)), aktN = kN < 5 ? kN : (kN - 5) % 5;
+  akronimSl.forEach((el, i) => { el.classList.toggle('on', kN >= i || spokojnie && tN != null); el.classList.toggle('akt', aktN === i); });
+  if (akronimOpis.dataset.k !== String(aktN)) { akronimOpis.dataset.k = aktN; akronimOpis.textContent = AKRONIM_OPIS[aktN] || ''; }
+  const wN = i => fN * (aktN === i ? 1 : 0);
+  for (let i = 0; i < 5; i++) NW[i] = lerp(NW[i], wN(i), window.__KN != null ? 1 : .09); wL = NW[3];
+
+  // prawdziwy budynek
+  const aR = 1 - .92 * tylkoT;
+  RB.forEach((b, i) => {
+    const fok = i === FOK;
+    let x = b.x + (b.typ === 'lan' ? (b.k - 2) * .45 : (b.dx || 0)) * rozsun;
+    const y = POZIOMY[b.poz].y + b.poz * ROZSTAW * rozsun + pasmo(b.poz) * 1.15 * rozw;
+    let a = aR * (1 - .9 * (fok ? 0 : para)) * (1 - .65 * czatF);
+    if (b.poz < 3) a *= 1 - .4 * mgla * (1 - b.poz / 3);
+    a *= 1 - .88 * Math.min(1, okBez(s) + okMapa(s) + okOnb(s) + okRdzen(s));
+    const przezr = Math.max(fok ? wysunR : 0, okno(s, 17, 17, .6) * 0);
+    if (fok) { x = lerp(x, 0, wysunR); a *= 1 - .45 * wysunR; }
+    ustawBlok(b, x, y, a, 1 - .94 * przezr, fok ? wysunR : 0, fok ? lerp(1, W / b.w, wysunR) : 1);
+  });
+  opR.position.copy(RB[FOK].grp.position);
+  const okR = (okno(s, 7, 7.3, .5) + okno(s, 9, 9.6, .4)) * wysunR;
+  opR.visible = okR > .01;
+  pracownicy.forEach(p => { alfa(p.biurko, okR, okR); p.l.userData.m.opacity = okR; });
+  ludzieWBlokach.forEach(l => l.userData.m.opacity = 0);
+
+  // zarząd i jego „zasięg wzroku”
+  const zas = okZasieg(s);
+  czlonkowie.forEach(c => {
+    // spacer po dachu: każdy krąży po swojej ćwiartce, co jakiś czas przystaje
+    const w = [.23, .19, .27, .21][c.i], u = zegar() * w + c.i * 1.7, ph = u - .85 * Math.sin(u);
+    const px = c.z.p[0] + .95 * Math.sin(ph), pz = c.z.p[1] + .75 * Math.sin(ph * 1.6 + c.i);
+    const vx = px - c.l.position.x, vz = pz - c.l.position.z;
+    if (vx * vx + vz * vz > 1e-7) c.l.rotation.y = Math.atan2(vx, vz);
+    c.l.position.x = px; c.l.position.z = pz;
+    c.l.userData.m.opacity = aR * (1 - .65 * czatF) * (1 - .9 * para);
+    const a = swiat(c.l).add(V(0, .9, 0)), b = c.b.grp.localToWorld(c.z.pkt(c.b));
+    const zasieg = [.42, .5, .38, .46][c.i] * smooth(0, 1, zas);       // wzrok urywa się w połowie drogi
+    const k = a.clone().lerp(b, zasieg);
+    const pos = c.ln.geometry.attributes.position; pos.setXYZ(0, a.x, a.y, a.z); pos.setXYZ(1, k.x, k.y, k.z); pos.needsUpdate = true;
+    c.ln.computeLineDistances(); c.ln.material.opacity = zas; c.ln.visible = zas > .01;
+    c.koniec.position.copy(k); c.koniec.material.opacity = zas * .9; c.koniec.visible = zas > .01;
+  });
+
+  // monety: wchodzą od marketingu, przechodzą przez łańcuch, wychodzą za obsługą posprzedażową
+  const zw = okZarabia(s);
+  monety.forEach(c => {
+    const u = ((zegar() * .09 + c.i / monety.length) % 1), x = -W / 2 - .6 + u * (W + 1.8);
+    c.m.position.set(x, 3 * H + 1.15 * rozw + .25 * Math.sin(u * Math.PI * 5), D / 2 + .35);
+    const f = zw * smooth(0, .08, u) * (1 - smooth(.9, 1, u));
+    c.m.userData.f = f;
+  });
+  RB.forEach(b => { if (b.typ === 'lan') b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.procesy, .2 * zw); });
+  // bliźniak: rośnie poziom po poziomie, potem dział rozkłada się w piętro
+  TB.forEach((b, i) => {
+    const fok = i === FOK;
+    const g = smooth(2.3 + b.poz * .1, 2.52 + b.poz * .1, s);
+    let a = g * (1 - .92 * (fok ? 0 : Math.max(tylkoT, para))) ;
+    if (fok) a *= 1 - .45 * Math.max(tylkoT, para) - .4 * tech4;
+    const x = fok ? lerp(b.x, 0, wysunT) : b.x;
+    ustawBlok(b, x, POZIOMY[b.poz].y + b.poz * 2.3 * wL, a, fok ? 1 - .94 * wysunT : 1, fok ? wysunT : 0, fok ? lerp(1, W / b.w, wysunT) : 1);
+    b.grp.scale.y = Math.max(.001, g);
+    if (fok) b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, .7 * czatF * (.6 + .4 * Math.sin(t * 3)));
+  });
+  opT.position.copy(TB[FOK].grp.position);
+
+  // proces w bliźniaku
+  const okProc = (okno(s, 4, 7.3, .5) + okno(s, 9, 9.6, .4)) * wysunT;
+  const szary = 1 - .72 * tech4;
+  proces.visible = okProc > .01;
+  wezly.forEach(w => alfa(w.b, okProc * szary, okProc));
+  strzalki.forEach(o => o.material.opacity = okProc * szary);
+  paczki.forEach(p => { const u = ((t * .35 + p.off) % 1); p.pk.position.lerpVectors(p.A, p.B, u); p.pk.material.opacity = okProc * szary * Math.sin(u * Math.PI); });
+
+  // technologia i dane
+  const okW = okWarstw(s);
+  [plytaTech, ...nitkiWarstw].forEach(l => { l.material.opacity = okW * (.7 + .3 * tech4); l.visible = okW > .01; });
+  plytaDane.material.opacity = okW * (.9 - .3 * tech4); plytaDane.visible = okW > .01;
+  tech.forEach(b => { alfa(b, okW, okW); b.userData.mf.color.copy(K.bg).lerp(K.turkus, .6 * tech4); });
+  dane.forEach(d => { d.userData.ml.opacity = okW * (1 - .35 * tech4); d.userData.mf.opacity = okW; d.visible = okW > .01; });
+
+  // luki i skaner
+  const okLuk = okno(s, 6, 7.3, .35);
+  let zamkniete = 0;
+  luki.forEach((l, i) => {
+    const p = swiat(LUKI[i].gdzie()); l.r.position.set(p.x, p.y - (i === 3 ? .34 : .18), p.z);
+    const odp = i < 3 ? smooth(0, .4, zegarR() - (STARTY[i] + CZ.we + CZ.pyt)) : 0, akc = i < 3 ? smooth(0, .4, zegarR() - (STARTY[i] + dlugosc(ROZMOWY[i]) + .4)) : 0, zam = akc;
+    if (odp > .5) zamkniete++;
+    kolorStanu(odp + akc, l.m.color);
+    l.r.scale.setScalar(1 + (1 - zam) * .18 * Math.sin(t * 4 + i));
+    l.m.opacity = okLuk * smooth(5.8 + i * .12, 6.1 + i * .12, s) * (i === 3 ? okW : 1);
+    l.r.visible = l.m.opacity > .01;
+  });
+  const okSk = okno(s, 6, 6.3, .35);
+  skaner.material.opacity = .13 * okSk; krawedzSkanera.material.opacity = okSk;
+  const sx = -W / 2 + ((t * .22) % 1) * W; skaner.position.x = sx; krawedzSkanera.position.x = sx;
+  skaner.visible = krawedzSkanera.visible = okSk > .01;
+  etAkcept.el.innerHTML = `<b>${zamkniete} ${zamkniete === 1 ? 'zmiana' : (zamkniete >= 2 && zamkniete <= 4 ? 'zmiany' : 'zmian')} w modelu</b>czekają na akceptację: kierownik działu`;
+
+  // awatary AI
+  const okAv = okAwatary(s);
+  awatary.forEach(av => {
+    const fz = faza(av.r, av.i);
+    const skala = fz.typ === 'wejscie' ? fz.p : fz.typ === 'wyjscie' ? 1 - fz.p : fz.typ === 'brak' ? 0 : 1;
+    av.a.scale.setScalar(Math.max(.001, skala * okAv));
+    av.a.visible = skala * okAv > .01 && okR > .01;
+    av.a.position.y = .3 + Math.sin(t * 2 + av.i) * .06;
+    av.aura.rotation.z = t * 2;
+    if (fz.typ === 'pyt') av.bq.el.innerHTML = `<i>AI · ${av.r.kanal} · pytanie ${fz.k + 1}/${av.r.pyt.length}</i>${av.r.pyt[fz.k]}`;
+    if (fz.typ === 'odp') av.ba.el.innerHTML = `<i>odpowiedź → do bliźniaka</i>${av.r.odp[fz.k]}`;
+    const lec = fz.typ === 'odp' && okAv > .01 && okR > .01;
+    av.paczka.visible = lec;
+    if (lec) { const a = swiat(av.czl).add(V(0, .9, 0)), b = luki[av.r.luka].r.position;
+      av.paczka.position.lerpVectors(a, b, smooth(0, 1, fz.p)); av.paczka.position.y += Math.sin(fz.p * Math.PI) * 2.5; av.paczka.material.opacity = okAv; }
+  });
+
+  // innowacje
+  const oi = okInn(s);
+  siatkaM.opacity = oi; siatka.visible = oi > .01;
+  pomysly.forEach(p => { const zielone = ZATWIERDZONE.includes(p.i);
+    const start = swiat(pracownicy[p.p.z].l).add(V(0, 1.2, 0)), cel = opT.localToWorld(p.celL.clone()), kier = swiat(kierownik).add(V(0, 1.3, 0));
+    const l1 = smooth(8.93 + p.i * .02, 9.03 + p.i * .02, s), l2 = zielone ? smooth(9.1 + p.i * .02, 9.2 + p.i * .02, s) : 0;
+    p.m.color.copy(K.innow).lerp(ZIELONY, zielone ? smooth(9.05, 9.1, s) : 0);
+    if (l2 > 0) { p.o.position.lerpVectors(kier, cel, l2); p.o.position.y += Math.sin(l2 * Math.PI) * 2.5; }
+    else { p.o.position.lerpVectors(start, kier, l1); p.o.position.y += Math.sin(l1 * Math.PI) * 1.2; }
+    const oo = oi * (zielone ? 1 : 1 - smooth(9.08, 9.14, s)) * smooth(8.9, 8.94, s);
+    p.o.rotation.y = t * 1.2 + p.i; p.m.opacity = oo; p.o.visible = oo > .01; });
+
+  // przepływ wiedzy między firmą a bliźniakiem
+  const okP = okno(s, 17, 17, .6) * .7;
+  const f3 = okno(sRaw, IDX_N + 1, IDX_N + 1, .5), T3 = 1.25, cur = Math.floor(t / T3) % RB.length, u3 = (t / T3) % 1;
+  duchy.forEach((g, i) => {
+    if (f3 < .01 || i !== cur) { g.visible = false; return; }
+    const a = RB[i].grp.localToWorld(V(0, RB[i].h * .5, 0)), b = TB[i].grp.localToWorld(V(0, TB[i].h * .5, 0)), k = smooth(.08, .72, u3);
+    g.position.lerpVectors(a, b, k); g.position.y += Math.sin(k * Math.PI) * 2.6;
+    const v = f3 * smooth(0, .08, u3) * (1 - smooth(.8, .95, u3)); alfa(g, v, .55 * v);
+  });
+  if (f3 > .01) { kopiaI = cur; const h = `<b>${RB[cur].n}</b> → kopia 1:1 w pitli`; if (etKopia.el.dataset.h !== h) { etKopia.el.innerHTML = h; etKopia.el.dataset.h = h; }
+    TB.forEach((b, i) => b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, i === cur ? .6 * f3 * smooth(.65, .75, u3) * (1 - smooth(.9, 1, u3)) : 0));
+    RB.forEach((b, i) => b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, i === cur ? .45 * f3 * (1 - smooth(.3, .5, u3)) : 0)); kopiaOn = true; }
+  else if (kopiaOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); RB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); kopiaOn = false; }
+  procesKulki.forEach(q => { const w = NW[0], u = (t * .18 + q.off) % 1, f = LAN_T.length * u, i = Math.min(LAN_T.length - 1, Math.floor(f)), b = LAN_T[i], lu = f - i;
+    q.k.position.copy(b.grp.localToWorld(V(-b.w / 2 + lu * b.w, b.h * .75, b.d / 2 + .25))); q.k.material.opacity = w * Math.min(1, 5 * Math.sin(u * Math.PI)); q.k.visible = w > .01; });
+  LAN_T.forEach(b => b.strzalka.forEach(o => o.material.opacity = Math.max(o.material.opacity, NW[0])));
+  // slajd nazwy: kolor bliźniaka za aktywnym słowem, Interface = obie strony połączone
+  if (fN > .01 && aktN >= 0) { const KOL = [K.procesy, null, K.turkus, null, K.agenci][aktN];
+    TB.forEach(b => { b.sciany.userData.mf.color.copy(b.sciany.userData.fill); if (KOL) b.sciany.userData.mf.color.lerp(KOL, .35 * fN * (aktN === 0 ? (b.typ === 'lan' ? 1.4 : .3) : 1)); }); nazwaOn = true; }
+  else if (nazwaOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); nazwaOn = false; }
+  const fI = wN(1);
+  paryLinie.forEach((ln, i) => {
+    if (fI > .01 && f3 < .01) { const [x1, y1] = ekran(RB[i].grp.localToWorld(V(RB[i].w / 2, RB[i].h * .5, 0))), [x2, y2] = ekran(TB[i].grp.localToWorld(V(-TB[i].w / 2, TB[i].h * .5, 0)));
+      ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1)); ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1)); ln.style.opacity = (fI * .7).toFixed(3); return; }
+    if (f3 < .01) { ln.style.opacity = 0; return; }
+    const [x1, y1] = ekran(RB[i].grp.localToWorld(V(RB[i].w / 2, RB[i].h * .5, 0))), [x2, y2] = ekran(TB[i].grp.localToWorld(V(-TB[i].w / 2, TB[i].h * .5, 0)));
+    ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1)); ln.setAttribute('x2', x2.toFixed(1)); ln.setAttribute('y2', y2.toFixed(1));
+    ln.style.opacity = (f3 * (i === cur ? .95 : .22)).toFixed(3);
+  });
+  przeplyw.forEach(q => {
+    const u = (t * .25 + q.off) % 1, odwrot = okno(s, 17, 17, .6) > .5 && q.off > .6;
+    const a = RB[q.b].grp.localToWorld(V(0, RB[q.b].h * .5, 0)), b = TB[q.b].grp.localToWorld(V(0, TB[q.b].h * .5, 0));
+    q.k.position.lerpVectors(odwrot ? b : a, odwrot ? a : b, u); q.k.position.y += Math.sin(u * Math.PI) * 3;
+    q.k.material.opacity = okP * Math.sin(u * Math.PI); q.k.visible = okP > .01;
+  });
+
+  // --- walory ---
+  const fB = okBez(s), fM = okMapa(s), fD = okDol(s), fA = okAkt(s), fO = okOnb(s);
+  alfa(plinta, fB, fB);
+  if (fB > .01) { const k = Math.floor(t / 1.8) % INFRA.length; const h = `<span>wdrożenie</span><b>${INFRA[k]}</b>`; if (etInfra.el.dataset.h !== h) { etInfra.el.innerHTML = h; etInfra.el.dataset.h = h; } }
+  const fBs = Math.max(fB, NW[2]);
+  systemy.forEach(q => { const fB = fBs; alfa(q.box, fB, fB); q.ln.material.opacity = fB; q.ln.visible = fB > .01;
+    const u = (t * .3 + q.off) % 1, a = blizniak.grupa.localToWorld(q.pos.clone().setY(.35)), b = blizniak.grupa.localToWorld(V(0, .35, 0).lerp(q.pos, .42));
+    const odw = Math.floor(t * .3 + q.off) % 2; q.pk.position.lerpVectors(odw ? b : a, odw ? a : b, u); q.pk.material.opacity = fB * Math.sin(u * Math.PI); q.pk.visible = fB > .01; });
+  // mapa wiedzy
+  if (fM > .01) { const kol = new THREE.Color(); TB.forEach(b => { const v = MAPA[b.n] ?? 0; b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(kolorStanu(v, kol), .55 * fM * (v === 0 ? .8 + .2 * Math.sin(t * 3) : 1)); }); mapaOn = true; }
+  else if (mapaOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); mapaOn = false; }
+  glowy.forEach(g => { g.l.userData.m.opacity = fM; g.l.visible = fM > .01; g.c.material.opacity = fM * (.75 + .25 * Math.sin(t * 2.5 + g.k)); g.c.visible = fM > .01; g.c.position.y = 1.35 + .06 * Math.sin(t * 2 + g.k); });
+  elStany.classList.toggle('tryb-mapa', s > 10);
+  // zmiany z dołu
+  nadawcy.forEach(l => { l.userData.m.opacity = fD; l.visible = fD > .01; });
+  const wPitli = blizniak.grupa.localToWorld(V(0, 5 * H + .6, 0)), wZarz = swiat(zarzad.grp).add(V(0, zarzad.h + .9, 0));
+  wznoszace.forEach(w => { const u = (t * .16 + w.off) % 1, a = swiat(nadawcy[w.n]).add(V(0, 1.2, 0));
+    if (u < .5) { const k = smooth(0, 1, u / .5); w.o.position.lerpVectors(a, wPitli, k); w.o.position.y += Math.sin(k * Math.PI) * 3; }
+    else { const k = smooth(0, 1, (u - .5) / .5); w.o.position.lerpVectors(wPitli, wZarz, k); w.o.position.y += Math.sin(k * Math.PI) * 2.5; }
+    w.o.rotation.y = t * 2 + w.off * 6; w.o.scale.setScalar(u > .45 && u < .55 ? 1.4 : 1);
+    w.m.opacity = fD * Math.min(1, 6 * Math.sin(u * Math.PI)); w.o.visible = fD > .01; });
+  // zawsze aktualny
+  const pulsT = new Array(TB.length).fill(0), pulsR = new Array(RB.length).fill(0); let ostDz = null;
+  patrol.forEach(p => { const P = 6.5, c = Math.floor(t / P + p.off), u = (t / P + p.off) % 1;
+    const dz = k => AKT_DZ[(p.j * 3 + k * 4) % AKT_DZ.length], i = dz(c), i2 = dz(c + 1);
+    const naR = k => RB[k].grp.localToWorld(V(-RB[k].w / 2 + .5 + p.j * .35, 0, RB[k].d / 2 + .45)), naT = k => TB[k].grp.localToWorld(V(-TB[k].w / 2 + .5 + p.j * .35, 0, TB[k].d / 2 + .45));
+    let pos, cel;
+    if (u < .3) { pos = naR(i); cel = naT(i); pulsR[i] = Math.max(pulsR[i], Math.sin(u / .3 * Math.PI)); }
+    else if (u < .5) { const k = smooth(0, 1, (u - .3) / .2); pos = naR(i).lerp(naT(i), k); pos.y += Math.sin(k * Math.PI) * 2.2; cel = naT(i); }
+    else if (u < .8) { pos = naT(i); cel = naR(i2); pulsT[i] = Math.max(pulsT[i], Math.sin((u - .5) / .3 * Math.PI)); ostDz = ostDz ?? i; }
+    else { const k = smooth(0, 1, (u - .8) / .2); pos = naT(i).lerp(naR(i2), k); pos.y += Math.sin(k * Math.PI) * 2.2; cel = naR(i2); }
+    p.a.position.copy(pos); p.a.rotation.y = Math.atan2(cel.x - pos.x, cel.z - pos.z) * (u < .3 || (u >= .5 && u < .8) ? 0 : 1);
+    p.a.userData.m.opacity = fA * .95; p.a.visible = fA > .01; });
+  if (fA > .01) { const kol = new THREE.Color();
+    TB.forEach((b, i) => b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.turkus, .7 * pulsT[i] * fA));
+    RB.forEach((b, i) => { if (i !== IDX_ZARZ) b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.agenci, .25 * pulsR[i] * fA); }); aktOn = true;
+    const n = Math.floor(t / 1.1), dzN = TB[AKT_DZ[n % AKT_DZ.length]].n;
+    const h = `<b>ostatnia aktualizacja: przed chwilą</b>zmiany dziś: ${37 + n} · dział: ${dzN}<span>bez zespołu utrzymania</span>`; if (etAkt.el.dataset.h !== h) { etAkt.el.innerHTML = h; etAkt.el.dataset.h = h; } }
+  else if (aktOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); RB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); aktOn = false; }
+  // onboarding
+  nowa.userData.m.opacity = fO; nowa.visible = fO > .01;
+  if (fO > .01) { const b = TB[IDX_ONB], k = smooth(14.7, 14.95, s);
+    const cel = nowa.position.clone().add(V(-1.6, 2.2, -.2)), start = b.grp.position.clone();
+    b.grp.position.lerpVectors(start, cel, k); b.grp.position.y += Math.sin(k * Math.PI) * 3;
+    b.grp.scale.setScalar(lerp(1, .55, k)); b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(ZIELONY, .45 * fO);
+    TB.forEach(x => { if (x !== b) { alfa(x.sciany, 1 - .55 * fO, 1 - .55 * fO); } }); }
+  else TB[IDX_ONB].grp.scale.z = 1;
+  const fR = okRdzen(s);
+  plyty.forEach(p => { const w = fR * smooth(15.6 + p.k * .07, 15.7 + p.k * .07, s); alfa(p.b, w, w);
+    p.b.userData.mf.color.copy(K.bg).lerp(K.turkus, .18 + .1 * Math.sin(t * 2 - p.k)); });
+  wpiecia.forEach(q => { const w = Math.max(fR * smooth(15.85, 15.95, s), NW[4]); q.ln.material.opacity = w; q.ln.visible = w > .01;
+    const u = (t * .35 + q.off) % 1; q.pk.position.lerpVectors(blizniak.grupa.localToWorld(q.gora.clone()), blizniak.grupa.localToWorld(q.dol.clone()), u);
+    q.pk.material.opacity = w * Math.sin(u * Math.PI); q.pk.visible = w > .01; });
+  renderer.render(scene, cam);
+
+  // --- etykiety ---
+  for (const e of etykiety) {
+    const v = e.widocznosc(s);
+    if (v < .01) { if (e.el.style.opacity !== '0') e.el.style.opacity = '0'; continue; }
+    const [x, y] = ekran(e.kotwica());
+    e.el.style.opacity = clamp(v).toFixed(3);
+    const xx = e === czat ? Math.max(waski ? 12 : 0, Math.min(x + e.przesun[0], wym.w - (waski ? 12 : 76) - e.el.offsetWidth)) : x + e.przesun[0];
+    e.el.style.transform = `translate(${xx.toFixed(1)}px,${(y + e.przesun[1]).toFixed(1)}px) translate(${e.wyrownanie})`;
+  }
+  // rozmowa z firmą: pytania pojawiają się po kolei, każde w innym miejscu, z linią do działu
+  if (czatF > .4) { if (tC == null) tC = performance.now(); } else if (czatF < .05) tC = null;
+  const uC = tC == null ? -1 : ((performance.now() - tC) / 1000) % (PYT_CZAT.length * 2.8 + 5);
+  const strefa = waski ? [12, 70, wym.w - 24, wym.h * .42] : [560, 86, wym.w - 560 - 90, wym.h - 190];
+  PYT_CZAT.forEach((p, i) => {
+    const pokaz = waski ? (uC >= i * 2.8 && uC < (i + 1) * 2.8 ? 1 : 0) : smooth(i * 2.8, i * 2.8 + .5, uC) * (1 - smooth(PYT_CZAT.length * 2.8 + 3.8, PYT_CZAT.length * 2.8 + 4.6, uC));
+    const v = czatF * pokaz;
+    p.el.style.opacity = v.toFixed(3); p.ln.style.opacity = waski ? 0 : (v * .9).toFixed(3);
+    if (v < .01) return;
+    const x = waski ? strefa[0] : strefa[0] + p.slot[0] * strefa[2], y = waski ? strefa[1] : strefa[1] + p.slot[1] * strefa[3];
+    p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    const [dx, dy] = ekran(p.b.grp.localToWorld(V(0, p.b.h * .55, p.b.d / 2))), r = p.el.getBoundingClientRect();
+    const sx = dx > r.right ? r.right + 2 : dx < r.left ? r.left - 2 : r.left + r.width / 2, sy = dy > r.bottom ? r.bottom + 2 : dy < r.top ? r.top - 2 : r.top + r.height / 2;
+    p.ln.setAttribute('x1', sx.toFixed(1)); p.ln.setAttribute('y1', sy.toFixed(1)); p.ln.setAttribute('x2', dx.toFixed(1)); p.ln.setAttribute('y2', dy.toFixed(1));
+  });
+  // linia od czatu do podświetlonego działu w bliźniaku
+  if (false) { const r = czat.el.getBoundingClientRect(), [dx, dy] = ekran(TB[FOK].grp.localToWorld(V(0, TB[FOK].h * .6, TB[FOK].d / 2)));
+    czatLinia.setAttribute('x1', r.left - 4); czatLinia.setAttribute('y1', r.top + r.height * .75); czatLinia.setAttribute('x2', dx); czatLinia.setAttribute('y2', dy); czatLinia.style.opacity = czatF; }
+  else czatLinia.style.opacity = 0;
+  // rundy: luki w kolejnym dziale bliźniaka → ludzie w tym samym dziale firmy
+  const okRu = okRundy(s), ru = runda();
+  if (okRu > .01) {
+    const [nazwa, ileL, ileP] = RUNDY[ru.k], bT = rundaBlok(TB, ru.k), bR = rundaBlok(RB, ru.k);
+    const zamk = smooth(.6, .7, ru.p), wid = okRu * smooth(0, .1, ru.p) * (1 - smooth(.88, 1, ru.p));
+    if (rundaOst && rundaOst[1] !== bR) rundaOst[1].sciany.userData.mf.color.copy(rundaOst[1].sciany.userData.fill);
+    rundaOst = [bT, bR];
+    let pot = 0; const kol = new THREE.Color();
+    TB.forEach(b => { const v = stanDzialu(b, ru); if (v >= 1.95) pot++; b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(kolorStanu(v, kol), .5 * okRu); }); stanyOn = true;
+    elLicz.textContent = `potwierdzone: ${pot} z ${TB.length} działów`;
+    bR.sciany.userData.mf.color.copy(bR.sciany.userData.fill).lerp(K.agenci, .3 * wid * smooth(.2, .3, ru.p));
+    rundaRingi.forEach((g, j) => { const on = j < ileL; const dx = (j - (ileL - 1) / 2) * Math.min(1.1, bT.w / (ileL + .5));
+      g.r.position.copy(bT.grp.localToWorld(V(dx, bT.h * .55, bT.d / 2 + .06))); kolorStanu(stanDzialu(bT, ru), g.m.color);
+      g.m.opacity = on ? wid : 0; g.r.visible = on && wid > .01; });
+    const [x1, y1] = ekran(bT.grp.localToWorld(V(-bT.w / 2, bT.h * .55, bT.d / 2))), [x2, y2] = ekran(bR.grp.localToWorld(V(bR.w / 2, bR.h * .55, -bR.d / 2)));
+    const k = smooth(.1, .3, ru.p), dl = Math.hypot(x2 - x1, y2 - y1) || 1;
+    rundaLinia.setAttribute('x1', x1.toFixed(1)); rundaLinia.setAttribute('y1', y1.toFixed(1));
+    rundaLinia.setAttribute('x2', (x1 + (x2 - x1) * k - (x2 - x1) / dl * 16 * k).toFixed(1)); rundaLinia.setAttribute('y2', (y1 + (y2 - y1) * k - (y2 - y1) / dl * 16 * k).toFixed(1));
+    rundaLinia.style.opacity = (wid * (1 - zamk * .6)).toFixed(3);
+    const brak = nazwa === BEZ_ODP;
+    const html = `<b>Runda ${ru.n + 2} · ${nazwa}</b>luki: ${ileL} → pytania: ${ileP}<span class="${zamk > .5 && !brak ? 'ok' : ''}">${zamk > .5 ? (brak ? '⚠ brak odpowiedzi · ponowimy w kolejnej rundzie' : '✓ model zaktualizowany') : ru.p > .25 ? 'agent AI pyta ludzi…' : 'pitli wskazuje adresatów…'}</span><em>dziś: ${ru.n + 9} rund</em>`;
+    if (rundaKarta.el.dataset.h !== html) { rundaKarta.el.innerHTML = html; rundaKarta.el.dataset.h = html; }
+  } else { rundaRingi.forEach(g => g.r.visible = false); rundaLinia.style.opacity = 0; if (rundaOst) { rundaOst[1].sciany.userData.mf.color.copy(rundaOst[1].sciany.userData.fill); rundaOst = null; }
+    if (stanyOn) { TB.forEach(b => b.sciany.userData.mf.color.copy(b.sciany.userData.fill)); stanyOn = false; } elLicz.textContent = ''; }
+  elStany.style.opacity = (okno(s, 6, 8, .4) + okno(s, 12, 12, .4)).toFixed(3);
+  // luka → adresat: kto w firmie zna odpowiedź (zanim wejdzie agent AI)
+  const fa = okAdres(s) * (1 - .5 * smooth(6.95, 7.2, s));
+  adresy.forEach((d, i) => {
+    if (fa < .01) { d.ln.style.opacity = 0; return; }
+    const [x1, y1] = ekran(swiat(luki[d.r.luka].r)), [x2, y2] = ekran(swiat(pracownicy[d.r.kto].l).add(V(0, 1.05, 0)));
+    const k = smooth(0, 1, (s - 6.45 - i * .06) / .3), dx = x2 - x1, dy = y2 - y1, dl = Math.hypot(dx, dy) || 1;
+    const ex = x1 + dx * k - dx / dl * 12 * k, ey = y1 + dy * k - dy / dl * 12 * k;
+    d.ln.setAttribute('x1', x1.toFixed(1)); d.ln.setAttribute('y1', y1.toFixed(1)); d.ln.setAttribute('x2', ex.toFixed(1)); d.ln.setAttribute('y2', ey.toFixed(1));
+    d.ln.style.opacity = fa.toFixed(3);
+  });
+  // strzałki z pytaniami: kolumna po prawej stronie budynku
+  if (s > .6 && s < 1.8) {
+    const prawa = Math.max(...NAROZNIKI.map(v => ekran(prawdziwy.grupa.localToWorld(v.clone()))[0]));
+    const kol = waski ? wym.w * .5 : Math.min(prawa + 40, wym.w - 300);
+    const pkt = problemy.map(p => ekran(p.kotwica()));
+    const kolejnosc = pkt.map((q, i) => i).sort((a, b) => pkt[a][1] - pkt[b][1]);
+    const miejsca = []; let ost = -1e9;
+    kolejnosc.forEach(i => { const y = Math.max(pkt[i][1], ost + 54); miejsca[i] = y; ost = y; });
+    problemy.forEach((p, i) => {
+      const v = okProblemy(s, i), [ax, ay] = pkt[i], ly = miejsca[i];
+      p.el.style.opacity = v.toFixed(3); p.ln.style.opacity = v.toFixed(3);
+      p.el.style.transform = `translate(${kol.toFixed(1)}px,${ly.toFixed(1)}px) translate(0,-50%)`;
+      const k = smooth(0, 1, v);
+      p.ln.setAttribute('x1', (kol - 8).toFixed(1)); p.ln.setAttribute('y1', ly.toFixed(1));
+      p.ln.setAttribute('x2', lerp(kol - 8, ax, k).toFixed(1)); p.ln.setAttribute('y2', lerp(ly, ay, k).toFixed(1));
+    });
+  } else problemy.forEach(p => { p.el.style.opacity = '0'; p.ln.style.opacity = '0'; });
+
+  // --- nitka i oś ---
+  const n = Math.round(sRaw);
+  if (n !== ostatnia) { document.getElementById('nitka').textContent = n === IDX_N ? 'firma ← pitli → model' : NITKA[Math.round(logika(n))]; kropki.forEach((k, i) => k.classList.toggle('teraz', i === n)); ostatnia = n; }
+
+  requestAnimationFrame(klatka);
+}
+requestAnimationFrame(klatka);
+</script>
+</body>
+</html>
