@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /narzedzia/
+
+Sitemap: https://przemocny.github.io/pitli-landing/sitemap.xml

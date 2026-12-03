@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Źródło ikon PNG. ?pelna = tło na całą powierzchnię (apple-touch, maskable), bez parametru = jak favicon.svg -->
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}svg{display:block;width:512px;height:512px}</style>
+<svg id="i" viewBox="0 0 32 32"></svg>
+<script>
+const pelna = location.search.includes('pelna'), maska = location.search.includes('maska');
+const znak = `<path d="M7.5 2.5V24.7" stroke-width="3"/><path d="M7.5 2.5H13A10 10 0 0 1 20.33 5.7M22.97 13.3A10 10 0 0 1 13 22.5H7.5" stroke-width="3"/><path d="M12.25 9.5H25.2M15.25 9.5v6" stroke-width="2.4"/><circle cx="27.6" cy="9.5" r="2.2" fill="#F0EEE9" stroke="none"/><circle cx="7.5" cy="29.4" r="2.3" fill="#F0EEE9" stroke="none"/>`;
+// maskable: znak w strefie bezpiecznej (koło 80%), apple-touch: trochę ciaśniej
+const s = maska ? .5 : pelna ? .62 : .7, o = (32 - 32 * s) / 2 + .2;
+document.getElementById('i').innerHTML = (pelna || maska ? `<rect width="32" height="32" fill="#1F7A80"/>` : `<rect x="3" y="3" width="26" height="26" rx="7.5" fill="#1F7A80"/>`)
+  + `<g transform="translate(${o} ${o - .2}) scale(${s})" fill="none" stroke="#F0EEE9" stroke-linecap="round" stroke-linejoin="round">${znak}</g>`;
+</script>

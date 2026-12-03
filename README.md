@@ -4,7 +4,12 @@ Landing pitli (**P**rocess **I**n **T**echnology, **L**ayered **I**ntelligence):
 
 - Całość w `index.html`, bez builda i zależności.
 - Podgląd lokalny: `hv index.html` albo dowolny serwer statyczny.
-- Publikacja: GitHub Pages z gałęzi `main`, katalog główny.
+- Publikacja: GitHub Pages z gałęzi `main`, katalog główny. Adres: https://przemocny.github.io/pitli-landing/
+
+## SEO i grafiki
+
+- Meta, Open Graph, Twitter Card, JSON-LD i kanoniczny adres w `<head>` `index.html`. Przy zmianie domeny podmień adres `przemocny.github.io/pitli-landing` w `index.html`, `robots.txt`, `sitemap.xml` i `404.html`.
+- Ikony (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`) i `og.png` generuje `./narzedzia/grafiki.sh` (Chrome + Pillow). Źródła: `narzedzia/ikona.html`, `narzedzia/og.html`. Plików wynikowych nie poprawia się ręcznie.
 
 ## Do uzupełnienia
 
