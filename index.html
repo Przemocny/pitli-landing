@@ -1176,7 +1176,8 @@ function klatka(teraz = performance.now()) {
     const f = zw * smooth(0, .08, u) * (1 - smooth(.9, 1, u));
     c.m.userData.f = f;
   });
-  RB.forEach(b => { if (b.typ === 'lan') b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.procesy, .2 * zw); });
+  const lanN = Math.max(.2 * zw, .5 * okno(s, 2, 2, .45));                 // scena 02 (przekrój): działy łańcucha wartości całe niebieskie
+  RB.forEach(b => { if (b.typ === 'lan') b.sciany.userData.mf.color.copy(b.sciany.userData.fill).lerp(K.procesy, lanN); });
   // bliźniak: rośnie poziom po poziomie, potem dział rozkłada się w piętro
   TB.forEach((b, i) => {
     const fok = i === FOK;
