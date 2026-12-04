@@ -88,7 +88,7 @@ svg#strzalki line{stroke:var(--luka);stroke-width:1.5;stroke-dasharray:5 4;opaci
 .lbl.adres b{display:block;font:600 12px var(--sans);color:var(--innow-t)}
 
 /* stałe tabliczki: stany wiedzy (proces A) i lejek pomysłu (proces B) */
-.stany{position:fixed;right:72px;bottom:56px;z-index:2;pointer-events:none;opacity:0;background:var(--bg);border:1px solid var(--line);padding:9px 12px;font:11.5px/1.7 var(--mono);color:var(--ink-2)}
+.stany{position:fixed;right:72px;bottom:76px;z-index:2;pointer-events:none;opacity:0;background:var(--bg);border:1px solid var(--line);padding:9px 12px;font:11.5px/1.7 var(--mono);color:var(--ink-2)}
 .stany b{display:block;font:600 12px var(--sans);color:var(--ink);margin-bottom:2px}
 .stany span{display:flex;align-items:center;gap:7px}
 .stany i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
@@ -226,6 +226,16 @@ section.scena:last-child{min-height:100vh}
 @media (max-width:380px){.prawa .lacze{display:none}}   /* na najwęższych telefonach do strony głównej prowadzi logo */
 .lbl.karta.runda{white-space:normal;width:250px}
 .stany em{white-space:pre-line}
+
+/* przyciski wstecz / dalej między ekranami */
+.krok{position:fixed;right:clamp(14px,2.4vw,32px);bottom:16px;z-index:5;display:flex;gap:8px}
+.krok button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:3px;cursor:pointer;padding:0;transition:opacity .2s,border-color .2s,background .2s;touch-action:manipulation}
+.krok button:hover{border-color:var(--ink)}
+.krok button:active{background:var(--line)}
+.krok button:focus-visible{outline:2px solid var(--turkus-t);outline-offset:2px}
+.krok button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+.krok svg{width:18px;height:18px}
+@media (max-width:759px){.krok{right:12px;bottom:10px;gap:6px}.nitka{right:118px!important}}
 </style>
 <noscript><style>.panel,.panel *{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}</style></noscript>
 </head>
@@ -242,6 +252,10 @@ section.scena:last-child{min-height:100vh}
   <div class="prawa"><a class="lacze" href="../">Strona główna</a><a class="btn" href="#s19">Umów demo · 30 min</a></div>
 </header>
 
+<div class="krok" role="group" aria-label="Nawigacja między ekranami">
+  <button type="button" class="wstecz" aria-label="Poprzedni ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button type="button" class="dalej" aria-label="Następny ekran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
 <nav class="os" id="os" aria-label="Sceny"></nav>
 <div class="nitka" id="nitka">pitli / jak to działa</div>
 <div class="blad" id="blad">Twoja przeglądarka nie uruchomiła grafiki 3D. Treść strony działa bez niej.</div>
@@ -1188,6 +1202,40 @@ const CZEKANIE_NA_3D_MS = 8000;
 setTimeout(() => { if (!window.__INFO) document.getElementById('blad').style.display = 'block'; }, CZEKANIE_NA_3D_MS);
 const obs = new IntersectionObserver(w => w.forEach(x => x.target.classList.toggle('wid', x.isIntersecting)), { threshold: .3 });
 document.querySelectorAll('section.scena').forEach(x => obs.observe(x));
+</script>
+<script>
+// Nawigacja między ekranami: przyciski wstecz/dalej, kropki osi i linki #scena przewijają łagodnie
+// (czas rośnie z odległością, ruch kółkiem lub palcem przerywa). Niezależne od sceny 3D.
+(() => {
+  const sek = [...document.querySelectorAll('section.scena')], box = document.querySelector('.krok');
+  if (!sek.length) return;
+  const spokojnie = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const srodek = i => sek[i].offsetTop + sek[i].offsetHeight / 2 - innerHeight / 2;
+  // cel ekranu: środek sceny, ale panel z tekstem cały nad przyciskami (telefon)
+  const cel = i => { let y = srodek(i); const p = sek[i].querySelector('.panel');
+    if (p) { const dol = p.getBoundingClientRect().bottom + scrollY; y = Math.min(Math.max(y, dol - innerHeight + 68), srodek(i) + sek[i].offsetHeight * .25); }
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); };
+  const biezaca = () => { const y = scrollY; let n = 0; sek.forEach((_, i) => { if (Math.abs(cel(i) - y) < Math.abs(cel(n) - y)) n = i; }); return n; };
+  let anim = null, docel = null;
+  const stop = () => { if (anim) cancelAnimationFrame(anim); anim = null; docel = null; };
+  ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { if (anim) stop(); }, { passive: true }));
+  const plynnie = (top, n) => { stop(); docel = n;
+    if (spokojnie) { scrollTo(0, top); docel = null; stan(); return; }
+    const y0 = scrollY, d = top - y0, T = Math.min(2400, 650 + Math.sqrt(Math.abs(d) / innerHeight) * 650), t0 = performance.now();
+    const krok = t => { const u = Math.min(1, (t - t0) / T), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      scrollTo(0, y0 + d * e); if (u < 1) anim = requestAnimationFrame(krok); else { anim = null; docel = null; stan(); } };
+    anim = requestAnimationFrame(krok); stan(n); };
+  const idzDo = n => { n = Math.max(0, Math.min(sek.length - 1, n)); plynnie(cel(n), n); };
+  const [bW, bD] = box ? box.querySelectorAll('button') : [];
+  function stan(n = docel ?? biezaca()) { if (!box) return; bW.disabled = n <= 0; bD.disabled = n >= sek.length - 1; }
+  if (box) { bW.addEventListener('click', () => idzDo((docel ?? biezaca()) - 1)); bD.addEventListener('click', () => idzDo((docel ?? biezaca()) + 1)); }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip') || e.metaKey || e.ctrlKey) return;
+    const i = sek.findIndex(s => '#' + s.id === a.getAttribute('href')); if (i < 0) return;
+    e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); idzDo(i); });
+  let czeka = false;
+  addEventListener('scroll', () => { if (czeka || anim) return; czeka = true; requestAnimationFrame(() => { czeka = false; stan(); }); }, { passive: true });
+  addEventListener('resize', () => stan()); stan();
+})();
 </script>
 </body>
 </html>
